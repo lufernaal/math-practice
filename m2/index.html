@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<title>Math Practice — M2 synthetic test</title>
+<link rel="stylesheet" href="test.css"><script src="test.js" defer></script>
+</head>
+<body><main><h1>Logging connection test</h1>
+<p>Setup only. This page sends a fixed synthetic record, never a mathematical answer. Do not enter account passwords or personal data.</p>
+<label for="endpoint">Deployed Apps Script URL (ending in /exec)</label>
+<input id="endpoint" type="url" autocomplete="off" spellcheck="false">
+<label for="key">Local access key (64 hexadecimal characters)</label>
+<input id="key" type="password" autocomplete="off" spellcheck="false">
+<div class="actions"><button id="generate">Generate key</button><button id="show">Show / hide key</button><button id="save">Remember in this tab</button><button id="forget">Forget key</button></div>
+<p class="note">Copy the generated key privately into Apps Script's MP_ACCESS_KEY script property. Never send it in chat or add it to GitHub. The key stays in this tab's session storage only when saved.</p>
+<hr>
+<div class="actions"><button id="new">Queue new synthetic record</button><button id="send">Send / retry queued record</button><button id="repeat">Repeat acknowledged record</button><button id="read">Read acknowledged record</button><button id="denied">Test wrong key</button><button id="invalid">Test invalid request</button><button id="concurrent">Test concurrent duplicate</button><button id="export">Export synthetic queue</button></div>
+<p id="queue" role="status"></p><pre id="result" role="status" aria-live="polite"></pre>
+<p class="note">Only a matching authenticated JSON acknowledgement removes a queued record. If network transport fails, the pending record remains. Reload this page to verify persistence.</p>
+<footer>M2 probe 1 · synthetic only</footer></main></body></html>
