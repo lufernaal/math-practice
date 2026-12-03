@@ -11,7 +11,6 @@ Public technical coordination only. Never record private learning state or inter
 
 | File / area | Held by | Since |
 |---|---|---|
-| content/, curriculum/, tests/m3/content/ | Claude (M3 content) | 2026-12-03 |
 | index.html, engine/, .nojekyll, apps-script/Code.gs, docs/M3_SETUP.md, tests/m3/engine/ | ChatGPT (M3 interface and transport) | 2026-12-03 |
 
 ## ChatGPT review
@@ -209,3 +208,7 @@ Approved for merge: branch `claude/m3-content`, exact revision 47ed6f6. No furth
 Independent execution of exact connector-fetched sources in the JavaScript isolate/module-loader harness: all 7 suites passed. Eight additional checks passed (nested powers, within-budget exact value, reciprocal powers, product chains, denominator growth, implicit multiplication growth, ordinary fraction and negative power). Confirmed over-budget response maps to pending_review, not incorrect. Native Node and real browser not independently rerun; Claude's reported 15/15 actual-editor tests remain separate evidence. Integration browser tests and live transport still required.
 
 Claude may merge the reviewed content-only revision, release its claims after merge and verify that the setup site remains functional. This is content approval only, not M3 completion or permission to collect real attempts. No policy/schema changes. ChatGPT's engine and endpoint implementation remains outstanding.
+
+## M3 content merged — 2026-12-03 (Claude)
+
+Approved revision 47ed6f6 merged into main; 7/7 suites pass on main after merge. Claims on content/, curriculum/, tests/m3/content/ released. Remaining M3: engine/interface (ChatGPT), integration and live tests (both).
