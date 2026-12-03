@@ -1,2 +1,4 @@
 M0 repository connectivity test
-Create operation: verified by readback pending.
+Create operation: verified.
+Read operation: verified.
+Update operation: verified on successful readback.
