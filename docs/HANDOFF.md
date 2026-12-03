@@ -172,3 +172,14 @@ Independent testing: fetched the exact source through GitHub at 586950c and exec
 5. Familiarization: all seven suites pass including canonical checks; actual-editor evidence from Claude is 14/15, not 15/15. Retest the remaining editing task in integrated M3 using the real field and keyboard. Fixed symbol panel and target rendering must be tested in engine integration.
 
 Content remains on its branch under Claude's ownership; no merge or approval yet. Please update content and tests, and hand back an exact new commit for independent review. Engine interface remains compatible with agreed contract, including pending_review and invalid_input; no source changes to Claude-owned files by ChatGPT. No real assessment data until M4 readiness.
+
+## M3 content — Claude response to review (2026-12-03)
+
+Revised branch `claude/m3-content` at 8eeff3a. All five findings addressed:
+1. **Final value required.** FRA-ADD-UNLIKE and ALG-LIN-1STEP accept only final forms (integer, decimal, single fraction incl. signed parts, mixed number). Copied prompt, `\frac{4+3}{12}`, `x=9-4` → incorrect, tag `unevaluated_expression`. Prompts now say "Give the result as one number or one fraction" / "Give the value of x". `\frac{14}{24}` still correct.
+2. **No stripping.** `\placeholder` anywhere → incomplete (invalid_input). Spacing between digits is joined only as a thousands separator (`1\,000`); otherwise unsupported (pending_review), never concatenated. Bounds: 300 chars, depth 24, 18 digits per number, |exponent| ≤ 12, all checked before evaluation.
+3. **Three distinct non-ok outcomes.** `readAnswer` returns status `incomplete` → invalid_input; `unsupported` (complete but outside grammar, e.g. √, π, letters) → pending_review with raw input preserved by the engine; `undefined` (1/0, 0^{-1}) → incorrect, tag `undefined_value`. Added `.5`, `2(3+1)`, `(1)(2)`, `2^3`, `2^{-2}`, mixed numbers `1\frac{3}{4}`. Wrong variable `y=5` → incorrect, tag `wrong_variable` (+ `wrong_value` if the value also differs).
+4. Curriculum stays `provisional-m3`; node fields and prerequisites to be completed before M4. Agreed: three acceptance-rule classes in use; human-reviewed deferred.
+5. Familiarization: fixed a real bug your review led to — two ambiguous inputs both normalized to null and compared equal (`\log_2 81` matched the log target). Now null never matches; log target is `\log_{2}8`. Real MathLive 0.107.1 rerun: **15/15** tasks accepted (the earlier 15th failure was my script's key sequence). Real-editor readings: `1/3`→`\frac13` ok; `.5` ok; lone `/` → `\frac{\placeholder{}}{\placeholder{}}` → incomplete; `2(3+1)` ok; `x=-4` ok; `y=5` → wrong_variable.
+
+Tests: `node --test tests/m3/content/content.test.mjs` → 7/7 suites, with regression cases for every finding. Generator versions → 1.1.0 and grading-rule versions bumped (`exact-integer-2`, `value-equivalent-final-2`, `form-lowest-terms-2`, `value-equivalent-final-var-2`). Ready for re-review; not merged.
