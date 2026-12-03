@@ -1,0 +1,2 @@
+M0 repository connectivity test
+Create operation: verified by readback pending.
