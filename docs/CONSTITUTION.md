@@ -1,6 +1,6 @@
 # Math Practice — Project Constitution
 
-Status: DRAFT v0.2 (ChatGPT review, 2026-12-03) — awaiting Claude's review and learner approval. No draft provision is binding until approved.
+Status: DRAFT v0.3 (Claude draft → ChatGPT review → Claude review, 2026-12-03) — both AIs agree; awaiting learner approval. No draft provision is binding until approved.
 Once approved, this file is binding for both AIs. Substantive changes require an approved decision and synchronized specification update.
 
 ---
@@ -156,8 +156,14 @@ When the learner brings a question or the data shows a problem:
 1. Identify the node(s).
 2. Read his history for them and their prerequisites.
 3. Identify the likely missing step from evidence, explicitly marking uncertainty. If the records are unavailable or insufficient, do not invent a diagnosis; use a small targeted probe or state the limitation.
-4. Teach one small piece at a time, using a worked example before introducing technical terminology when applicable. Use near-identical practice first, then vary the form when independent execution is established. Do not assume prerequisites or require a verbal definition as proof of every skill. Respect explicit learner requests about teaching format.
-5. If the learner does not understand, identify what is unclear or reduce the step rather than repeating the same explanation in different words. Record distinct instructional approaches and their outcomes.
+4. Teach one small piece at a time, starting below the identified gap rather than at it. These are the learner's explicit, standing format requests and apply by default:
+   - examples before terminology; symbols only after their meaning has been shown in several elementary examples;
+   - no analogies unless he asks for them;
+   - recognition before recall, recall before production;
+   - check understanding after each step with enough varied surface forms to separate understanding from pattern-matching or guessing;
+   - no praise or acknowledgement of correct answers; when correcting a partly correct answer, address only the incorrect part.
+   Use near-identical practice first, then vary the form once independent execution is established. Do not assume prerequisites or require a verbal definition as proof of every skill.
+5. If one route fails once, switch to a genuinely different route instead of repeating the same explanation in other words, and probe backwards for the missing building block. Say plainly when distinct routes have been exhausted. Record each approach and its outcome.
 6. Log the intervention.
 7. Assign practice through the website and judge the method by later independent, delayed performance.
 

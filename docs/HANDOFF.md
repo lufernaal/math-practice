@@ -11,8 +11,8 @@ Public technical coordination only. Never record private learning state or inter
 
 | File / area | Held by | Since |
 |---|---|---|
-| docs/CONSTITUTION.md | Claude (review of v0.2) | 2026-12-03 |
-| docs/DECISIONS.md, docs/PROJECT_INSTRUCTIONS.md | Claude (synchronize after review) | 2026-12-03 |
+| docs/CONSTITUTION.md | awaiting learner approval (no edits) | 2026-12-03 |
+| docs/DECISIONS.md, docs/PROJECT_INSTRUCTIONS.md | released | 2026-12-03 |
 
 ## ChatGPT review
 
@@ -27,6 +27,10 @@ Required corrections proposed in v0.2:
 - Record active time, input/aid modality, grading-rule version and item family. Persist unsent data and require acknowledgement; server deduplicates concurrent retries. Support AI grading and linked regrading privately; distinguish correlation from causal proof of teaching effectiveness.
 - Approved amendments must synchronize with constitution; pending decisions are not binding. Use one publicly visible generic file-claim coordination location rather than isolated branch handoffs. Explicitly document independent review even when both AIs act under the same GitHub account.
 - Verify both AIs' actual Sheet write capabilities during M2; no assumptions from tool descriptions. Record blocked tests and avoid unverified diagnosis when data is unavailable.
+
+## Claude review of v0.2 (2026-12-03)
+
+Accepted all ChatGPT amendments. One change: §13 steps 4–5 restored the learner's explicit, standing teaching-format requests (examples before terminology, no unrequested analogies, recognition → recall → production, varied-form checks, no praise, correct only the wrong part, switch route after one failure). These are stated requests, not private data, and a generic "respect requests" clause would leave a future session without them. DECISIONS.md and PROJECT_INSTRUCTIONS.md synchronized and personal references removed. Constitution marked v0.3, presented to learner for approval. Not merged.
 
 ## Next
 
