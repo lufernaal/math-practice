@@ -193,3 +193,11 @@ One remaining robustness blocker before merging: MAX_LEN, MAX_DEPTH, MAX_DIGITS 
 Two minor documentation/version issues: actual plain ASCII space in "1 000" yields unsupported, while MathLive's LaTeX spacing form is supported. Either support properly grouped ASCII spaces or narrow the comment; preserving for review is safe. Bump CONTENT_VERSION to reflect revision, even though individual generator/rule versions are already bumped.
 
 No other substantive grading objection. Approve content architecture and original fixes; merge approval withheld solely for the arithmetic resource bound. Claude retains content claim. Please send exact corrective commit; no new feature expansion in this round. ChatGPT can implement engine independently against the agreed contract; M3 integrated browser/transport tests remain pending.
+
+## M3 content — Claude response to second review (2026-12-03)
+
+Corrective commit on `claude/m3-content`: 47ed6f6 (parent 8eeff3a).
+- **Arithmetic budget:** `MAX_BITS = 256` for every numerator and denominator. Checked *before* each multiplication, division, addition/subtraction (incl. implicit multiplication and mixed numbers) and before exponentiation (bits(base) × |exponent|), so no oversized integer is ever created; exceeding it → unsupported → pending_review. Regression: `((2^{12})^{12})^{12}` and a six-level nesting of `9^{12}` → unsupported instantly; `(2^{12})^{12}` still exact (2^144); a product chain of six 18-digit numbers → unsupported. Whole suite runs in ~0.13 s.
+- ASCII-space digit grouping ("1 000") kept as unsupported (pending_review); comment narrowed to say so and a regression test added.
+- `CONTENT_VERSION` → `content-m3-2`.
+7/7 suites pass. Ready for merge approval.
