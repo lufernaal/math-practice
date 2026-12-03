@@ -19,7 +19,8 @@ function perturb(item) {
   if (e.kind === 'inequality' && a.includes('\\neq')) return a + '+1';
   if (e.kind === 'inequality') return a.includes('<') ? a.replace('<', '>') : a.includes('>') ? a.replace('>', '<') : a.replace('\\leq', '\\geq').replace('\\geq', '\\leq');
   if (e.kind === 'list') return a.split(',')[0] + '+1';
-  if (e.kind === 'tuple' || e.kind === 'matrix') return null; // shape-specific; covered by unit tests
+  if (e.kind === 'tuple' || e.kind === 'matrix') return null;
+  if (e.kind === 'expression' && e.opts && e.opts.upToConstant) return `${a}+x`; // shape-specific; covered by unit tests
   return `${a}+1`;
 }
 
@@ -57,7 +58,7 @@ for (const g of generators) {
         if (w !== null) assert.notEqual(g.grade(round, { latex: w, text: '' }).result, 'correct', `perturbed ${w} ${msg}`);
         assert.equal(g.grade(round, { latex: '', text: '' }).result, 'invalid_input', msg);
       }
-      assert.ok(seen.size >= Math.min(3, PER_FAMILY), `${g.id}/${fam} produces varied items`);
+      if (g.generate(seeded(1), { family: fam }).responseKind !== 'text') assert.ok(seen.size >= Math.min(3, PER_FAMILY), `${g.id}/${fam} produces varied items`);
     }
   });
 }

@@ -12,14 +12,16 @@ export function prepare(latex) {
   if (latex.length > MAX_LEN) throw new Unsupported();
   if (/\\placeholder/.test(latex)) throw new Incomplete();
   if (/\\text|\\mathrm\{[^}]*[^a-z}]|\\begin\{(?!pmatrix|bmatrix|matrix)/.test(latex)) throw new Unsupported();
-  let s = latex
+  // Matrix row separators: keep '\\\\' intact before spacing commands are stripped ('\\\\ 3' must not become '\\3').
+  let s = latex.replace(/\\\\\s+/g, '\\\\')
     .replace(/\\operatorname\{([a-z]+)\}/g, '\\$1').replace(/\\mathrm\{([a-z]+)\}/g, '\\$1')
     .replace(/\^\{?\\circ\}?|\\circ|\\degree|°/g, '')
     .replace(/\\lt(?![a-z])/g, '<').replace(/\\gt(?![a-z])/g, '>')
     .replace(/\\leqslant|\\leq|\\le(?![a-z])/g, '≤').replace(/\\geqslant|\\geq|\\ge(?![a-z])/g, '≥')
     .replace(/\\neq|\\ne(?![a-z])/g, '≠')
     .replace(/\\lvert|\\rvert|\\vert|\\mid/g, '|')
-    .replace(/\\exponentialE/g, 'e');
+    .replace(/\\exponentialE/g, 'e')
+    .replace(/\\sqrt\s*([0-9a-zA-Z])/g, '\\sqrt{$1}');
   s = normalizeLatex(s);
   if (s === null) throw new Unsupported();
   return s;

@@ -20,11 +20,12 @@ export function make(spec) {
       const family = opts.family && families.includes(opts.family) ? opts.family : families[Math.floor(rng() * families.length)];
       const it = spec.families[family](rng);
       kinds.add(it.kind);
-      return {
+      // JSON round trip: the item is exactly what will be persisted (also turns -0 into 0).
+      return JSON.parse(JSON.stringify({
         family, parameters: it.parameters, prompt: it.prompt, latex: it.latex || '',
         expected: { kind: it.kind, value: it.value, opts: it.opts || {}, answer: it.answer },
         responseKind: it.kind === 'text' ? 'text' : 'math', visual: null,
-      };
+      }));
     },
     grade(item, answer) {
       const e = item && item.expected;

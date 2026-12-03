@@ -5,7 +5,7 @@ import { normalizeLatex } from './lib/answer.js';
 
 // Canonical form for copy tasks: normalized LaTeX with redundant braces around single tokens removed.
 function canon(latex) {
-  const n = normalizeLatex(latex);
+  const n = normalizeLatex(typeof latex === 'string' ? latex.replace(/\\\\\s+/g, '\\\\').replace(/\s*&\s*/g, '&') : latex);
   if (n === null) return null;
   return n
     .replace(/\^\{([^{}])\}/g, '^$1')
@@ -38,4 +38,10 @@ export const familiarization = [
   copy('fam-13-log', 'Use log with a base from the symbol panel: base 2, then 8.', '\\log_{2}8'),
   copy('fam-14-abs', 'Use the absolute-value bars from the symbol panel.', '|x-3|'),
   copy('fam-15-edit', 'Type 5+3, then go back with the left arrow and change 5 to 6.', '6+3'),
+  copy('fam-16-long-exponent', 'Type 3e, then ^, then 2x (both go up into the exponent), then press the right arrow.', '3e^{2x}'),
+  copy('fam-17-plus-minus', 'Type 1, then + and - together (+-) to get ±, then √ from the panel and 2.', '1\\pm\\sqrt{2}'),
+  copy('fam-18-list', 'Several answers: separate them with a comma.', 'x=2,x=-3'),
+  copy('fam-19-greater-equal', 'Type x, then > and = together (>=) to get ≥, then 2.', 'x\\geq2'),
+  copy('fam-20-pair', 'A pair of values: type an opening parenthesis, 2, a comma, -3.', '(2,-3)'),
+  copy('fam-21-matrix', 'Use the matrix button in the symbol panel; move between boxes with Tab. Fill in 1, 2, 3, 4.', '\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}'),
 ];

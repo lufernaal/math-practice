@@ -114,9 +114,12 @@ export function expression(expected, answer, opts = {}) {
     const extra = variables(t).filter((v) => !allowed.includes(v));
     if (extra.length) return no(['wrong_variable']);
     const envs = POINTS.map((p, k) => ({ C: 0, ...Object.fromEntries(vars.map((v, j) => [v, p + j * 0.731 + k * 0.113])) }));
-    const diffs = envs.map((env) => evaluate(t, env) - evaluate(w, env));
+    // Use only points where the expected expression is defined (e.g. √x needs x ≥ 0); need at least 3.
+    let pts = envs.filter((env) => Number.isFinite(evaluate(w, env)));
+    if (pts.length < 3) pts = envs.map((env) => Object.fromEntries(Object.entries(env).map(([k, v]) => [k, k === 'C' ? 0 : Math.abs(v) + 0.5])));
+    const diffs = pts.map((env) => evaluate(t, env) - evaluate(w, env));
     const same = opts.upToConstant ? diffs.every((d) => close(d, diffs[0], 1e-7) && Number.isFinite(d))
-      : envs.every((env) => close(evaluate(t, env), evaluate(w, env), 1e-7));
+      : pts.every((env) => close(evaluate(t, env), evaluate(w, env), 1e-7));
     if (!same) return no();
     if (opts.upToConstant && !variables(t).includes('C') && opts.requireConstant) return no(['missing_constant']);
     if (opts.form === 'expanded' && !isExpanded(t)) return no(['not_expanded']);
