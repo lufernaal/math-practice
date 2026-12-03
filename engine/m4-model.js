@@ -119,7 +119,7 @@ export function commitAttempt(store,planner,outcome,now=Date.now()){
 export function syntheticBatch(now=Date.now()){
  const session={id:uid('testsession4')},start=iso(now-1000),end=iso(now);
  const mk=(kind,latex,text,work)=>{const id=uid('probe4');const d={prompt:"Synthetic only: = + - @ ' π √\nline two",latex:kind==='math'?'2+2':'',responseKind:kind,policyVersion:POLICY_VERSION,plannerBuild:'synthetic-test',contentVersion:'content-m4-test',selectionReason:'synthetic:verification',strand:'synthetic',followupOf:null,confidenceRequested:true,confidence:'low',visual:null};return record('test','attempt',[id,end,session.id,'assessment','SYNTHETIC','fixture.m4','1',json({fixture:kind},16000),json(d,24000),json({value:'4'},16000),json({latex,text},24000),work,kind==='math'?'correct':'pending_review',1000,0,1,'[]',ENGINE_VERSION,'fixture-1',start,end,800,1,'paper','synthetic']);};
- const a=mk('math','4','',"'=1+1\n+SUM(1,2)\nπ"),b=mk('text','',"=not a formula\n'quoted' 日本語",'');
+ const a=mk('math','4','',"'=1+1\n+SUM(1,2)\nπ"),b=mk('text','',"=not a formula\n'quoted' 日本語\n007\n1/2\n1e3\n2026-12-03\n0.10",'0012');
  return [record('test','session',[session.id,'assessment',start,'','started']),a,b,eventRow(session,'paused',a.row[0],{reason:'synthetic test'},now,'test')];
 }
 export async function verifyBatch(config,batch,fetcher=fetch){

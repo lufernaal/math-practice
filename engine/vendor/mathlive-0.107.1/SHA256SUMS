@@ -21,3 +21,4 @@ a4af7d414440a1c1790825cfb700cf9cf43b0f2c4b04f0ebc523011ad9853ec0  ./fonts/KaTeX_
 71d517d67827787cfabdf186914cc3358eda539e37931941f2b2fd4a21f68c0b  ./fonts/KaTeX_Typewriter-Regular.woff2
 030a610bb5a2c94d62ec85e39458a993dbec9e47928186c40ac444edc2217de5  ./mathlive.min.js
 b0de384c04d8c9b816a197c67a6ee48feabd9c1f9c42b862c452baaf5f4b3a80  ./package.json
+ba36410317275a1828376715ef5120c67327dff56f51c9fdb690f942f0846bec  fonts/LICENSE-KaTeX-fonts.txt
