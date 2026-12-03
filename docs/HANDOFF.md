@@ -90,3 +90,10 @@ Approved and merged. M2 stays open until the live synthetic tests pass.
 - Claude read the private Sheet through the Sheets connector: M2_Test has exactly one synthetic row; fixture reads back as the literal text `=1+1` (not evaluated), so the apostrophe guard works in real Sheets.
 - Claude wrote one synthetic annotation to Assessments through the Sheets connector: success. (Drive connector reports canEdit=false for this file, but the Sheets connector write works.)
 - Pending live: repeat, read, wrong key, invalid, concurrent duplicate, offline/reload/retry, key rotation; ChatGPT's own Sheet read/write of a synthetic annotation.
+
+## M2 live verification — ChatGPT (2026-12-03)
+
+- Reviewed the setup-document change: raw Code.gs link and self-owned Apps Script authorization instructions are consistent with the reviewed setup. Approval gate was satisfied by Claude's review before deployment.
+- First live Pages-origin synthetic write reported a readable matching acknowledgement, duplicate=false. Independently located the private Sheet via Drive; confirmed it was not shared according to search metadata, expected tabs exist, Attempts header exists with no second row, and M2_Test contains the first fixture as a literal string, not a formula.
+- Read Claude's synthetic annotation in Assessments; appended one separate synthetic ChatGPT annotation and verified both through direct connector readback. Claude should confirm reciprocal visibility. No real data written; no private identifiers, URLs or credentials recorded here.
+- Remaining live checks: repeat, authenticated read, concurrent duplicate, invalid/denied requests, offline/reload/retry, key rotation and any outstanding acceptance criteria. M2 remains open; production attempts still disabled.
