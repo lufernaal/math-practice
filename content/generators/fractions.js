@@ -1,17 +1,18 @@
 import { Rational, gcd } from '../lib/rational.js';
-import { readAnswer } from '../lib/answer.js';
+import { readAnswer, nonOkGrade, FINAL_FORMS } from '../lib/answer.js';
 import { int } from '../lib/random.js';
 
 const R = (n, d = 1) => Rational.of(BigInt(n), BigInt(d));
 const fromExpected = (e) => Rational.fromJSON(e);
 
 // FRA-ADD-UNLIKE — add two proper fractions with different denominators.
-// Value-equivalent: any exactly equal value is accepted (unsimplified fraction, mixed expression, exact decimal).
+// Value-equivalent over FINAL forms: any exactly equal integer, single fraction (simplified or not), mixed number
+// or exact decimal. An unevaluated calculation (e.g. the prompt copied back) is not a result.
 export const addUnlikeFractions = {
   id: 'gen.fra.add-unlike',
-  version: '1.0.0',
+  version: '1.1.0',
   nodeId: 'FRA-ADD-UNLIKE',
-  gradingRuleVersion: 'value-equivalent-1',
+  gradingRuleVersion: 'value-equivalent-final-2',
   acceptanceRule: 'value-equivalent',
   generate(rng) {
     let b, d;
@@ -21,15 +22,18 @@ export const addUnlikeFractions = {
     return {
       family: 'add-unlike-proper',
       parameters: { a, b, c, d },
-      prompt: 'Calculate.',
+      prompt: 'Calculate. Give the result as one number or one fraction.',
       latex: `\\frac{${a}}{${b}}+\\frac{${c}}{${d}}`,
       expected: sum.toJSON(),
     };
   },
   grade(item, answer) {
     const r = readAnswer(answer);
-    if (!r) return { result: 'invalid_input', errorTags: [] };
+    const bad = nonOkGrade(r); if (bad) return bad;
     const want = fromExpected(item.expected);
+    if (!FINAL_FORMS.has(r.form)) {
+      return { result: 'incorrect', errorTags: r.value.eq(want) ? ['unevaluated_expression'] : [] };
+    }
     if (r.value.eq(want)) return { result: 'correct', errorTags: [] };
     const { a, b, c, d } = item.parameters;
     const tags = [];
@@ -47,9 +51,9 @@ export const addUnlikeFractions = {
 // for this objective and tagged so.
 export const simplifyFraction = {
   id: 'gen.fra.simplify',
-  version: '1.0.0',
+  version: '1.1.0',
   nodeId: 'FRA-SIMPLIFY',
-  gradingRuleVersion: 'form-lowest-terms-1',
+  gradingRuleVersion: 'form-lowest-terms-2',
   acceptanceRule: 'form-required',
   generate(rng) {
     let p, q;
@@ -65,7 +69,7 @@ export const simplifyFraction = {
   },
   grade(item, answer) {
     const r = readAnswer(answer);
-    if (!r) return { result: 'invalid_input', errorTags: [] };
+    const bad = nonOkGrade(r); if (bad) return bad;
     const want = fromExpected(item.expected);
     if (!r.value.eq(want)) {
       const { p, q, k } = item.parameters;
@@ -75,8 +79,9 @@ export const simplifyFraction = {
       return { result: 'incorrect', errorTags: tags };
     }
     const lowest = r.form === 'fraction' ? gcd(r.rawN, r.rawD) === 1n : r.form === 'integer' && want.isInteger();
-    if (lowest && !r.negated) return { result: 'correct', errorTags: [] };
+    if (lowest) return { result: 'correct', errorTags: [] };
     if (r.form === 'fraction') return { result: 'incorrect', errorTags: ['equivalent_not_fully_simplified'] };
-    return { result: 'incorrect', errorTags: ['not_in_required_form'] }; // e.g. decimal 0.5 for 1/2
+    if (r.form === 'expression') return { result: 'incorrect', errorTags: ['unevaluated_expression'] };
+    return { result: 'incorrect', errorTags: ['not_in_required_form'] }; // e.g. decimal 0.75 for 3/4
   },
 };

@@ -5,7 +5,9 @@ import { normalizeLatex } from './lib/answer.js';
 
 // Canonical form for copy tasks: normalized LaTeX with redundant braces around single tokens removed.
 function canon(latex) {
-  return normalizeLatex(latex)
+  const n = normalizeLatex(latex);
+  if (n === null) return null;
+  return n
     .replace(/\^\{([^{}])\}/g, '^$1')
     .replace(/_\{([^{}])\}/g, '_$1')
     .replace(/\\sqrt\{([^{}])\}/g, '\\sqrt$1')
@@ -17,7 +19,7 @@ function canon(latex) {
 }
 const copy = (id, instruction, targetLatex) => ({
   id, instruction, targetLatex,
-  check: (answer) => canon(answer && answer.latex) === canon(targetLatex),
+  check: (answer) => { const a = canon(answer && answer.latex); return a !== null && a === canon(targetLatex); },
 });
 
 export const familiarization = [
@@ -33,7 +35,7 @@ export const familiarization = [
   copy('fam-10-equation', 'Type the whole equation, including =.', 'x=5'),
   copy('fam-11-inequality', 'Use ≤ from the symbol panel.', 'x\\leq3'),
   copy('fam-12-pi', 'Use π from the symbol panel.', '2\\pi'),
-  copy('fam-13-log', 'Use log with a base from the symbol panel: base 2, then 8.', '\\log_2 8'),
+  copy('fam-13-log', 'Use log with a base from the symbol panel: base 2, then 8.', '\\log_{2}8'),
   copy('fam-14-abs', 'Use the absolute-value bars from the symbol panel.', '|x-3|'),
   copy('fam-15-edit', 'Type 5+3, then go back with the left arrow and change 5 to 6.', '6+3'),
 ];

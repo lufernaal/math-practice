@@ -1,14 +1,15 @@
 import { Rational } from '../lib/rational.js';
-import { readAnswer } from '../lib/answer.js';
+import { readAnswer, nonOkGrade, FINAL_FORMS } from '../lib/answer.js';
 import { int, nonZeroInt, pick, paren } from '../lib/random.js';
 
 // ALG-LIN-1STEP — solve a one-step linear equation with an integer solution.
-// Value-equivalent: "5", "x=5", "10/2" all accepted.
+// Value-equivalent over FINAL forms: "5", "x=5", "\frac{10}{2}" accepted; "x=9-4" is an unevaluated
+// calculation (incorrect, tagged). A different variable name is a form error, not an input error.
 export const oneStepLinear = {
   id: 'gen.alg.lin-1step',
-  version: '1.0.0',
+  version: '1.1.0',
   nodeId: 'ALG-LIN-1STEP',
-  gradingRuleVersion: 'value-equivalent-var-1',
+  gradingRuleVersion: 'value-equivalent-final-var-2',
   acceptanceRule: 'value-equivalent',
   generate(rng) {
     const x = int(rng, -12, 12);
@@ -20,16 +21,21 @@ export const oneStepLinear = {
     return {
       family: `lin-1step-${kind}`,
       parameters: { kind, a, x },
-      prompt: 'Solve for x.',
+      prompt: 'Solve for x. Give the value of x.',
       latex,
       expected: { n: String(x), d: '1' },
     };
   },
   grade(item, answer) {
     const r = readAnswer(answer, { allowVariablePrefix: true });
-    if (!r) return { result: 'invalid_input', errorTags: [] };
-    if (r.variable && r.variable !== 'x') return { result: 'invalid_input', errorTags: [] };
+    const bad = nonOkGrade(r); if (bad) return bad;
     const want = Rational.fromJSON(item.expected);
+    if (r.variable && r.variable !== 'x') {
+      return { result: 'incorrect', errorTags: r.value.eq(want) ? ['wrong_variable'] : ['wrong_variable', 'wrong_value'] };
+    }
+    if (!FINAL_FORMS.has(r.form)) {
+      return { result: 'incorrect', errorTags: r.value.eq(want) ? ['unevaluated_expression'] : [] };
+    }
     if (r.value.eq(want)) return { result: 'correct', errorTags: [] };
     const { kind, a, x } = item.parameters;
     const got = r.value, tags = [];

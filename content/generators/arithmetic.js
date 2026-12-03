@@ -1,13 +1,13 @@
 import { Rational } from '../lib/rational.js';
-import { readAnswer } from '../lib/answer.js';
+import { readAnswer, nonOkGrade } from '../lib/answer.js';
 import { int } from '../lib/random.js';
 
 // ARI-ADD-1D — single-digit addition fact (fluency node). Exact integer answer.
 export const addSingleDigit = {
   id: 'gen.ari.add-1d',
-  version: '1.0.0',
+  version: '1.1.0',
   nodeId: 'ARI-ADD-1D',
-  gradingRuleVersion: 'exact-integer-1',
+  gradingRuleVersion: 'exact-integer-2',
   acceptanceRule: 'exact',
   generate(rng) {
     const a = int(rng, 2, 9), b = int(rng, 2, 9);
@@ -21,11 +21,11 @@ export const addSingleDigit = {
   },
   grade(item, answer) {
     const r = readAnswer(answer);
-    if (!r) return { result: 'invalid_input', errorTags: [] };
-    // Exact rule: a plain integer is required; "7+8" or "30/2" are not answers to a fact item.
-    if (r.form !== 'integer' || r.negated) {
+    const bad = nonOkGrade(r); if (bad) return bad;
+    // Exact rule: a plain non-negative integer is required; "7+8" or "30/2" are not answers to a fact item.
+    if (r.form !== 'integer' || r.value.n < 0n) {
       return r.value.eq(Rational.of(BigInt(item.expected.value)))
-        ? { result: 'incorrect', errorTags: ['not_in_required_form'] }
+        ? { result: 'incorrect', errorTags: [r.form === 'expression' ? 'unevaluated_expression' : 'not_in_required_form'] }
         : { result: 'incorrect', errorTags: [] };
     }
     const got = Number(r.value.n), want = Number(item.expected.value);
