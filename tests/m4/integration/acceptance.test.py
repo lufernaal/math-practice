@@ -30,7 +30,7 @@ class Mock:
 
 def open_page(p, mock, release=True, warm=True, key=KEY):
     br = p.chromium.launch(); ctx = br.new_context(viewport={'width': 1366, 'height': 900}); ctx.route('https://script.google.com/**', mock)
-    if release: ctx.route('**/engine/m4-release.js', lambda r: r.fulfill(status=200, content_type='text/javascript', body='export const PLACEMENT_RELEASE_READY = true;'))
+    if not release: ctx.route('**/engine/m4-release.js', lambda r: r.fulfill(status=200, content_type='text/javascript', body='export const PLACEMENT_RELEASE_READY = false;'))
     pg = ctx.new_page(); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto(URL); pg.wait_for_timeout(1500)
@@ -56,7 +56,12 @@ def answer_canonical(pg):
 def attempts(mock): return [v['row'] for v in mock.rows.values() if v['kind'] == 'attempt']
 
 with sync_playwright() as p:
-    # 1. release flag false (repository value) blocks collection even with an enabled server
+    # 0. root page directs to the placement and exposes no demonstrations
+    br = p.chromium.launch(); hp = br.new_page(); hp.goto(f'http://localhost:{PORT}/'); hp.wait_for_timeout(500)
+    links = hp.eval_on_selector_all('a', 'as=>as.map(a=>a.getAttribute("href"))')
+    t('home page: one link, to the placement; no demo buttons', links == ['engine/placement.html'] and hp.locator('button').count() == 0, links)
+    import re as _re; t('repository release flag is true', 'PLACEMENT_RELEASE_READY = true' in open(ROOT + '/engine/m4-release.js').read()); br.close()
+    # 1. release flag false blocks collection even with an enabled server
     m = Mock(); br, ctx, pg, errs = open_page(p, m, release=False); check(pg)
     t('release flag false: not released, start disabled', 'not released' in note(pg) and pg.is_disabled('#start'), note(pg)); br.close()
     # 2. wrong credentials

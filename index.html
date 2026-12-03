@@ -1,23 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'self' 'unsafe-inline';font-src 'self';img-src 'self' data:;connect-src 'self' https://script.google.com https://script.googleusercontent.com;worker-src 'none';object-src 'none';base-uri 'none';form-action 'none'">
-<title>Math Practice</title><link rel="stylesheet" href="engine/style.css">
-<script defer src="engine/vendor/mathlive-0.107.1/mathlive.min.js"></script><script type="module" src="engine/app.js"></script></head>
-<body><main><header><div><span class="eyebrow">Math Practice · M3 engineering preview</span><h1 id="heading">Setup and editor practice</h1></div><button id="pause" hidden>Pause</button></header>
-<p id="notice" role="status">Loading editor…</p>
-<section id="home" hidden><p>The placement assessment is not available yet. Editor familiarization and local demonstrations do not count toward your mathematics record. Only the separate fixed synthetic connection test sends data to Google.</p>
-<div class="buttons"><button id="warm">Editor familiarization</button><button id="assessment">Local assessment demo</button><button id="practice">Local practice demo</button><button id="resume" hidden>Resume demo</button></div>
-<details id="setup"><summary>Connection test (synthetic only)</summary>
-<label for="endpoint">Existing Apps Script deployment URL</label><input id="endpoint" type="url" autocomplete="off" spellcheck="false">
-<label for="key">Private access key</label><input id="key" type="password" autocomplete="off" spellcheck="false">
-<div class="buttons"><button id="remember">Remember in this tab</button><button id="forget">Forget connection</button><button id="queue">Queue fixed test record</button><button id="sync">Send / retry</button><button id="verify">Verify last synthetic record</button><button id="export">Export local test data</button></div>
-<p>Do not share the key or the URL. No typed answer is sent by the connection test.</p></details>
-<a href="engine/placement.html">Placement assessment setup</a> · <a href="m2/">M2 connection test</a></section>
-<section id="question" hidden><p id="prompt"></p><math-field id="target" read-only aria-label="Displayed expression" math-virtual-keyboard-policy="manual"></math-field>
-<label for="answer">Your answer</label><math-field id="answer" aria-label="Your answer" math-virtual-keyboard-policy="manual"></math-field>
-<div id="symbols" role="group" aria-label="Mathematical symbols"></div>
-<div id="work-options"><label for="work">Optional work area</label><textarea id="work" maxlength="8000" rows="2"></textarea>
-<label for="modality">How are you working?</label><select id="modality"><option value="unaided">Without paper</option><option value="paper">Using paper</option><option value="other_assistance">Other assistance</option></select></div>
-<div class="buttons"><button id="submit" class="primary">Submit</button><button id="home-button">Return to setup</button></div>
-<div id="nonanswers" role="group" aria-label="Non-answer responses"></div><p id="feedback" role="status" aria-live="polite"></p>
-</section><footer><span id="save-status" role="status">Local storage not yet checked.</span><span>Release M3 preview</span></footer></main></body></html>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'self';img-src 'self';object-src 'none';base-uri 'none';form-action 'none'">
+<title>Math Practice</title><link rel="stylesheet" href="engine/style.css"></head>
+<body><main><header><div><span class="eyebrow">Math Practice</span><h1>Placement assessment</h1></div></header>
+<section><p>The first step is the placement assessment. Practice opens after it.</p>
+<p><a href="engine/placement.html">Open the placement assessment</a></p></section>
+</main></body></html>
