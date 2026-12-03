@@ -1,5 +1,133 @@
-node_id,name,domain,prerequisites,type,mastery_rule,status
-ARI-ADD-1D,Single-digit addition facts,arithmetic,,fluency,fluency-default,provisional-m3
-FRA-ADD-UNLIKE,Add proper fractions with unlike denominators,rational,FRA-EQUIV;FRA-ADD-LIKE;ARI-MUL-FACTS,procedural,procedural-default,provisional-m3
-FRA-SIMPLIFY,Write a fraction in lowest terms,rational,FRA-EQUIV;ARI-DIV-FACTS,procedural,procedural-default,provisional-m3
-ALG-LIN-1STEP,Solve one-step linear equations with integer solutions,algebra,INT-ADD-SUB;INT-MUL-DIV;ALG-EQ-MEANING,procedural,procedural-default,provisional-m3
+node_id,name,strand,level,prerequisites,type,response_kind,objective,mastery_rule,status
+NOT-ARITH-SYM,Meaning of + − × ÷ =,notation,1,,conceptual,math,"Rewrite an expression written with ×, ÷, · into an equal calculation and evaluate it",conceptual-default,placement-v1
+NOT-INEQ,Inequality symbols,notation,2,NOT-ARITH-SYM,conceptual,math,"Decide the true symbol (<, >, =) between two numbers or write a statement using ≤ / ≥",conceptual-default,placement-v1
+NOT-FRAC-POW,Fraction bar and exponent notation,notation,3,NOT-ARITH-SYM,conceptual,math,"Evaluate a/b written as a fraction bar and a^n written as a power, distinguishing 2^3 from 2·3",conceptual-default,placement-v1
+NOT-VARIABLE,Letters as numbers; implicit multiplication,notation,4,NOT-FRAC-POW,conceptual,math,"Evaluate 3x, x², 2(x+1) for a given x",conceptual-default,placement-v1
+NOT-FUNC,Function notation f(x),notation,5,NOT-VARIABLE,conceptual,math,"Evaluate f(a) given f as a formula, distinguishing f(x+1) from f(x)+1",conceptual-default,placement-v1
+NOT-SET,Set and interval notation,notation,6,NOT-INEQ,conceptual,math,"Count or list elements of A∪B, A∩B; translate an interval to an inequality",conceptual-default,placement-v1
+NOT-SIGMA,Summation notation,notation,7,NOT-VARIABLE,conceptual,math,Evaluate a short Σ expression,conceptual-default,placement-v1
+NOT-CALC,Limit / derivative / integral notation,notation,8,NOT-FUNC,conceptual,text,"Read lim, d/dx, ∫ and state what quantity is asked for",conceptual-default,placement-v1
+NUM-PLACE,Place value,number,1,,conceptual,math,Give the value of a digit or compose a number from place values,conceptual-default,placement-v1
+NUM-COMPARE,Compare and order whole numbers,number,2,NUM-PLACE,conceptual,math,Order whole numbers; give the largest or smallest,conceptual-default,placement-v1
+NUM-ROUND,Rounding,number,3,NUM-PLACE,procedural,math,Round to a given place,procedural-default,placement-v1
+NUM-NEG-ORDER,Negative numbers on the line,number,4,NUM-COMPARE,conceptual,math,Order integers including negatives,conceptual-default,placement-v1
+NUM-DEC-COMPARE,Compare decimals,number,5,NUM-PLACE,conceptual,math,Order decimals with different lengths (0.5 vs 0.45),conceptual-default,placement-v1
+NUM-ESTIMATE,Estimation,number,6,NUM-ROUND;ARI-MUL-FACTS,conceptual,math,Estimate a product or quotient to the nearest power of ten,conceptual-default,placement-v1
+NUM-SCI,Scientific notation,number,7,NUM-PLACE;POW-INT-EXP,procedural,math,Convert between standard form and a×10^n,procedural-default,placement-v1
+ARI-ADD-1D,Single-digit addition facts,arithmetic,1,,fluency,math,Recall sums of single-digit numbers,fluency-default,placement-v1
+ARI-SUB-1D,Subtraction facts,arithmetic,2,ARI-ADD-1D,fluency,math,Recall differences within 20,fluency-default,placement-v1
+ARI-MUL-FACTS,Multiplication facts,arithmetic,3,ARI-ADD-1D,fluency,math,Recall products up to 10×10,fluency-default,placement-v1
+ARI-DIV-FACTS,Division facts,arithmetic,4,ARI-MUL-FACTS,fluency,math,Recall exact quotients from the multiplication table,fluency-default,placement-v1
+ARI-ADD-MULTI,Multi-digit addition,arithmetic,5,ARI-ADD-1D;NUM-PLACE,procedural,math,Add multi-digit whole numbers with carrying,procedural-default,placement-v1
+ARI-SUB-MULTI,Multi-digit subtraction,arithmetic,6,ARI-SUB-1D;NUM-PLACE,procedural,math,Subtract multi-digit whole numbers with borrowing,procedural-default,placement-v1
+ARI-MUL-MULTI,Multi-digit multiplication,arithmetic,7,ARI-MUL-FACTS;ARI-ADD-MULTI,procedural,math,Multiply a multi-digit number by a one- or two-digit number,procedural-default,placement-v1
+ARI-DIV-LONG,Long division,arithmetic,8,ARI-DIV-FACTS;ARI-SUB-MULTI,procedural,math,Divide with a remainder or exact multi-digit quotient,procedural-default,placement-v1
+ARI-ORDER-OPS,Order of operations,arithmetic,9,ARI-MUL-FACTS;NOT-ARITH-SYM,procedural,math,"Evaluate expressions with brackets, ×/÷ and +/−",procedural-default,placement-v1
+ARI-FACTORS,"Factors, primes, GCD and LCM",arithmetic,10,ARI-DIV-FACTS,procedural,math,Find GCD or LCM of two numbers,procedural-default,placement-v1
+INT-ADD-SUB,Add and subtract integers,integers,1,NUM-NEG-ORDER;ARI-ADD-1D,procedural,math,Add and subtract signed integers,procedural-default,placement-v1
+INT-MUL-DIV,Multiply and divide integers,integers,2,INT-ADD-SUB;ARI-MUL-FACTS,procedural,math,Multiply and divide signed integers,procedural-default,placement-v1
+INT-ORDER-OPS,Order of operations with negatives,integers,3,INT-MUL-DIV;ARI-ORDER-OPS,procedural,math,"Evaluate mixed-sign expressions, including (−a)² vs −a²",procedural-default,placement-v1
+INT-ABS,Absolute value,integers,4,INT-ADD-SUB,procedural,math,Evaluate expressions with |·|,procedural-default,placement-v1
+FRA-MEANING,Fraction as a number,rational,1,NUM-PLACE;ARI-DIV-FACTS,conceptual,math,Give a fraction of a quantity (3/4 of 20),conceptual-default,placement-v1
+FRA-EQUIV,Equivalent fractions,rational,2,FRA-MEANING;ARI-MUL-FACTS,procedural,math,Find a missing term in equivalent fractions,procedural-default,placement-v1
+FRA-SIMPLIFY,Write a fraction in lowest terms,rational,3,FRA-EQUIV;ARI-DIV-FACTS,procedural,math,Reduce a fraction to lowest terms,procedural-default,placement-v1
+FRA-COMPARE,Compare fractions,rational,4,FRA-EQUIV,conceptual,math,Give the larger of two fractions,conceptual-default,placement-v1
+FRA-ADD-LIKE,Add fractions with like denominators,rational,5,FRA-MEANING,procedural,math,Add/subtract fractions with the same denominator,procedural-default,placement-v1
+FRA-ADD-UNLIKE,Add fractions with unlike denominators,rational,6,FRA-EQUIV;FRA-ADD-LIKE;ARI-MUL-FACTS,procedural,math,Add proper fractions with different denominators,procedural-default,placement-v1
+FRA-MUL,Multiply fractions,rational,7,FRA-MEANING;ARI-MUL-FACTS,procedural,math,Multiply fractions,procedural-default,placement-v1
+FRA-DIV,Divide fractions,rational,8,FRA-MUL,procedural,math,Divide fractions,procedural-default,placement-v1
+FRA-MIXED,Mixed numbers,rational,9,FRA-ADD-LIKE;ARI-DIV-FACTS,procedural,math,Convert between mixed numbers and improper fractions; add mixed numbers,procedural-default,placement-v1
+DEC-ADD-SUB,Add and subtract decimals,rational,10,NUM-DEC-COMPARE;ARI-ADD-MULTI,procedural,math,Add/subtract decimals with different lengths,procedural-default,placement-v1
+DEC-MUL-DIV,Multiply and divide decimals,rational,11,DEC-ADD-SUB;ARI-MUL-MULTI,procedural,math,"Multiply/divide decimals, including by powers of ten",procedural-default,placement-v1
+DEC-FRAC-CONVERT,Convert fractions and decimals,rational,12,FRA-SIMPLIFY;DEC-MUL-DIV,procedural,math,Write a decimal as a fraction in lowest terms and vice versa,procedural-default,placement-v1
+PCT-OF,Percent of a quantity,rational,13,DEC-FRAC-CONVERT,procedural,math,Find p% of a number,procedural-default,placement-v1
+PCT-CHANGE,Percent change,rational,14,PCT-OF,procedural,math,"Find a value after a percent increase/decrease, or the percent change",procedural-default,placement-v1
+RAT-RATIO,Ratios,rational,15,FRA-EQUIV,procedural,math,Share a quantity in a given ratio,procedural-default,placement-v1
+RAT-PROPORTION,Proportions,rational,16,RAT-RATIO;ALG-LIN-1STEP,procedural,math,Solve a/b = x/d,procedural-default,placement-v1
+POW-INT-EXP,Integer powers,powers,1,ARI-MUL-FACTS;NOT-FRAC-POW,procedural,math,Evaluate a^n for small positive n,procedural-default,placement-v1
+POW-RULES,Exponent laws,powers,2,POW-INT-EXP,procedural,math,"Simplify a^m·a^n, a^m/a^n, (a^m)^n to a single power",procedural-default,placement-v1
+POW-ZERO-NEG,Zero and negative exponents,powers,3,POW-RULES;FRA-MEANING,procedural,math,Evaluate a^0 and a^(−n),procedural-default,placement-v1
+POW-SQRT,Square roots,powers,4,POW-INT-EXP,procedural,math,Evaluate square roots of perfect squares,procedural-default,placement-v1
+POW-RADICAL,Simplify radicals,powers,5,POW-SQRT;ARI-FACTORS,procedural,math,Write √n as a√b,procedural-default,placement-v1
+POW-RATIONAL-EXP,Rational exponents,powers,6,POW-ZERO-NEG;POW-SQRT,procedural,math,Evaluate a^(p/q),procedural-default,placement-v1
+ALG-EVAL,Evaluate expressions,algebra,1,NOT-VARIABLE;INT-ORDER-OPS,procedural,math,Substitute values into an expression,procedural-default,placement-v1
+ALG-LIKE-TERMS,Combine like terms,algebra,2,NOT-VARIABLE;INT-ADD-SUB,procedural,math,Simplify by collecting like terms,procedural-default,placement-v1
+ALG-DISTRIB,Distributive law,algebra,3,ALG-LIKE-TERMS;INT-MUL-DIV,procedural,math,Expand a(bx+c) and simplify,procedural-default,placement-v1
+ALG-LIN-1STEP,One-step linear equations,algebra,4,INT-ADD-SUB;INT-MUL-DIV;NOT-VARIABLE,procedural,math,Solve one-step linear equations,procedural-default,placement-v1
+ALG-LIN-2STEP,Two-step linear equations,algebra,5,ALG-LIN-1STEP,procedural,math,Solve ax+b=c,procedural-default,placement-v1
+ALG-LIN-BOTH,Variables on both sides,algebra,6,ALG-LIN-2STEP;ALG-DISTRIB,procedural,math,Solve linear equations with the variable on both sides or brackets,procedural-default,placement-v1
+ALG-LIN-INEQ,Linear inequalities,algebra,7,ALG-LIN-2STEP;NOT-INEQ,procedural,math,"Solve a linear inequality, including dividing by a negative",procedural-default,placement-v1
+ALG-LITERAL,Rearrange formulas,algebra,8,ALG-LIN-2STEP,procedural,math,Make a stated variable the subject,procedural-default,placement-v1
+ALG-SYSTEM-2,Systems of two linear equations,algebra,9,ALG-LIN-BOTH,procedural,math,Solve a 2×2 linear system,procedural-default,placement-v1
+ALG-POLY-MUL,Multiply polynomials,algebra,10,ALG-DISTRIB;POW-RULES,procedural,math,Expand (ax+b)(cx+d),procedural-default,placement-v1
+ALG-FACTOR-GCF,Factor out a common factor,algebra,11,ALG-DISTRIB;ARI-FACTORS,procedural,math,Factor a common monomial,procedural-default,placement-v1
+ALG-FACTOR-TRI,Factor quadratics,algebra,12,ALG-POLY-MUL,procedural,math,Factor x²+bx+c and simple ax²+bx+c,procedural-default,placement-v1
+ALG-QUAD-SOLVE,Solve quadratics by factoring,algebra,13,ALG-FACTOR-TRI,procedural,math,Solve a quadratic by factoring; give all solutions,procedural-default,placement-v1
+ALG-QUAD-FORMULA,Quadratic formula,algebra,14,ALG-QUAD-SOLVE;POW-RADICAL,procedural,math,"Solve with the quadratic formula, exact form",procedural-default,placement-v1
+ALG-RATIONAL-EXPR,Rational expressions,algebra,15,ALG-FACTOR-TRI;FRA-ADD-UNLIKE,procedural,math,Simplify or add rational expressions,procedural-default,placement-v1
+ALG-ABS-EQ,Absolute-value equations,algebra,16,ALG-LIN-2STEP;INT-ABS,procedural,math,Solve |ax+b|=c,procedural-default,placement-v1
+FUN-EVAL,Evaluate a function,functions,1,NOT-FUNC;ALG-EVAL,procedural,math,Evaluate f(a) for polynomial f,procedural-default,placement-v1
+FUN-TABLE-RULE,Rule from a table,functions,2,ALG-EVAL,conceptual,math,Find a linear rule from a table of values,conceptual-default,placement-v1
+FUN-SLOPE,Slope from two points,functions,3,FRA-SIMPLIFY;INT-ADD-SUB,procedural,math,Compute the slope through two points,procedural-default,placement-v1
+FUN-LINE-EQ,Equation of a line,functions,4,FUN-SLOPE;ALG-LIN-2STEP,procedural,math,Give y=mx+b through given points or with given slope,procedural-default,placement-v1
+FUN-COMPOSE,Composition,functions,5,FUN-EVAL,procedural,math,Evaluate f(g(a)) or give f∘g,procedural-default,placement-v1
+FUN-INVERSE,Inverse functions,functions,6,FUN-COMPOSE;ALG-LITERAL,procedural,math,Find f⁻¹ for a linear function,procedural-default,placement-v1
+FUN-DOMAIN,Domain,functions,7,FUN-EVAL;ALG-LIN-INEQ,conceptual,math,State the domain of a rational or root function,conceptual-default,placement-v1
+FUN-TRANSFORM,Transformations,functions,8,FUN-EVAL,conceptual,math,Describe or apply a shift/stretch to a formula,conceptual-default,placement-v1
+FUN-EXP,Exponential functions,functions,9,POW-ZERO-NEG;FUN-EVAL,procedural,math,Evaluate a·b^x; compound growth,procedural-default,placement-v1
+FUN-LOG-EVAL,Evaluate logarithms,functions,10,POW-ZERO-NEG;NOT-FUNC,procedural,math,Evaluate log_b(b^k),procedural-default,placement-v1
+FUN-LOG-RULES,Logarithm laws,functions,11,FUN-LOG-EVAL;POW-RULES,procedural,math,Combine or expand logarithms,procedural-default,placement-v1
+FUN-EXP-EQ,Exponential equations,functions,12,FUN-LOG-RULES;ALG-LIN-2STEP,procedural,math,Solve b^(ax+c)=b^k or with logarithms,procedural-default,placement-v1
+GEO-RECT,Perimeter and area of rectangles,geometry,1,ARI-MUL-FACTS,procedural,math,Perimeter and area of rectangles from side lengths,procedural-default,placement-v1
+GEO-ANGLES,Angle facts,geometry,2,ARI-SUB-MULTI,procedural,math,"Missing angle in a triangle, on a line or around a point",procedural-default,placement-v1
+GEO-TRI-AREA,Triangle area,geometry,3,GEO-RECT;FRA-MUL,procedural,math,Area of a triangle from base and height,procedural-default,placement-v1
+GEO-CIRCLE,Circles,geometry,4,DEC-MUL-DIV;POW-INT-EXP,procedural,math,Circumference and area in terms of π,procedural-default,placement-v1
+GEO-PYTHAG,Pythagorean theorem,geometry,5,POW-SQRT,procedural,math,Missing side of a right triangle,procedural-default,placement-v1
+GEO-VOLUME,Volume,geometry,6,GEO-RECT;GEO-CIRCLE,procedural,math,Volume of prisms and cylinders,procedural-default,placement-v1
+GEO-SIMILAR,Similarity,geometry,7,RAT-PROPORTION,procedural,math,Missing length in similar figures,procedural-default,placement-v1
+GEO-DIST,Distance between points,geometry,8,GEO-PYTHAG;INT-ADD-SUB,procedural,math,Distance between two coordinate points,procedural-default,placement-v1
+GEO-MIDPOINT,Midpoint,geometry,9,FRA-MEANING;INT-ADD-SUB,procedural,math,Midpoint of a segment,procedural-default,placement-v1
+GEO-CIRCLE-EQ,Circle equation,geometry,10,GEO-DIST;ALG-POLY-MUL,conceptual,math,Centre and radius from (x−h)²+(y−k)²=r²,conceptual-default,placement-v1
+TRG-RATIOS,Right-triangle ratios,trigonometry,1,GEO-PYTHAG;FRA-SIMPLIFY,procedural,math,"sin, cos, tan as side ratios",procedural-default,placement-v1
+TRG-SPECIAL,Special-angle values,trigonometry,2,TRG-RATIOS;POW-RADICAL,procedural,math,"Exact sin/cos/tan of 30°, 45°, 60°",procedural-default,placement-v1
+TRG-RADIAN,Radians,trigonometry,3,GEO-CIRCLE;FRA-MUL,procedural,math,Convert degrees ↔ radians,procedural-default,placement-v1
+TRG-UNIT-CIRCLE,Unit circle,trigonometry,4,TRG-SPECIAL;TRG-RADIAN,procedural,math,Exact values at standard angles in all quadrants,procedural-default,placement-v1
+TRG-IDENTITY,Pythagorean identity,trigonometry,5,TRG-UNIT-CIRCLE,procedural,math,Use sin²+cos²=1 to find a missing value,procedural-default,placement-v1
+TRG-SOLVE,Trigonometric equations,trigonometry,6,TRG-UNIT-CIRCLE;ALG-LIN-2STEP,procedural,math,Solutions of sin x = k on an interval,procedural-default,placement-v1
+TRG-LAWS,Law of sines and cosines,trigonometry,7,TRG-RATIOS;ALG-LITERAL,procedural,math,Missing side with the law of cosines,procedural-default,placement-v1
+STA-MEAN-MEDIAN,"Mean, median, mode",statistics,1,ARI-DIV-LONG;NUM-COMPARE,procedural,math,"Mean, median and mode of a small data set",procedural-default,placement-v1
+STA-RANGE,Range and spread,statistics,2,STA-MEAN-MEDIAN,procedural,math,Range and interquartile range,procedural-default,placement-v1
+STA-PROB,Basic probability,statistics,3,FRA-SIMPLIFY,procedural,math,Probability of an event with equally likely outcomes,procedural-default,placement-v1
+STA-PROB-COMP,Compound probability,statistics,4,STA-PROB;FRA-MUL,procedural,math,"Independent ""and"" / mutually exclusive ""or"" probabilities",procedural-default,placement-v1
+STA-COUNT,Counting principle,statistics,5,ARI-MUL-MULTI,procedural,math,Number of outcomes by the multiplication principle,procedural-default,placement-v1
+STA-PERM-COMB,Permutations and combinations,statistics,6,STA-COUNT;ARI-DIV-LONG,procedural,math,nPr and nCr,procedural-default,placement-v1
+STA-EXPECT,Expected value,statistics,7,STA-PROB-COMP;DEC-MUL-DIV,procedural,math,Expected value of a discrete random variable,procedural-default,placement-v1
+STA-STDDEV,Standard deviation,statistics,8,STA-MEAN-MEDIAN;POW-SQRT,procedural,math,Population standard deviation of a small data set,procedural-default,placement-v1
+STA-COND,Conditional probability,statistics,9,STA-PROB-COMP,procedural,math,P(A|B) from a table or counts,procedural-default,placement-v1
+SEQ-ARITH,Arithmetic sequences,advanced-hs,1,ALG-EVAL,procedural,math,n-th term of an arithmetic sequence,procedural-default,placement-v1
+SEQ-GEOM,Geometric sequences,advanced-hs,2,POW-INT-EXP;ALG-EVAL,procedural,math,n-th term of a geometric sequence,procedural-default,placement-v1
+SEQ-SUM,Series sums,advanced-hs,3,SEQ-ARITH;SEQ-GEOM;NOT-SIGMA,procedural,math,Sum of a finite arithmetic or geometric series,procedural-default,placement-v1
+CPX-ARITH,Complex arithmetic,advanced-hs,4,ALG-POLY-MUL,procedural,math,"Add/multiply complex numbers, i²=−1",procedural-default,placement-v1
+RSN-PATTERN,Generalize a pattern,reasoning,1,ALG-EVAL,conceptual,math,Give the n-th term of a figurative/number pattern,conceptual-default,placement-v1
+RSN-LOGIC,Truth of statements,reasoning,2,NOT-SET,conceptual,text,Decide whether a quantified statement is true and give a counterexample if not,conceptual-default,placement-v1
+RSN-COUNTEREX,Counterexamples,reasoning,3,RSN-LOGIC,conceptual,text,Give a counterexample to a false general claim,conceptual-default,placement-v1
+RSN-PROOF-READ,Find the flaw in an argument,reasoning,4,ALG-LIN-BOTH,conceptual,text,Identify the invalid step in a short algebraic argument,conceptual-default,placement-v1
+CAL-LIMIT,Limits (algebraic),calculus,1,ALG-FACTOR-TRI;NOT-CALC,procedural,math,Evaluate a limit by factoring/cancelling,procedural-default,placement-v1
+CAL-DERIV-POWER,Power-rule derivatives,calculus,2,POW-RULES;NOT-CALC,procedural,math,Differentiate polynomials,procedural-default,placement-v1
+CAL-DERIV-RULES,Product and chain rules,calculus,3,CAL-DERIV-POWER;FUN-COMPOSE,procedural,math,Differentiate products and compositions,procedural-default,placement-v1
+CAL-TANGENT,Tangent slope,calculus,4,CAL-DERIV-POWER;FUN-LINE-EQ,procedural,math,Slope or equation of a tangent line,procedural-default,placement-v1
+CAL-ANTIDERIV,Antiderivatives,calculus,5,CAL-DERIV-POWER,procedural,math,Antiderivative of a polynomial,procedural-default,placement-v1
+CAL-DEF-INT,Definite integrals,calculus,6,CAL-ANTIDERIV;FRA-ADD-UNLIKE,procedural,math,Evaluate a definite integral of a polynomial,procedural-default,placement-v1
+CAL-GEOM-SERIES,Infinite geometric series,calculus,7,SEQ-SUM;CAL-LIMIT,procedural,math,Sum of a convergent geometric series,procedural-default,placement-v1
+CAL-PARTIAL,Partial derivatives,calculus,8,CAL-DERIV-POWER,procedural,math,First partial derivatives of a polynomial in two variables,procedural-default,placement-v1
+LIN-VECTOR,Vector operations,linear-algebra,1,INT-MUL-DIV,procedural,math,Add and scale vectors,procedural-default,placement-v1
+LIN-DOT,Dot product,linear-algebra,2,LIN-VECTOR,procedural,math,Dot product of two vectors,procedural-default,placement-v1
+LIN-MAT-MUL,Matrix multiplication,linear-algebra,3,LIN-DOT,procedural,math,Product of 2×2 matrices,procedural-default,placement-v1
+LIN-DET,Determinant 2×2,linear-algebra,4,INT-MUL-DIV,procedural,math,Determinant of a 2×2 matrix,procedural-default,placement-v1
+LIN-INVERSE,Inverse 2×2,linear-algebra,5,LIN-DET;FRA-MUL,procedural,math,Inverse of a 2×2 matrix,procedural-default,placement-v1
+LIN-EIGEN,Eigenvalues 2×2,linear-algebra,6,LIN-DET;ALG-QUAD-SOLVE,procedural,math,Eigenvalues of a 2×2 matrix,procedural-default,placement-v1
+DIS-SETS,Set operations,discrete,1,NOT-SET,procedural,math,Size of union/intersection/complement,procedural-default,placement-v1
+DIS-MOD,Modular arithmetic,discrete,2,ARI-DIV-LONG,procedural,math,Evaluate a mod n; simple congruences,procedural-default,placement-v1
+DIS-INDUCTION,Read an induction proof,discrete,3,RSN-PROOF-READ;SEQ-SUM,conceptual,text,State the base case and inductive step of a given claim,conceptual-default,placement-v1
+DIS-GRAPH,Graph basics,discrete,4,ARI-ADD-MULTI,procedural,math,Edges from degrees (handshake lemma),procedural-default,placement-v1
+ODE-SEPARABLE,Separable ODEs,differential-equations,1,CAL-ANTIDERIV;FUN-LOG-RULES,procedural,math,Solve y'=ky with an initial condition,procedural-default,placement-v1
