@@ -69,7 +69,7 @@ t('M2 compatibility retained',post({version:'m2-probe-1',op:'read',id,key:KEY}).
 
 
 const env='test', id4='probe4-'+'a'.repeat(32), sid4='testsession4-'+'b'.repeat(32);
-const display4={prompt:"=literal\nUnicode √ π 'quoted'",latex:'2+2',responseKind:'math',policyVersion:'placement-3',contentVersion:'content-m4-test',selectionReason:'arithmetic:survey-middle',strand:'arithmetic',followupOf:null,confidenceRequested:false,confidence:null,visual:null};
+const display4={prompt:"=literal\nUnicode √ π 'quoted'",latex:'2+2',responseKind:'math',policyVersion:'placement-3',plannerBuild:'synthetic-test',contentVersion:'content-m4-test',selectionReason:'arithmetic:survey-middle',strand:'arithmetic',followupOf:null,confidenceRequested:false,confidence:null,visual:null};
 const row4=[id4,now,sid4,'assessment','SYNTHETIC','fixture.m4','1','{"n":2}',JSON.stringify(display4),'{"value":"4"}','{"latex":"4","text":""}',"'=1+1\n+SUM(1,2)\nπ",'correct',1000,0,1,'[]','engine-m4-1','fixture-1','2026-01-01T00:00:00.000Z',now,800,1,'paper','synthetic'];
 const req4=(kind,row,environment='test',op='write')=>({version:'m4-record-1',op,environment,key:KEY,kind,id:row[0],row});
 const cap4=environment=>({version:'m4-record-1',op:'capability',environment,key:KEY});
@@ -87,6 +87,7 @@ const bad=(i,v)=>row4.map((x,j)=>i===j?v:x);
 for(const [name,i,v] of [['bad mode',3,'practice'],['bad result',12,'invalid_input'],['bad duration',13,5],['active > elapsed',21,1001],['noninteger interruptions',22,0.5],['bad modality',23,'calculator'],['bad JSON',7,'{'],['bad display schema',8,'{}'],['bad answer structure',10,'{}'],['bad expected JSON',9,'not json'],['hints',14,1],['attempt number',15,2],['oversize work',11,'x'.repeat(8001)]])t('M4 rejects '+name,post(req4('attempt',bad(i,v))).code==='INVALID');
 t('M4 rejects text in math field',post(req4('attempt',bad(10,'{"latex":"4","text":"not math"}'))).code==='INVALID');
 t('M4 rejects confidence not requested',post(req4('attempt',bad(8,JSON.stringify({...display4,confidence:'high'})))).code==='INVALID');
+t('M4 rejects missing planner build',post(req4('attempt',bad(8,JSON.stringify({...display4,plannerBuild:undefined})))).code==='INVALID');
 t('M4 rejects invalid policy',post(req4('attempt',bad(8,JSON.stringify({...display4,policyVersion:'other'})))).code==='INVALID');
 t('M4 no test sheet from rejected calls',!sheets.M4_Test);
 const s4=[sid4,'assessment','2026-01-01T00:00:00.000Z','','started'];
