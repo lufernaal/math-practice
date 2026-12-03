@@ -2,7 +2,7 @@ import {generators,familiarization} from '../content/index.js';
 import {symbols} from './symbols.js';
 import {store,uid,nextItem,makeRecord,fixture,enqueue,ack,transmit,verifyFixture,validEndpoint,validKey} from './model.js';
 const $=id=>document.getElementById(id), KEY='math-practice:m3:local', CONF='math-practice:m3:config';
-let st,screen='home',busy=false,syncing=false,clockStart=null,ready=false,blocked=false;
+let st,screen='home',busy=false,syncing=false,reconnectPending=false,clockStart=null,ready=false,blocked=false;
 const notice=s=>$('notice').textContent=s;
 const feedback=s=>$('feedback').textContent=s;
 function fatal(){blocked=true;stopClock();notice('Local data could not be saved or the editor failed. Stop here; reload or export existing test data.');$('submit').disabled=true;$('nonanswers').querySelectorAll('button').forEach(b=>b.disabled=true);}
@@ -51,7 +51,7 @@ function submit(){
 function connect(){const endpoint=$('endpoint').value.trim(),key=$('key').value.trim();if(!validEndpoint(endpoint)||!validKey(key))throw Error('Enter the existing deployment URL and key.');return {endpoint,key}}
 async function drain(){
  if(syncing||!st||blocked)return;let config;try{config=connect()}catch(_){return;}
- syncing=true;try{while(st.get().queue.length){const row=st.get().queue[0];const response=await transmit(config,row);ack(st,row,response);status();}notice('Synthetic queue synchronized.');}catch(_){notice('Synthetic send not confirmed. Queue retained; retry when connected.');}finally{syncing=false;status();}
+ syncing=true;try{while(st.get().queue.length){const latest=connect();if(latest.endpoint!==config.endpoint||latest.key!==config.key)throw Error('Connection changed');const row=st.get().queue[0];const response=await transmit(config,row);ack(st,row,response);status();}notice('Synthetic queue synchronized.');}catch(_){notice('Synthetic send not confirmed. Queue retained; retry when connected.');}finally{syncing=false;status();if(reconnectPending){reconnectPending=false;drain()}}
 }
 function exportData(){const data=JSON.stringify(st.get(),null,2);const url=URL.createObjectURL(new Blob([data],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='math-practice-m3-local-test.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function wire(){
@@ -67,12 +67,12 @@ function wire(){
  $('forget').onclick=()=>{sessionStorage.removeItem(CONF);sessionStorage.removeItem('math-practice:m2:config');$('key').value='';$('endpoint').value='';notice('Connection forgotten.')};
  $('queue').onclick=()=>safe(()=>{enqueue(st,fixture());status();notice('Fixed synthetic record queued.');});
  $('sync').onclick=()=>{try{connect();drain()}catch(_){notice('Enter valid connection settings.')}};$('export').onclick=()=>safe(exportData);
- $('verify').onclick=async()=>{if(syncing)return;syncing=true;try{const row=st.get().lastAck;if(!row)throw Error('Send a fixed synthetic record first.');await verifyFixture(connect(),row);notice('Verified: readback, repeat, conflicting ID, denied read/write and invalid request.');}catch(_){notice('Verification not confirmed. Check connection and send a synthetic record first.');}finally{syncing=false;}};
- window.addEventListener('online',drain);
+ $('verify').onclick=async()=>{if(syncing)return;syncing=true;try{const row=st.get().lastAck;if(!row)throw Error('Send a fixed synthetic record first.');await verifyFixture(connect(),row);notice('Verified: readback, repeat, conflicting ID, denied read/write and invalid request.');}catch(_){notice('Verification not confirmed. Check connection and send a synthetic record first.');}finally{syncing=false;if(reconnectPending){reconnectPending=false;drain()}}};
+ window.addEventListener('online',()=>{if(syncing)reconnectPending=true;else drain()});
  window.addEventListener('blur',()=>safe(()=>{if(clockStart!==null){stopClock();mutate(s=>s.session.current.interruptions++)}}));window.addEventListener('focus',startClock);
  setInterval(()=>{if(clockStart!==null){stopClock();startClock()}},5000);
- document.addEventListener('visibilitychange',()=>safe(()=>{if(screen==='demo'&&!session()?.feedback&&!session()?.done){if(document.hidden){persistDraft();stopClock();mutate(s=>s.session.current.interruptions++);}else startClock()}}));
- window.addEventListener('pagehide',()=>{if(screen==='demo'&&!session()?.feedback&&!session()?.done)safe(()=>{persistDraft();stopClock();mutate(s=>{s.session.paused=true;s.session.current.interruptions++})});});
+ document.addEventListener('visibilitychange',()=>safe(()=>{if(screen==='demo'&&!session()?.feedback&&!session()?.done){if(document.hidden){persistDraft();const wasActive=clockStart!==null;stopClock();if(wasActive)mutate(s=>s.session.current.interruptions++);}else startClock()}}));
+ window.addEventListener('pagehide',()=>{if(screen==='demo'&&!session()?.feedback&&!session()?.done)safe(()=>{persistDraft();const wasActive=clockStart!==null;stopClock();mutate(s=>{s.session.paused=true;if(wasActive)s.session.current.interruptions++})});});
 }
 async function init(){
  if(!navigator.locks){notice('This browser does not support the single-session lock. Use a current desktop Chrome or Brave.');return;}
