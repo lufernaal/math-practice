@@ -32,7 +32,7 @@ with sync_playwright() as p:
     t('start disabled before familiarization', pg.is_disabled('#start'))
     # ---- familiarization with real keyboard/panel ----
     pg.click('#warm'); pg.wait_for_timeout(400)
-    pg.evaluate("document.getElementById('answer').smartSuperscript=false")  # engine requirement (see review)
+    assert pg.evaluate("document.getElementById('answer').smartSuperscript")==False, 'engine must disable smartSuperscript'  # set by engine since aa77997
     def sym(title): pg.click(f'#symbols button[title="Insert {title}"]'); pg.wait_for_timeout(80)
     def typ(s): pg.keyboard.type(s,delay=35)
     def key(*k):
