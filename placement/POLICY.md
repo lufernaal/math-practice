@@ -1,6 +1,6 @@
 # Placement policy — placement-3 (approved by the learner 2026-12-03; implementation placement-3.1)
 
-Status: proposed by Claude, revised after two ChatGPT reviews (2026-12-03); methodology accepted by ChatGPT for presentation to the learner. Not binding until ChatGPT review and learner approval (DECISIONS entry with this exact version). Implements CONSTITUTION §11; no change to mastery thresholds.
+Status: APPROVED. Proposed by Claude, revised after two ChatGPT reviews, approved by the learner on 2026-12-03 (DECISIONS entry "placement-3", commit a076992), including the budgets below. Implementation build placement-3.1 (PLANNER_BUILD) changes no methodology. Implements CONSTITUTION §11; no change to mastery thresholds.
 
 ## Map
 - `curriculum/skills.csv` (built by `tools/build_map.py`, which fails on unresolved prerequisites, duplicates and cycles): 132 nodes, 17 strands. A **provisional probe map**, not a full curriculum.
@@ -35,7 +35,7 @@ Signals used for scheduling: Demonstrated → success, Not acquired → failure,
 6. **Confirm:** every success and every node next to a change of signal is followed up until classified (distinct families first; up to 3 eligible items for an inconsistent node).
 7. Nodes with only interpretation evidence get another form; nodes awaiting review wait.
 
-## Budgets and stopping (proposed values — need learner approval)
+## Budgets and stopping (approved with placement-3)
 - **First pass:** 12 items per strand, 4 per node. These end the *first pass*, not the question: the strand is reported with `stopReason: first-pass budget reached`, its unresolved nodes listed, and `reassessmentSuggested: true` for a later targeted pass.
 - Otherwise the strand's first pass ends with the reason stated: `paused: awaiting review`, `paused: items unavailable`, `open questions remain` (unverified / inconsistent / not understood nodes), or `no informative probe left`. Anything but the last sets `reassessmentSuggested`. Untested nodes stay Not assessed; strengths outside the probed nodes can still be missed, and the report says so.
 - The placement result is always a **first pass** (`firstPassOnly: true`) and states the number of answers still awaiting review.
