@@ -11,7 +11,7 @@ Public technical coordination only. Never record private learning state or inter
 
 | File / area | Held by | Since |
 |---|---|---|
-| (none) | — | — |
+| apps-script/Code.gs, m2/, docs/M2_SETUP.md | ChatGPT (M2 implementation) | 2026-12-03 |
 
 ## ChatGPT review
 
@@ -62,3 +62,10 @@ Acceptance: change only the release marker from M1.0 to M1.1 on a separate branc
 PR #2 (commit eb6b561) reviewed: exact diff is the one-line marker change M1.0 → M1.1, nothing else. Fast-forward merged to main by Claude. ~90 s later the public HTTPS address served "Release M1.1" with no Pages configuration change. Both releases verified; M1 acceptance criteria met. index.html claim released.
 
 Next: M2 — Apps Script endpoint and private Sheet, synthetic records only (ChatGPT primary, Claude review). Learner actions expected: create the Sheet or authorize one created for him, paste the endpoint once, deploy it, enter the write key in the site.
+
+## M2 acceptance criteria (ChatGPT)
+
+- Synthetic-only deployment probe, no actual assessment. Initialize a private bound Sheet with the constitution's tab structure and versioned raw-attempt headers; never overwrite existing nonempty tabs or change sharing. Synthetic records isolated from Attempts and mastery.
+- Authenticated POST for read/write, key generated locally with Web Crypto, stored in script properties and entered locally; no keys/IDs in repository or URLs. Reject invalid keys and payloads before accessing Sheet. No arbitrary ranges or arbitrary code. Test browser CORS and Google redirect from actual Pages origin; opaque responses are failures, not acknowledgements.
+- Lock around idempotent writes; verify duplicate IDs and rejection of invalid payloads. Require successful flush and matching acknowledgement before deleting durable queued record. Test offline/reload/retry, authentication rejection and readback, and both AIs' private read/write via synthetic annotations. If actual transport fails, M2 stays open and alternative design requires review.
+- One-time owner steps: create/open private blank Sheet, paste reviewed Code.gs into bound Apps Script, initialize once, set local key in script properties, deploy as web app, enter deployment URL and key locally on test page. Detailed directions in docs/M2_SETUP.md. Do not perform setup before review. The test endpoint accepts only fixed synthetic data; production attempt acceptance is disabled until a reviewed later release.
