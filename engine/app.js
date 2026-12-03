@@ -83,7 +83,7 @@ async function init(){
  const config=JSON.parse(sessionStorage.getItem(CONF)||sessionStorage.getItem('math-practice:m2:config')||'null');if(config&&validEndpoint(config.endpoint)&&validKey(config.key)){$('endpoint').value=config.endpoint;$('key').value=config.key;}
  // Fail closed: no alternative plain-text math editor or external CDN fallback.
  await Promise.race([customElements.whenDefined('math-field'),new Promise((_,reject)=>setTimeout(()=>reject(Error('Editor unavailable')),5000))]);
- if(typeof $('answer').insert!=='function')throw Error('Editor unavailable');ready=true;wire();showHome();notice('Engineering preview — local demonstrations only.');if(st.get().queue.length)drain();
+ if(typeof $('answer').insert!=='function')throw Error('Editor unavailable');if(window.MathfieldElement){MathfieldElement.soundsDirectory=null;MathfieldElement.plonkSound=null;MathfieldElement.keypressSound=null;}ready=true;wire();showHome();notice('Engineering preview — local demonstrations only.');if(st.get().queue.length)drain();
  }catch(_){notice('Editor or local storage unavailable. This preview cannot run.');}
  await new Promise(()=>{});
  });
