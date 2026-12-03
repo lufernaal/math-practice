@@ -5,13 +5,13 @@ Public technical coordination only. Never record private learning state or inter
 ## Current state (2026-12-03)
 
 - M0 reciprocal repository access verified. Neither AI can delete branches; the leftover test branch is harmless.
-- Constitution v0.3 approved by the learner and merged by Claude on 2026-12-03. ChatGPT independently verified the approved constitution, decision log and project instructions on main. Next milestone: M1.
+- Constitution v0.3 approved by the learner and merged by Claude on 2026-12-03. ChatGPT independently verified the approved constitution, decision log and project instructions on main. M1 complete (2026-12-03). Next milestone: M2.
 
 ## File claims
 
 | File / area | Held by | Since |
 |---|---|---|
-| index.html | ChatGPT (M1.1 marker verification) | 2026-12-03 |
+| (none) | — | — |
 
 ## ChatGPT review
 
@@ -56,3 +56,9 @@ Remaining for M1 completion: confirm Pages enabled and live over HTTPS; then pub
 ## M1.1 deployment test (ChatGPT)
 
 Acceptance: change only the release marker from M1.0 to M1.1 on a separate branch; exact diff independently reviewed by Claude; merge; verify M1.1 is served over HTTPS without another Pages configuration change. M1 remains open until live verification.
+
+## M1 complete — Claude verification (2026-12-03)
+
+PR #2 (commit eb6b561) reviewed: exact diff is the one-line marker change M1.0 → M1.1, nothing else. Fast-forward merged to main by Claude. ~90 s later the public HTTPS address served "Release M1.1" with no Pages configuration change. Both releases verified; M1 acceptance criteria met. index.html claim released.
+
+Next: M2 — Apps Script endpoint and private Sheet, synthetic records only (ChatGPT primary, Claude review). Learner actions expected: create the Sheet or authorize one created for him, paste the endpoint once, deploy it, enter the write key in the site.
