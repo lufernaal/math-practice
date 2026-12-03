@@ -1,6 +1,7 @@
 // Placement planner (policy: placement/POLICY.md). Pure and deterministic: no DOM, storage,
 // network, randomness or learner data. State is JSON-safe; every function returns a new state.
-export const PLACEMENT_VERSION = 'placement-3.1';
+export const PLACEMENT_VERSION = 'placement-3'; // approved policy version (DECISIONS)
+export const PLANNER_BUILD = 'placement-3.1'; // implementation revision under that policy
 
 // First-pass budgets. Proposed values; they end a first pass, they do not establish conclusions.
 export const LIMITS = Object.freeze({ firstPassItemsPerStrand: 12, itemsPerNode: 4, invalidPerNode: 2 });
@@ -291,5 +292,5 @@ export function classifications(state) {
         || touched.length * 2 < s.ladder.length || noProbe(name).length > 0 };
   }
   const pending = Object.values(nodes).reduce((t, n) => t + n.pendingReview, 0);
-  return { version: PLACEMENT_VERSION, firstPassOnly: true, outstandingReview: pending, nodes, strands };
+  return { version: PLACEMENT_VERSION, build: PLANNER_BUILD, firstPassOnly: true, outstandingReview: pending, nodes, strands };
 }
