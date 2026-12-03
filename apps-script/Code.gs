@@ -194,8 +194,8 @@ function m4ValidRow_(kind,env,row) {
     try{
       const parameters=m4Json_(row[7],16000),display=m4Json_(row[8],24000),expected=m4Json_(row[9],16000),answer=m4Json_(row[10],24000),tags=m4Json_(row[16],8000);
       if(!parameters||typeof parameters!=='object'||Array.isArray(parameters))return false;
-      if(!m4Keys_(display,'confidence,confidenceRequested,contentVersion,followupOf,latex,policyVersion,prompt,responseKind,selectionReason,strand,visual'))return false;
-      if(!m4Text_(display.prompt,8000)||!m4Text_(display.latex,8000)||!['math','text'].includes(display.responseKind)||!m4Token_(display.contentVersion)||display.policyVersion!==M4_POLICY||!m4Token_(display.selectionReason)||!m4Token_(display.strand))return false;
+      if(!m4Keys_(display,'confidence,confidenceRequested,contentVersion,followupOf,latex,plannerBuild,policyVersion,prompt,responseKind,selectionReason,strand,visual'))return false;
+      if(!m4Text_(display.prompt,8000)||!m4Text_(display.latex,8000)||!['math','text'].includes(display.responseKind)||!m4Token_(display.contentVersion)||!m4Token_(display.plannerBuild)||display.policyVersion!==M4_POLICY||!m4Token_(display.selectionReason)||!m4Token_(display.strand))return false;
       if(display.followupOf!==null&&!id(display.followupOf,'attempt'))return false;
       if(typeof display.confidenceRequested!=='boolean'||(!display.confidenceRequested&&display.confidence!==null)||![null,'low','medium','high'].includes(display.confidence))return false;
       // visual is inert JSON metadata. Rendering is separately restricted by the engine.
