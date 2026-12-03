@@ -1,0 +1,40 @@
+import { Rational } from '../lib/rational.js';
+import { readAnswer } from '../lib/answer.js';
+import { int } from '../lib/random.js';
+
+// ARI-ADD-1D — single-digit addition fact (fluency node). Exact integer answer.
+export const addSingleDigit = {
+  id: 'gen.ari.add-1d',
+  version: '1.0.0',
+  nodeId: 'ARI-ADD-1D',
+  gradingRuleVersion: 'exact-integer-1',
+  acceptanceRule: 'exact',
+  generate(rng) {
+    const a = int(rng, 2, 9), b = int(rng, 2, 9);
+    return {
+      family: 'add-1d',
+      parameters: { a, b },
+      prompt: 'Calculate.',
+      latex: `${a}+${b}`,
+      expected: { value: String(a + b) },
+    };
+  },
+  grade(item, answer) {
+    const r = readAnswer(answer);
+    if (!r) return { result: 'invalid_input', errorTags: [] };
+    // Exact rule: a plain integer is required; "7+8" or "30/2" are not answers to a fact item.
+    if (r.form !== 'integer' || r.negated) {
+      return r.value.eq(Rational.of(BigInt(item.expected.value)))
+        ? { result: 'incorrect', errorTags: ['not_in_required_form'] }
+        : { result: 'incorrect', errorTags: [] };
+    }
+    const got = Number(r.value.n), want = Number(item.expected.value);
+    if (got === want) return { result: 'correct', errorTags: [] };
+    const { a, b } = item.parameters;
+    const tags = [];
+    if (Math.abs(got - want) === 1) tags.push('off_by_one');
+    if (got === Math.abs(a - b)) tags.push('subtracted_instead');
+    if (got === a * b) tags.push('multiplied_instead');
+    return { result: 'incorrect', errorTags: tags };
+  },
+};

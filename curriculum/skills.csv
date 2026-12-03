@@ -1,0 +1,5 @@
+node_id,name,domain,prerequisites,type,mastery_rule,status
+ARI-ADD-1D,Single-digit addition facts,arithmetic,,fluency,fluency-default,provisional-m3
+FRA-ADD-UNLIKE,Add proper fractions with unlike denominators,rational,FRA-EQUIV;FRA-ADD-LIKE;ARI-MUL-FACTS,procedural,procedural-default,provisional-m3
+FRA-SIMPLIFY,Write a fraction in lowest terms,rational,FRA-EQUIV;ARI-DIV-FACTS,procedural,procedural-default,provisional-m3
+ALG-LIN-1STEP,Solve one-step linear equations with integer solutions,algebra,INT-ADD-SUB;INT-MUL-DIV;ALG-EQ-MEANING,procedural,procedural-default,provisional-m3
