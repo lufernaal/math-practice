@@ -1,17 +1,19 @@
 import { Rational } from '../lib/rational.js';
 import { readAnswer, nonOkGrade } from '../lib/answer.js';
-import { int } from '../lib/random.js';
+import { mixRng, int } from '../lib/random.js';
 
 // ARI-ADD-1D — single-digit addition fact (fluency node). Exact integer answer.
 export const addSingleDigit = {
   id: 'gen.ari.add-1d',
-  version: '1.2.0',
+  version: '1.3.0',
   nodeId: 'ARI-ADD-1D',
   families: ['add-1d'],
+  acceptanceRules: { 'add-1d': 'exact' },
   requiredFamilies: [],
   gradingRuleVersion: 'exact-integer-2',
   acceptanceRule: 'exact',
-  generate(rng, _opts = {}) {
+  generate(rng0, _opts = {}) {
+    const rng = mixRng(rng0);
     const a = int(rng, 2, 9), b = int(rng, 2, 9);
     return {
       family: 'add-1d',

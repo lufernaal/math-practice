@@ -1,6 +1,6 @@
 import { Rational, gcd } from '../lib/rational.js';
 import { readAnswer, nonOkGrade, FINAL_FORMS } from '../lib/answer.js';
-import { int } from '../lib/random.js';
+import { mixRng, int } from '../lib/random.js';
 
 const R = (n, d = 1) => Rational.of(BigInt(n), BigInt(d));
 const fromExpected = (e) => Rational.fromJSON(e);
@@ -10,13 +10,15 @@ const fromExpected = (e) => Rational.fromJSON(e);
 // or exact decimal. An unevaluated calculation (e.g. the prompt copied back) is not a result.
 export const addUnlikeFractions = {
   id: 'gen.fra.add-unlike',
-  version: '1.2.0',
+  version: '1.3.0',
   nodeId: 'FRA-ADD-UNLIKE',
   families: ['add-unlike-proper'],
+  acceptanceRules: { 'add-unlike-proper': 'value-equivalent' },
   requiredFamilies: [],
   gradingRuleVersion: 'value-equivalent-final-2',
   acceptanceRule: 'value-equivalent',
-  generate(rng, _opts = {}) {
+  generate(rng0, _opts = {}) {
+    const rng = mixRng(rng0);
     let b, d;
     do { b = int(rng, 2, 9); d = int(rng, 2, 9); } while (b === d);
     const a = int(rng, 1, b - 1), c = int(rng, 1, d - 1);
@@ -54,13 +56,15 @@ export const addUnlikeFractions = {
 // for this objective and tagged so.
 export const simplifyFraction = {
   id: 'gen.fra.simplify',
-  version: '1.2.0',
+  version: '1.3.0',
   nodeId: 'FRA-SIMPLIFY',
   families: ['simplify-proper'],
+  acceptanceRules: { 'simplify-proper': 'form-required' },
   requiredFamilies: [],
   gradingRuleVersion: 'form-lowest-terms-2',
   acceptanceRule: 'form-required',
-  generate(rng, _opts = {}) {
+  generate(rng0, _opts = {}) {
+    const rng = mixRng(rng0);
     let p, q;
     do { q = int(rng, 2, 12); p = int(rng, 1, q - 1); } while (gcd(BigInt(p), BigInt(q)) !== 1n);
     const k = int(rng, 2, 9);

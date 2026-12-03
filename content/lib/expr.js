@@ -7,7 +7,7 @@ const MAX_LEN = 400, MAX_DEPTH = 30;
 export class Incomplete extends Error {}
 export class Unsupported extends Error {}
 
-export function prepare(latex) {
+export function prepare(latex, opts = {}) {
   if (typeof latex !== 'string' || !latex.trim()) throw new Incomplete();
   if (latex.length > MAX_LEN) throw new Unsupported();
   if (/\\placeholder/.test(latex)) throw new Incomplete();
@@ -15,13 +15,14 @@ export function prepare(latex) {
   // Matrix row separators: keep '\\\\' intact before spacing commands are stripped ('\\\\ 3' must not become '\\3').
   let s = latex.replace(/\\\\\s+/g, '\\\\')
     .replace(/\\operatorname\{([a-z]+)\}/g, '\\$1').replace(/\\mathrm\{([a-z]+)\}/g, '\\$1')
-    .replace(/\^\{?\\circ\}?|\\circ|\\degree|°/g, '')
     .replace(/\\lt(?![a-z])/g, '<').replace(/\\gt(?![a-z])/g, '>')
     .replace(/\\leqslant|\\leq|\\le(?![a-z])/g, '≤').replace(/\\geqslant|\\geq|\\ge(?![a-z])/g, '≥')
     .replace(/\\neq|\\ne(?![a-z])/g, '≠')
     .replace(/\\lvert|\\rvert|\\vert|\\mid/g, '|')
     .replace(/\\exponentialE/g, 'e')
     .replace(/\\sqrt\s*([0-9a-zA-Z])/g, '\\sqrt{$1}');
+  // Degree marks only where the item asks for degrees; elsewhere they would change the meaning.
+  if (/\\circ|\\degree|°/.test(s)) { if (!opts.degrees) throw new Unsupported(); s = s.replace(/\^\{?\\circ\}?|\\circ|\\degree|°/g, ''); }
   s = normalizeLatex(s);
   if (s === null) throw new Unsupported();
   return s;
@@ -41,7 +42,7 @@ export function parseExpr(src) {
     const m = /^(\d+\.?\d*|\.\d+)/.exec(src.slice(i));
     if (!m) return null;
     i += m[0].length;
-    return { t: 'num', v: parseFloat(m[0]), decimal: m[0].includes('.') && !/\.$/.test(m[0]) || m[0].startsWith('.') };
+    return { t: 'num', v: parseFloat(m[0]), raw: m[0], decimal: m[0].includes('.') && !/\.$/.test(m[0]) || m[0].startsWith('.') };
   }
   const FUNCS = ['sin', 'cos', 'tan', 'ln', 'log', 'exp'];
   function atom() {

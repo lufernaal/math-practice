@@ -1,11 +1,11 @@
 node_id,name,strand,level,prerequisites,type,response_kind,objective,mastery_rule,status
-NOT-ARITH-SYM,Meaning of + − × ÷ =,notation,1,,conceptual,math,"Rewrite an expression written with ×, ÷, · into an equal calculation and evaluate it",conceptual-default,placement-v1
+NOT-ARITH-SYM,Meaning of + − × ÷ =,notation,1,,conceptual,math,"Translate between ÷ and a fraction bar, and between repeated addition and ×; notation only, no calculation",conceptual-default,placement-v1
 NOT-INEQ,Inequality symbols,notation,2,NOT-ARITH-SYM,conceptual,math,"Decide the true symbol (<, >, =) between two numbers or write a statement using ≤ / ≥",conceptual-default,placement-v1
-NOT-FRAC-POW,Fraction bar and exponent notation,notation,3,NOT-ARITH-SYM,conceptual,math,"Evaluate a/b written as a fraction bar and a^n written as a power, distinguishing 2^3 from 2·3",conceptual-default,placement-v1
-NOT-VARIABLE,Letters as numbers; implicit multiplication,notation,4,NOT-FRAC-POW,conceptual,math,"Evaluate 3x, x², 2(x+1) for a given x",conceptual-default,placement-v1
-NOT-FUNC,Function notation f(x),notation,5,NOT-VARIABLE,conceptual,math,"Evaluate f(a) given f as a formula, distinguishing f(x+1) from f(x)+1",conceptual-default,placement-v1
+NOT-FRAC-POW,Fraction bar and exponent notation,notation,3,NOT-ARITH-SYM,conceptual,math,"Write repeated multiplication as a power and a fraction bar as ÷; notation only, no calculation",conceptual-default,placement-v1
+NOT-VARIABLE,Letters as numbers; implicit multiplication,notation,4,NOT-FRAC-POW,conceptual,math,"Write products of numbers and letters in standard algebra notation (implicit multiplication, exponents)",conceptual-default,placement-v1
+NOT-FUNC,Function notation f(x),notation,5,NOT-VARIABLE,conceptual,math,Identify the input and the output in a statement f(a) = b,conceptual-default,placement-v1
 NOT-SET,Set and interval notation,notation,6,NOT-INEQ,conceptual,math,"Count or list elements of A∪B, A∩B; translate an interval to an inequality",conceptual-default,placement-v1
-NOT-SIGMA,Summation notation,notation,7,NOT-VARIABLE,conceptual,math,Evaluate a short Σ expression,conceptual-default,placement-v1
+NOT-SIGMA,Summation notation,notation,7,NOT-VARIABLE,conceptual,math,"Read Σ notation: number of terms and first term, without summing",conceptual-default,placement-v1
 NOT-CALC,Limit / derivative / integral notation,notation,8,NOT-FUNC,conceptual,text,"Read lim, d/dx, ∫ and state what quantity is asked for",conceptual-default,placement-v1
 NUM-PLACE,Place value,number,1,,conceptual,math,Give the value of a digit or compose a number from place values,conceptual-default,placement-v1
 NUM-COMPARE,Compare and order whole numbers,number,2,NUM-PLACE,conceptual,math,Order whole numbers; give the largest or smallest,conceptual-default,placement-v1

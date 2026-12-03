@@ -3,6 +3,7 @@ import { make, Q, fracTex } from '../lib/make.js';
 import { int, pick, nonZeroInt } from '../lib/random.js';
 
 const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
+const shuffle = (r, xs) => { const a = [...xs]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const sgn = (v) => (v < 0 ? `-${-v}` : `+${v}`);
 const lin = (a, b, v = 'x') => `${a === 1 ? '' : a === -1 ? '-' : a}${v}${b === 0 ? '' : sgn(b)}`;
 const rat = (n, d, extra = {}) => ({ kind: 'rational', value: Q(n, d), answer: fracTex(n, d), ...extra });
@@ -65,8 +66,9 @@ export const batchC = [
     'perimeter': (r) => { const a = int(r, 3, 15), b = int(r, 3, 15); return { prompt: `A rectangle is ${a} m by ${b} m. What is its perimeter in m?`, latex: '', parameters: { a, b }, kind: 'integer', value: Q(2 * (a + b)), answer: `${2 * (a + b)}`, opts: { wrong: { gave_area: Q(a * b), added_two_sides: Q(a + b) } } }; },
   } }),
   make({ id: 'gen.geo.angles', nodeId: 'GEO-ANGLES', families: {
-    'triangle': (r) => { const a = int(r, 20, 80), b = int(r, 20, 160 - a); return { prompt: `Two angles of a triangle are ${a}° and ${b}°. What is the third angle in degrees?`, latex: '', parameters: { a, b }, kind: 'integer', value: Q(180 - a - b), answer: `${180 - a - b}`, opts: { wrong: { used_360: Q(360 - a - b) } } }; },
-    'around-a-point': (r) => { const a = int(r, 60, 150), b = int(r, 40, 150); return { prompt: `Three angles meet at a point. Two are ${a}° and ${b}°. What is the third in degrees?`, latex: '', parameters: { a, b }, kind: 'integer', value: Q(360 - a - b), answer: `${360 - a - b}`, opts: { wrong: { used_180: Q(180 - a - b) } } }; },
+    'straight-line': (r) => { const a = int(r, 20, 160); return { prompt: `Two angles lie on a straight line. One is ${a}°. What is the other in degrees?`, latex: '', parameters: { a }, kind: 'integer', value: Q(180 - a), answer: `${180 - a}`, opts: { degrees: true, wrong: { used_90: Q(90 - a), used_360: Q(360 - a) } } }; },
+    'triangle': (r) => { const a = int(r, 20, 80), b = int(r, 20, 160 - a); return { prompt: `Two angles of a triangle are ${a}° and ${b}°. What is the third angle in degrees?`, latex: '', parameters: { a, b }, kind: 'integer', value: Q(180 - a - b), answer: `${180 - a - b}`, opts: { degrees: true, wrong: { used_360: Q(360 - a - b) } } }; },
+    'around-a-point': (r) => { const a = int(r, 60, 150), b = int(r, 40, 150); return { prompt: `Three angles meet at a point. Two are ${a}° and ${b}°. What is the third in degrees?`, latex: '', parameters: { a, b }, kind: 'integer', value: Q(360 - a - b), answer: `${360 - a - b}`, opts: { degrees: true, wrong: { used_180: Q(180 - a - b) } } }; },
   } }),
   make({ id: 'gen.geo.tri-area', nodeId: 'GEO-TRI-AREA', families: {
     'base-height': (r) => { const b = int(r, 3, 20), h = int(r, 3, 20); return { prompt: `A triangle has base ${b} and height ${h}. What is its area?`, latex: '', parameters: { b, h }, ...rat(b * h, 2, { opts: { wrong: { forgot_half: Q(b * h) } } }) }; },
@@ -111,7 +113,7 @@ export const batchC = [
   } }),
   make({ id: 'gen.trg.radian', nodeId: 'TRG-RADIAN', requiredFamilies: ['to-radians', 'to-degrees'], families: {
     'to-radians': (r) => { const d = pick(r, [30, 45, 60, 90, 120, 135, 150, 180, 270]); const g = gcd(d, 180); return { prompt: `Convert ${d}° to radians, in terms of π.`, latex: '', parameters: { d }, kind: 'exact', value: { value: d * PI / 180 }, answer: 180 / g === 1 ? `${d / g}\\pi` : `\\frac{${d / g === 1 ? '' : d / g}\\pi}{${180 / g}}` }; },
-    'to-degrees': (r) => { const [p, q] = pick(r, [[1, 6], [1, 4], [1, 3], [2, 3], [3, 4], [5, 6], [3, 2]]); return { prompt: 'Convert to degrees.', latex: `\\frac{${p === 1 ? '' : p}\\pi}{${q}}`, parameters: { p, q }, kind: 'integer', value: Q(180 * p / q), answer: `${180 * p / q}` }; },
+    'to-degrees': (r) => { const [p, q] = pick(r, [[1, 6], [1, 4], [1, 3], [2, 3], [3, 4], [5, 6], [3, 2]]); return { prompt: 'Convert to degrees.', latex: `\\frac{${p === 1 ? '' : p}\\pi}{${q}}`, parameters: { p, q }, kind: 'integer', value: Q(180 * p / q), answer: `${180 * p / q}`, opts: { degrees: true } }; },
   } }),
   make({ id: 'gen.trg.unit-circle', nodeId: 'TRG-UNIT-CIRCLE', families: {
     'cosine': (r) => { const [p, q] = pick(r, [[2, 3], [3, 4], [5, 6], [7, 6], [5, 4], [4, 3], [5, 3], [7, 4], [11, 6]]); const v = Math.cos(p * PI / q); return { prompt: 'Give the exact value.', latex: `\\cos\\frac{${p}\\pi}{${q}}`, parameters: { p, q }, kind: 'exact', value: { value: v }, answer: exactTrig(v) }; },
@@ -130,11 +132,12 @@ export const batchC = [
     'cosine-120': (r) => { const [a, b, c] = pick(r, [[3, 5, 7], [5, 3, 7], [7, 8, 13], [5, 16, 19], [6, 10, 14]]); return { prompt: `In triangle ABC, a = ${a}, b = ${b} and angle C = 120°. Find c.`, latex: '', parameters: { a, b }, kind: 'exact', value: { value: c }, answer: `${c}` }; },
   } }),
   // ---------------- statistics ----------------
-  make({ id: 'gen.sta.mean-median', nodeId: 'STA-MEAN-MEDIAN', requiredFamilies: ['mean', 'median'], families: {
+  make({ id: 'gen.sta.mean-median', nodeId: 'STA-MEAN-MEDIAN', requiredFamilies: ['mean', 'median', 'mode'], families: {
+    'mode': (r) => { const m = int(r, 1, 20); const others = shuffle(r, [...new Set(Array.from({ length: 6 }, () => int(r, 21, 40)))].slice(0, 4)); const xs = shuffle(r, [m, m, m, ...others]); return { prompt: `Find the mode of: ${xs.join(', ')}`, latex: '', parameters: { xs }, kind: 'integer', value: Q(m), answer: `${m}` }; },
     'mean': (r) => { const n = int(r, 4, 7), xs = Array.from({ length: n }, () => int(r, 1, 20)); const s = xs.reduce((a, b) => a + b, 0); return { prompt: `Find the mean of: ${xs.join(', ')}`, latex: '', parameters: { xs }, ...rat(s, n) }; },
     'median': (r) => { const n = pick(r, [5, 6, 7, 8]), xs = Array.from({ length: n }, () => int(r, 1, 30)); const t = [...xs].sort((a, b) => a - b); const md = n % 2 ? [t[(n - 1) / 2], 1] : [t[n / 2 - 1] + t[n / 2], 2]; return { prompt: `Find the median of: ${xs.join(', ')}`, latex: '', parameters: { xs }, ...rat(md[0], md[1], { opts: { wrong: { unsorted_middle: n % 2 ? Q(xs[(n - 1) / 2]) : Q(xs[n / 2 - 1] + xs[n / 2], 2) } } }) }; },
   } }),
-  make({ id: 'gen.sta.range', nodeId: 'STA-RANGE', families: {
+  make({ id: 'gen.sta.range', nodeId: 'STA-RANGE', requiredFamilies: ['range', 'interquartile-range'], families: {
     'range': (r) => { const xs = Array.from({ length: int(r, 5, 8) }, () => int(r, -10, 40)); return { prompt: `Find the range of: ${xs.join(', ')}`, latex: '', parameters: { xs }, kind: 'integer', value: Q(Math.max(...xs) - Math.min(...xs)), answer: `${Math.max(...xs) - Math.min(...xs)}` }; },
     'interquartile-range': (r) => { const base = Array.from({ length: 8 }, () => int(r, 1, 50)).sort((a, b) => a - b); const q1 = (base[1] + base[2]) / 2, q3 = (base[5] + base[6]) / 2; return { prompt: `Find the interquartile range of these 8 values (lower quartile = median of the lowest four, upper quartile = median of the highest four): ${base.join(', ')}`, latex: '', parameters: { xs: base }, ...rat(base[5] + base[6] - base[1] - base[2], 2) }; },
   } }),

@@ -16,7 +16,7 @@ test('contract shape', () => {
   assert.match(CONTENT_VERSION, /^content-m[34]-\d+$/);
   for (const g of generators) {
     for (const k of ['id', 'version', 'nodeId', 'gradingRuleVersion', 'acceptanceRule']) assert.equal(typeof g[k], 'string', `${g.id}.${k}`);
-    assert.ok(['value-equivalent', 'form-required', 'exact', 'human-reviewed', 'per-item'].includes(g.acceptanceRule));
+    assert.ok(['value-equivalent', 'form-required', 'exact', 'human-reviewed', 'per-family'].includes(g.acceptanceRule));
     const rng = seeded(1);
     for (let i = 0; i < 300; i++) {
       const item = g.generate(rng);

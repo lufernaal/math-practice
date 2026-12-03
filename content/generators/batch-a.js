@@ -6,12 +6,13 @@ const N = (n) => `${n}`;
 const P = (v) => (v < 0 ? `(${v})` : `${v}`);
 const num = (kind, v, extra = {}) => ({ kind, value: Q(v), answer: N(v), ...extra });
 const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
+const shuffle = (r, xs) => { const a = [...xs]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 export const batchA = [
   // ---------------- notation ----------------
   make({ id: 'gen.not.arith-sym', nodeId: 'NOT-ARITH-SYM', families: {
-    'times-div': (r) => { const c = int(r, 2, 9), b = c * int(r, 2, 6), a = int(r, 2, 9); return { prompt: 'Calculate.', latex: `${a}\\times${b}\\div${c}`, parameters: { a, b, c }, ...num('integer', a * b / c, { opts: { wrong: { divided_first_wrongly: Q(a * b * c) } } }) }; },
-    'dot-bracket': (r) => { const a = int(r, 2, 9), b = int(r, 1, 9), c = int(r, 1, 9); return { prompt: 'Calculate.', latex: `${a}\\cdot(${b}+${c})`, parameters: { a, b, c }, ...num('integer', a * (b + c), { opts: { wrong: { ignored_brackets: Q(a * b + c) } } }) }; },
+    'division-as-fraction': (r) => { const a = int(r, 2, 40), b = int(r, 2, 12); return { prompt: 'Rewrite using a fraction bar instead of ÷. Do not calculate.', latex: `${a}\\div${b}`, parameters: { a, b }, kind: 'literal', value: { forms: [`\\frac{${a}}{${b}}`] }, answer: `\\frac{${a}}{${b}}` }; },
+    'repeated-addition-as-product': (r) => { const a = int(r, 2, 9), n = int(r, 3, 6); return { prompt: 'Write as a multiplication of two numbers (use ×). Do not calculate.', latex: Array(n).fill(a).join('+'), parameters: { a, n }, kind: 'literal', value: { forms: [`${n}\\times${a}`, `${a}\\times${n}`, `${n}\\cdot${a}`, `${a}\\cdot${n}`] }, answer: `${n}\\times${a}` }; },
   } }),
   make({ id: 'gen.not.ineq', nodeId: 'NOT-INEQ', families: {
     'fraction-vs-decimal': (r) => { const q = pick(r, [4, 5, 8]), p = int(r, 1, q - 1), d = pick(r, [0.3, 0.4, 0.6, 0.7]); const v = p / q; const sym = Math.abs(v - d) < 1e-12 ? '=' : v < d ? '<' : '>';
@@ -20,29 +21,32 @@ export const batchA = [
       return { prompt: 'Type the symbol (<, > or =) that makes the statement true.', latex: `-${a}\\;\\square\\;-${b}`, parameters: { a, b }, kind: 'symbol', value: { symbol: sym }, answer: sym }; },
   } }),
   make({ id: 'gen.not.frac-pow', nodeId: 'NOT-FRAC-POW', families: {
-    'power-vs-product': (r) => { const a = int(r, 2, 5), n = int(r, 2, 4); return { prompt: 'Calculate.', latex: `${a}^{${n}}`, parameters: { a, n }, ...num('integer', a ** n, { opts: { wrong: { multiplied_base_by_exponent: Q(a * n) } } }) }; },
-    'fraction-bar': (r) => { const c = int(r, 2, 6), s = c * int(r, 2, 6), a = int(r, 1, s - 1); return { prompt: 'Calculate.', latex: `\\frac{${a}+${s - a}}{${c}}`, parameters: { a, s, c }, ...num('integer', s / c, { opts: { wrong: { divided_one_term_only: Q(a * c + (s - a), c) } } }) }; },
+    'product-as-power': (r) => { const a = int(r, 2, 9), n = int(r, 3, 6); return { prompt: 'Write as a power (use ^). Do not calculate.', latex: Array(n).fill(a).join('\\cdot'), parameters: { a, n }, kind: 'literal', value: { forms: [`${a}^{${n}}`] }, answer: `${a}^{${n}}` }; },
+    'fraction-as-division': (r) => { const a = int(r, 2, 30), b = int(r, 2, 12); return { prompt: 'Rewrite using the ÷ sign instead of a fraction bar. Do not calculate.', latex: `\\frac{${a}}{${b}}`, parameters: { a, b }, kind: 'literal', value: { forms: [`${a}\\div${b}`] }, answer: `${a}\\div${b}` }; },
   } }),
   make({ id: 'gen.not.variable', nodeId: 'NOT-VARIABLE', families: {
-    'coefficient-power': (r) => { const a = int(r, 2, 5), x = int(r, 2, 5); return { prompt: `Evaluate when x = ${x}.`, latex: `${a}x^{2}`, parameters: { a, x }, ...num('integer', a * x * x, { opts: { wrong: { squared_coefficient_too: Q((a * x) ** 2), doubled_instead: Q(a * x * 2) } } }) }; },
-    'bracket': (r) => { const a = int(r, 2, 6), b = int(r, 1, 9), x = int(r, 2, 9); return { prompt: `Evaluate when x = ${x}.`, latex: `${a}(x+${b})`, parameters: { a, b, x }, ...num('integer', a * (x + b), { opts: { wrong: { distributed_partially: Q(a * x + b) } } }) }; },
+    'implicit-multiplication': (r) => { const a = int(r, 2, 9), [u, v] = pick(r, [['x', 'y'], ['a', 'b'], ['m', 'n']]); return { prompt: 'Write without any multiplication signs, in the usual algebra style.', latex: `${a}\\cdot ${u}\\cdot ${v}`, parameters: { a, u, v }, kind: 'literal', value: { forms: [`${a}${u}${v}`, `${a}${v}${u}`] }, answer: `${a}${u}${v}` }; },
+    'repeated-factor-as-power': (r) => { const a = int(r, 2, 9), n = int(r, 2, 4), v = pick(r, ['x', 'y', 't']); return { prompt: 'Write without multiplication signs, using an exponent.', latex: `${a}\\cdot ${Array(n).fill(v).join('\\cdot ')}`, parameters: { a, n, v }, kind: 'literal', value: { forms: [`${a}${v}^{${n}}`] }, answer: `${a}${v}^{${n}}` }; },
   } }),
   make({ id: 'gen.not.func', nodeId: 'NOT-FUNC', families: {
-    'evaluate': (r) => { const a = int(r, 2, 5), b = int(r, -9, 9), k = int(r, -4, 6); return { prompt: `Given f(x) = ${a}x ${b < 0 ? '−' : '+'} ${Math.abs(b)}, find the value below.`, latex: `f(${k})`, parameters: { a, b, k }, ...num('integer', a * k + b) }; },
-    'inside-vs-outside': (r) => { const c = int(r, 1, 6), k = int(r, 1, 5); return { prompt: `Given f(x) = x² + ${c}, find the value below.`, latex: `f(${k}+1)`, parameters: { c, k }, ...num('integer', (k + 1) ** 2 + c, { opts: { wrong: { added_outside: Q(k * k + c + 1) } } }) }; },
+    'input': (r) => { const a = int(r, -9, 20), b = int(r, -9, 20), f = pick(r, ['f', 'g', 'h']); return { prompt: `In the statement below, which number is the input to the function ${f}?`, latex: `${f}(${a})=${b}`, parameters: { a, b, f }, kind: 'integer', value: Q(a), answer: `${a}`, opts: { wrong: { gave_output: Q(b) } } }; },
+    'output': (r) => { const a = int(r, -9, 20), b = int(r, -9, 20), f = pick(r, ['f', 'g', 'h']); return { prompt: `In the statement below, which number is the output (value) of the function ${f}?`, latex: `${f}(${a})=${b}`, parameters: { a, b, f }, kind: 'integer', value: Q(b), answer: `${b}`, opts: { wrong: { gave_input: Q(a) } } }; },
   } }),
-  make({ id: 'gen.not.set', nodeId: 'NOT-SET', families: {
+  make({ id: 'gen.not.set', nodeId: 'NOT-SET', requiredFamilies: ['union-count', 'intersection-list', 'interval-to-inequality'], families: {
     'union-count': (r) => { const A = [...new Set(Array.from({ length: 4 }, () => int(r, 1, 9)))], B = [...new Set(Array.from({ length: 4 }, () => int(r, 1, 9)))]; const u = new Set([...A, ...B]).size;
-      return { prompt: 'How many elements are in the set below?', latex: `\\{${A.join(',')}\\}\\cup\\{${B.join(',')}\\}`, parameters: { A, B }, ...num('integer', u) }; },
-    'interval-to-inequality': (r) => { const a = int(r, -9, 9); const closed = r() < 0.5; return { prompt: `Write the interval as an inequality in x.`, latex: closed ? `[${a},\\infty)` : `(${a},\\infty)`, parameters: { a, closed }, kind: 'inequality', value: { variable: 'x', op: closed ? '≥' : '>', value: a }, answer: `x${closed ? '\\geq' : '>'}${a}` }; },
+      return { prompt: 'How many elements are in the set below?', latex: `\\{${A.join(',')}\\}\\cup\\{${B.join(',')}\\}`, parameters: { A, B }, kind: 'integer', value: Q(u), answer: `${u}` }; },
+    'intersection-list': (r) => { const common = [...new Set([int(r, 1, 9), int(r, 10, 19)])], A = [...new Set([...common, int(r, 20, 29)])], B = [...new Set([...common, int(r, 30, 39)])];
+      return { prompt: 'List the elements of the set below, separated by commas.', latex: `\\{${A.join(',')}\\}\\cap\\{${B.join(',')}\\}`, parameters: { A, B }, kind: 'list', value: { values: common }, answer: common.join(',') }; },
+    'interval-to-inequality': (r) => { const a = int(r, -9, 9); const closed = r() < 0.5; return { prompt: 'Write the interval as an inequality in x.', latex: closed ? `[${a},\\infty)` : `(${a},\\infty)`, parameters: { a, closed }, kind: 'inequality', value: { variable: 'x', op: closed ? '≥' : '>', value: a }, answer: `x${closed ? '\\geq' : '>'}${a}` }; },
   } }),
   make({ id: 'gen.not.sigma', nodeId: 'NOT-SIGMA', families: {
-    'linear-terms': (r) => { const n = int(r, 3, 5), a = int(r, 1, 4), b = int(r, -3, 3); let s = 0; for (let k = 1; k <= n; k++) s += a * k + b; return { prompt: 'Calculate.', latex: `\\sum_{k=1}^{${n}}(${a}k${b < 0 ? b : '+' + b})`, parameters: { n, a, b }, ...num('integer', s) }; },
-    'squares': (r) => { const n = int(r, 3, 5); let s = 0; for (let k = 1; k <= n; k++) s += k * k; return { prompt: 'Calculate.', latex: `\\sum_{k=1}^{${n}}k^{2}`, parameters: { n }, ...num('integer', s, { opts: { wrong: { summed_k_then_squared: Q((n * (n + 1) / 2) ** 2) } } }) }; },
+    'number-of-terms': (r) => { const a = int(r, 0, 5), b = a + int(r, 3, 12); return { prompt: 'How many terms does this sum have? (Do not add them.)', latex: `\\sum_{k=${a}}^{${b}}k^{2}`, parameters: { a, b }, kind: 'integer', value: Q(b - a + 1), answer: `${b - a + 1}`, opts: { wrong: { off_by_one: Q(b - a) } } }; },
+    'first-term': (r) => { const a = int(r, 1, 4), m = int(r, 2, 5), c = int(r, -5, 5); return { prompt: 'What is the first term of this sum? (Do not add the terms.)', latex: `\\sum_{k=${a}}^{${a + 5}}(${m}k${c < 0 ? c : '+' + c})`, parameters: { a, m, c }, kind: 'integer', value: Q(m * a + c), answer: `${m * a + c}` }; },
   } }),
-  make({ id: 'gen.not.calc', nodeId: 'NOT-CALC', families: {
+  make({ id: 'gen.not.calc', nodeId: 'NOT-CALC', requiredFamilies: ['limit-reading', 'derivative-reading', 'integral-reading'], families: {
     'limit-reading': (r) => { const a = int(r, 1, 5), c = int(r, 1, 9); return { prompt: 'In words: what quantity does this expression ask for? (Do not calculate it.)', latex: `\\lim_{x\\to ${a}}\\left(x^{2}+${c}\\right)`, parameters: { a, c }, kind: 'text', value: { topic: 'limit' }, answer: `The value that x^2+${c} approaches as x gets closer and closer to ${a}.` }; },
     'derivative-reading': (r) => { const n = int(r, 2, 5); return { prompt: 'In words: what quantity does this expression ask for? (Do not calculate it.)', latex: `\\frac{d}{dx}\\left(x^{${n}}\\right)`, parameters: { n }, kind: 'text', value: { topic: 'derivative' }, answer: `The derivative of x^${n} with respect to x: its instantaneous rate of change (slope function).` }; },
+    'integral-reading': (r) => { const a = int(r, 0, 2), b = a + int(r, 1, 4); return { prompt: 'In words: what quantity does this expression ask for? (Do not calculate it.)', latex: `\\int_{${a}}^{${b}}x^{2}\\,dx`, parameters: { a, b }, kind: 'text', value: { topic: 'integral' }, answer: `The definite integral of x^2 from x=${a} to x=${b}: the (signed) area under y=x^2 between those x-values.` }; },
   } }),
   // ---------------- number ----------------
   make({ id: 'gen.num.place', nodeId: 'NUM-PLACE', families: {
@@ -50,26 +54,26 @@ export const batchA = [
     'compose': (r) => { const th = int(r, 1, 9), te = int(r, 1, 9), on = int(r, 1, 9); return { prompt: `Write the number: ${th} thousands, ${te} tens and ${on} ones.`, latex: '', parameters: { th, te, on }, ...num('integer', th * 1000 + te * 10 + on, { opts: { wrong: { ignored_empty_place: Q(th * 100 + te * 10 + on) } } }) }; },
   } }),
   make({ id: 'gen.num.compare', nodeId: 'NUM-COMPARE', families: {
-    'largest': (r) => { const b = int(r, 1000, 9000); const xs = [b + int(r, 1, 9) * 100, b + int(r, 1, 9) * 10, b + int(r, 1, 9)]; const v = Math.max(...xs); return { prompt: `Which number is the largest? ${xs.join(',  ')}`, latex: '', parameters: { xs }, ...num('integer', v) }; },
-    'smallest-mixed-length': (r) => { const a = int(r, 100, 999), b = int(r, 1000, 1200), c = int(r, 990, 999); const xs = [b, a * 10, c]; const v = Math.min(...xs); return { prompt: `Which number is the smallest? ${xs.join(',  ')}`, latex: '', parameters: { xs }, ...num('integer', v) }; },
+    'largest': (r) => { const b = int(r, 1000, 9000); const xs = shuffle(r, [b + int(r, 1, 9) * 100, b + int(r, 1, 9) * 10, b + int(r, 1, 9)]); const v = Math.max(...xs); return { prompt: `Which number is the largest? ${xs.join(',  ')}`, latex: '', parameters: { xs }, ...num('integer', v) }; },
+    'smallest-mixed-length': (r) => { const a = int(r, 100, 999), b = int(r, 1000, 1200), c = int(r, 990, 999); const xs = shuffle(r, [b, a * 10, c]); const v = Math.min(...xs); return { prompt: `Which number is the smallest? ${xs.join(',  ')}`, latex: '', parameters: { xs }, ...num('integer', v) }; },
   } }),
   make({ id: 'gen.num.round', nodeId: 'NUM-ROUND', families: {
     'nearest-hundred': (r) => { const n = int(r, 1000, 9999); return { prompt: `Round ${n} to the nearest hundred.`, latex: '', parameters: { n }, ...num('integer', Math.round(n / 100) * 100, { opts: { wrong: { truncated: Q(Math.floor(n / 100) * 100) } } }) }; },
     'nearest-tenth': (r) => { const n = int(r, 1000, 9999) / 1000; const v = Math.round(n * 10) / 10; return { prompt: `Round ${n} to one decimal place.`, latex: '', parameters: { n }, kind: 'rational', value: Q(Math.round(n * 10), 10), answer: String(v) }; },
   } }),
   make({ id: 'gen.num.neg-order', nodeId: 'NUM-NEG-ORDER', families: {
-    'smallest': (r) => { const xs = [-int(r, 1, 9), -int(r, 10, 20), int(r, 1, 9), -int(r, 1, 9)]; return { prompt: `Which number is the smallest? ${xs.join(',  ')}`, latex: '', parameters: { xs }, ...num('integer', Math.min(...xs), { opts: { wrong: { ignored_sign: Q(xs.filter((x) => x < 0).reduce((a, b) => (Math.abs(a) < Math.abs(b) ? a : b))) } } }) }; },
-    'largest-negatives': (r) => { const xs = [-int(r, 1, 5), -int(r, 6, 12), -int(r, 13, 25)]; return { prompt: `Which number is the largest? ${xs.join(',  ')}`, latex: '', parameters: { xs }, ...num('integer', Math.max(...xs), { opts: { wrong: { ignored_sign: Q(Math.min(...xs)) } } }) }; },
+    'smallest': (r) => { const xs = shuffle(r, [-int(r, 1, 4), -int(r, 10, 20), int(r, 1, 9), -int(r, 5, 9)]); return { prompt: `Which number is the smallest? ${xs.join(',  ')}`, latex: '', parameters: { xs }, ...num('integer', Math.min(...xs), { opts: { wrong: { ignored_sign: Q(xs.filter((x) => x < 0).reduce((a, b) => (Math.abs(a) < Math.abs(b) ? a : b))) } } }) }; },
+    'largest-negatives': (r) => { const xs = shuffle(r, [-int(r, 1, 5), -int(r, 6, 12), -int(r, 13, 25)]); return { prompt: `Which number is the largest? ${xs.join(',  ')}`, latex: '', parameters: { xs }, ...num('integer', Math.max(...xs), { opts: { wrong: { ignored_sign: Q(Math.min(...xs)) } } }) }; },
   } }),
   make({ id: 'gen.num.dec-compare', nodeId: 'NUM-DEC-COMPARE', families: {
-    'larger': (r) => { const a = int(r, 1, 9), b = int(r, 10, 99); const x = a / 10, y = b / 100; const v = Math.max(x, y); return { prompt: `Which is larger: ${x} or ${y}?`, latex: '', parameters: { a, b }, kind: 'rational', value: x >= y ? Q(a, 10) : Q(b, 100), answer: String(v) }; },
-    'smallest-of-three': (r) => { const a = int(r, 1, 9); const xs = [a / 10, (a * 10 + int(r, 1, 9)) / 100, a / 10 + int(r, 1, 9) / 1000]; const m = Math.min(...xs); return { prompt: `Which is the smallest? ${xs.join(',  ')}`, latex: '', parameters: { xs }, kind: 'rational', value: Q(Math.round(m * 1000), 1000), answer: String(m) }; },
+    'larger': (r) => { const a = int(r, 1, 9); let b = int(r, 10, 99); if (b === 10 * a) b += 1; const x = a / 10, y = b / 100; const v = Math.max(x, y); return { prompt: `Which is larger: ${x} or ${y}?`, latex: '', parameters: { a, b }, kind: 'rational', value: x >= y ? Q(a, 10) : Q(b, 100), answer: String(v) }; },
+    'smallest-of-three': (r) => { const a = int(r, 1, 9); const xs = shuffle(r, [a / 10, (a * 10 + int(r, 1, 9)) / 100, a / 10 + int(r, 1, 9) / 1000]); const m = Math.min(...xs); return { prompt: `Which is the smallest? ${xs.join(',  ')}`, latex: '', parameters: { xs }, kind: 'rational', value: Q(Math.round(m * 1000), 1000), answer: String(m) }; },
   } }),
   make({ id: 'gen.num.estimate', nodeId: 'NUM-ESTIMATE', families: {
     'round-multiply': (r) => { const a = int(r, 2, 9) * 10 + pick(r, [-2, -1, 1, 2]), b = int(r, 2, 9) * 100 + pick(r, [-12, -8, 8, 12]); const ra = Math.round(a / 10) * 10, rb = Math.round(b / 100) * 100; return { prompt: `Round each number to one significant figure, then multiply: ${a} × ${b}`, latex: '', parameters: { a, b }, ...num('integer', ra * rb, { opts: { wrong: { exact_product: Q(a * b) } } }) }; },
     'round-divide': (r) => { const B = pick(r, [2, 3, 4]), q = pick(r, [1, 2]); const ra = B * q * 1000, rb = B * 10; const a = ra + pick(r, [-210, -140, 130, 220]), b = rb + pick(r, [-1, 1]); return { prompt: `Round each number to one significant figure, then divide: ${a} ÷ ${b}`, latex: '', parameters: { a, b }, ...num('integer', ra / rb) }; },
   } }),
-  make({ id: 'gen.num.sci', nodeId: 'NUM-SCI', families: {
+  make({ id: 'gen.num.sci', nodeId: 'NUM-SCI', requiredFamilies: ['to-scientific', 'from-scientific'], families: {
     'to-scientific': (r) => { const m = int(r, 11, 99), e = int(r, 3, 7); const v = m * 10 ** (e - 1); return { prompt: `Write ${String(v).replace(/(\d)(?=(\d{3})+$)/g, '$1 ')} in scientific notation.`, latex: '', parameters: { m, e }, kind: 'exact', value: { value: v }, opts: { allowDecimal: true, sciForm: true }, answer: `${m / 10}\\times10^{${e}}` }; },
     'from-scientific': (r) => { const m = int(r, 11, 99), e = int(r, 2, 4); const dec = '0.' + '0'.repeat(e - 1) + String(m).replace(/0+$/, ''); return { prompt: 'Write as a decimal number.', latex: `${m / 10}\\times10^{-${e}}`, parameters: { m, e }, kind: 'decimal', value: Q(m, 10 * 10 ** e), answer: dec }; },
   } }),

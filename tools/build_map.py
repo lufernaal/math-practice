@@ -7,13 +7,13 @@ def s(strand, rows):
     for lvl,(i,name,pre,typ,obj,*k) in enumerate(rows,1):
         N.append(dict(node_id=i,name=name,strand=strand,level=lvl,prerequisites=';'.join(pre),type=typ,response_kind=(k[0] if k else 'math'),objective=obj))
 s('notation',[
- ('NOT-ARITH-SYM','Meaning of + − × ÷ =',[],C,'Rewrite an expression written with ×, ÷, · into an equal calculation and evaluate it'),
+ ('NOT-ARITH-SYM','Meaning of + − × ÷ =',[],C,'Translate between ÷ and a fraction bar, and between repeated addition and ×; notation only, no calculation'),
  ('NOT-INEQ','Inequality symbols',['NOT-ARITH-SYM'],C,'Decide the true symbol (<, >, =) between two numbers or write a statement using ≤ / ≥'),
- ('NOT-FRAC-POW','Fraction bar and exponent notation',['NOT-ARITH-SYM'],C,'Evaluate a/b written as a fraction bar and a^n written as a power, distinguishing 2^3 from 2·3'),
- ('NOT-VARIABLE','Letters as numbers; implicit multiplication',['NOT-FRAC-POW'],C,'Evaluate 3x, x², 2(x+1) for a given x'),
- ('NOT-FUNC','Function notation f(x)',['NOT-VARIABLE'],C,'Evaluate f(a) given f as a formula, distinguishing f(x+1) from f(x)+1'),
+ ('NOT-FRAC-POW','Fraction bar and exponent notation',['NOT-ARITH-SYM'],C,'Write repeated multiplication as a power and a fraction bar as ÷; notation only, no calculation'),
+ ('NOT-VARIABLE','Letters as numbers; implicit multiplication',['NOT-FRAC-POW'],C,'Write products of numbers and letters in standard algebra notation (implicit multiplication, exponents)'),
+ ('NOT-FUNC','Function notation f(x)',['NOT-VARIABLE'],C,'Identify the input and the output in a statement f(a) = b'),
  ('NOT-SET','Set and interval notation',['NOT-INEQ'],C,'Count or list elements of A∪B, A∩B; translate an interval to an inequality'),
- ('NOT-SIGMA','Summation notation',['NOT-VARIABLE'],C,'Evaluate a short Σ expression'),
+ ('NOT-SIGMA','Summation notation',['NOT-VARIABLE'],C,'Read Σ notation: number of terms and first term, without summing'),
  ('NOT-CALC','Limit / derivative / integral notation',['NOT-FUNC'],C,'Read lim, d/dx, ∫ and state what quantity is asked for','text'),
 ])
 s('number',[
