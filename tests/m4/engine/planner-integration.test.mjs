@@ -14,7 +14,7 @@ const gens=nodes.map(n=>({id:'g.'+n.node_id,nodeId:n.node_id,version:'1',grading
 const registry=buildRegistry(nodes,gens);
 function run(profile){
  let raw=null;const storage={getItem:()=>raw,setItem:(_,v)=>{raw=v}};let st=store4(storage,'synthetic');
- const init=beginSession(planner.createPlacement({nodes,registry}),'content-m4-test',1700000000000);
+ const init=beginSession(planner.createPlacement({nodes,registry}),'content-m4-test',1700000000000,planner.PLANNER_BUILD);
  st.commit(s=>{s.session=init.session;addQueue(s,init.record)});
  const ack=()=>{while(st.get().queue.length){const e=st.get().queue[0];acceptAck(st,e,{ok:true,version:RECORD_VERSION,environment:e.environment,kind:e.kind,id:e.row[0],op:'write',count:1,duplicate:false,literal:true})}};
  ack();let count=0;const visited=new Set(),ids=new Set();
