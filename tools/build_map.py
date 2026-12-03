@@ -176,6 +176,11 @@ ids={n['node_id'] for n in N}
 bad=[(n['node_id'],p) for n in N for p in n['prerequisites'].split(';') if p and p not in ids]
 if bad: sys.exit(f'unresolved prerequisites: {bad}')
 if len(ids)!=len(N): sys.exit('duplicate ids')
+graph={n['node_id']:[p for p in n['prerequisites'].split(';') if p] for n in N}
+def _visit(n, stack):
+    if n in stack: sys.exit('cycle: '+' > '.join(stack+[n]))
+    for p in graph[n]: _visit(p, stack+[n])
+for n in graph: _visit(n, [])
 out=os.path.join(os.path.dirname(__file__),'..','curriculum','skills.csv')
 with open(out,'w',newline='') as f:
     w=csv.DictWriter(f,fieldnames=['node_id','name','strand','level','prerequisites','type','response_kind','objective','mastery_rule','status'])
