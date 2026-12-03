@@ -1,6 +1,6 @@
 import {generators,familiarization} from '../content/index.js';
 import {symbols} from './symbols.js';
-import {store,uid,nextItem,makeRecord,fixture,enqueue,ack,transmit,validEndpoint,validKey} from './model.js';
+import {store,uid,nextItem,makeRecord,fixture,enqueue,ack,transmit,verifyFixture,validEndpoint,validKey} from './model.js';
 const $=id=>document.getElementById(id), KEY='math-practice:m3:local', CONF='math-practice:m3:config';
 let st,screen='home',busy=false,syncing=false,clockStart=null,ready=false,blocked=false;
 const notice=s=>$('notice').textContent=s;
@@ -12,7 +12,7 @@ function mutate(fn){st.commit(fn);status()}
 function session(){return st.get().session}
 function current(){return session()?.current}
 function stopClock(){if(clockStart===null)return;const ms=Math.max(0,performance.now()-clockStart);clockStart=null;if(screen==='demo'&&current())try{mutate(s=>{s.session.current.active+=ms})}catch(_){blocked=true;notice('Local storage failed. Reload before continuing.');$('submit').disabled=true;}}
-function startClock(){if(screen==='demo'&&!document.hidden&&!blocked&&!session()?.feedback&&!session()?.done&&!session()?.paused&&clockStart===null)clockStart=performance.now()}
+function startClock(){if(screen==='demo'&&!document.hidden&&!blocked&&!session()?.feedback&&!session()?.done&&!session()?.paused&&clockStart===null&&document.hasFocus())clockStart=performance.now()}
 function persistDraft(){if(screen!=='demo'||!current()||blocked||session().feedback)return;const answer=$('answer').value,work=$('work').value,modality=$('modality').value;mutate(s=>Object.assign(s.session.current,{answer,work,modality}));}
 function showHome(){stopClock();screen='home';$('home').hidden=false;$('question').hidden=true;$('pause').hidden=true;$('heading').textContent='Setup and editor practice';$('resume').hidden=!session()||(session().done&&!session().feedback);$('assessment').disabled=!!session()&&(!session().done||!!session().feedback);$('practice').disabled=$('assessment').disabled;status();}
 function showQuestion(){ enableInputs();$('next').hidden=true;$('nonanswers').querySelectorAll('button').forEach(b=>b.disabled=false);$('home').hidden=true;$('question').hidden=false;$('pause').hidden=screen!=='demo';$('work-options').hidden=screen==='warm';$('nonanswers').hidden=screen==='warm';$('submit').disabled=false;feedback('');}
@@ -56,18 +56,21 @@ async function drain(){
 function exportData(){const data=JSON.stringify(st.get(),null,2);const url=URL.createObjectURL(new Blob([data],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='math-practice-m3-local-test.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function wire(){
  for(const [label,latex] of symbols){const b=document.createElement('button');b.type='button';b.textContent=label;b.title='Insert '+label;b.addEventListener('mousedown',e=>e.preventDefault());b.addEventListener('click',()=>safe(()=>{$('answer').focus();$('answer').insert(latex,{insertionMode:'replaceSelection',selectionMode:'placeholder'});persistDraft()}));$('symbols').append(b);}
- for(const [label,result] of [["I don't know how to do this",'dont_know_how'],["I don't understand what is being asked",'dont_understand_question'],["I don't recognise the notation",'dont_recognise_notation'],["I started but can't finish",'started_cant_finish']]){const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',()=>{if(!busy&&!blocked&&screen==='demo'&&!session().done&&!session().feedback){busy=true;try{finish({result,errorTags:[]})}catch(_){fatal()}finally{busy=false}}});$('nonanswers').append(b);}
+ for(const [label,result] of [["I don't know how to do this",'dont_know_how'],["I don't understand what is being asked",'dont_understand_question'],["I don't recognise the notation",'dont_recognise_notation'],["I started but can't finish",'started_cant_finish']]){const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',e=>{if(e.detail<=1&&!busy&&!blocked&&screen==='demo'&&!session().done&&!session().feedback){busy=true;try{finish({result,errorTags:[]})}catch(_){fatal()}finally{busy=false}}});$('nonanswers').append(b);}
  const next=document.createElement('button');next.id='next';next.textContent='Next';next.hidden=true;$('submit').after(next);next.addEventListener('click',()=>safe(()=>{mutate(s=>{delete s.session.feedback;if(!s.session.done)s.session.current.presented=Date.now()});next.hidden=true;renderDemo()}));
  $('warm').onclick=()=>safe(()=>{if(st.get().fam>=familiarization.length)mutate(s=>s.fam=0);showWarm()});
  $('assessment').onclick=()=>safe(()=>begin('assessment'));$('practice').onclick=()=>safe(()=>begin('practice'));$('resume').onclick=()=>safe(resume);
- $('pause').onclick=()=>safe(pause);$('home-button').onclick=()=>safe(()=>{if(screen==='demo'&&!session().done&&!session().feedback)pause();else showHome()});$('submit').onclick=submit;
+ $('pause').onclick=()=>safe(pause);$('home-button').onclick=()=>safe(()=>{if(screen==='demo'&&!session().done&&!session().feedback)pause();else showHome()});$('submit').onclick=e=>{if(e.detail<=1)submit()};
  $('answer').addEventListener('input',()=>safe(persistDraft));$('work').addEventListener('input',()=>safe(persistDraft));$('modality').addEventListener('change',()=>safe(persistDraft));
- $('answer').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submit()}});
+ $('answer').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(!e.repeat)submit()}});
  $('remember').onclick=()=>{try{sessionStorage.setItem(CONF,JSON.stringify(connect()));notice('Connection remembered in this tab.');drain()}catch(_){notice('Enter valid connection settings.')}};
  $('forget').onclick=()=>{sessionStorage.removeItem(CONF);sessionStorage.removeItem('math-practice:m2:config');$('key').value='';$('endpoint').value='';notice('Connection forgotten.')};
  $('queue').onclick=()=>safe(()=>{enqueue(st,fixture());status();notice('Fixed synthetic record queued.');});
- $('sync').onclick=drain;$('export').onclick=()=>safe(exportData);
+ $('sync').onclick=()=>{try{connect();drain()}catch(_){notice('Enter valid connection settings.')}};$('export').onclick=()=>safe(exportData);
+ $('verify').onclick=async()=>{if(syncing)return;syncing=true;try{const row=st.get().lastAck;if(!row)throw Error('Send a fixed synthetic record first.');await verifyFixture(connect(),row);notice('Verified: readback, repeat, conflicting ID, denied read/write and invalid request.');}catch(_){notice('Verification not confirmed. Check connection and send a synthetic record first.');}finally{syncing=false;}};
  window.addEventListener('online',drain);
+ window.addEventListener('blur',()=>safe(()=>{if(clockStart!==null){stopClock();mutate(s=>s.session.current.interruptions++)}}));window.addEventListener('focus',startClock);
+ setInterval(()=>{if(clockStart!==null){stopClock();startClock()}},5000);
  document.addEventListener('visibilitychange',()=>safe(()=>{if(screen==='demo'&&!session()?.feedback&&!session()?.done){if(document.hidden){persistDraft();stopClock();mutate(s=>s.session.current.interruptions++);}else startClock()}}));
  window.addEventListener('pagehide',()=>{if(screen==='demo'&&!session()?.feedback&&!session()?.done)safe(()=>{persistDraft();stopClock();mutate(s=>{s.session.paused=true;s.session.current.interruptions++})});});
 }
