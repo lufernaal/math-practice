@@ -1,4 +1,4 @@
-import {generators,familiarization} from '../content/index.js';
+import {previewGenerators as generators,familiarization} from '../content/index.js';
 import {symbols} from './symbols.js';
 import {store,uid,nextItem,makeRecord,fixture,enqueue,ack,transmit,verifyFixture,validEndpoint,validKey} from './model.js';
 const $=id=>document.getElementById(id), KEY='math-practice:m3:local', CONF='math-practice:m3:config';
