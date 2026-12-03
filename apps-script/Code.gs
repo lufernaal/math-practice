@@ -1,4 +1,4 @@
-// M2 compatibility + M3 production-shaped synthetic-only probe. No real attempts accepted.
+// M2 compatibility + M3 production-shaped synthetic-only probe. M4 production route is separately gated, default OFF.
 const MP_VERSION = 'm2-probe-1';
 const MP_FIXTURE = '=1+1'; // deliberately formula-like; must remain literal
 const MP_TABS = {
@@ -57,12 +57,14 @@ function doGet() { return json_({ok:false, code:'POST_REQUIRED'}); }
 function doPost(e) {
   try {
     const raw = e && e.postData && e.postData.contents;
-    if (typeof raw !== 'string' || raw.length > 16000) return json_({ok:false,code:'INVALID'});
+    if (typeof raw !== 'string' || raw.length > 128000) return json_({ok:false,code:'INVALID'});
     let req;
     try { req = JSON.parse(raw); } catch (_) { return json_({ok:false,code:'INVALID'}); }
     if (!req || typeof req !== 'object' || Array.isArray(req)) return json_({ok:false,code:'INVALID'});
     const props = PropertiesService.getScriptProperties();
     if (!equalKey_(req.key, props.getProperty('MP_ACCESS_KEY'))) return json_({ok:false,code:'DENIED'});
+    if (req.version === 'm4-record-1') return m4_(req, props);
+    if (raw.length > 16000) return json_({ok:false,code:'INVALID'});
     if (req.version === 'm3-probe-1') return m3_(req, props);
     if (raw.length > 2048) return json_({ok:false,code:'INVALID'});
     if (Object.keys(req).sort().join(',') !== 'id,key,op,version' ||
@@ -156,4 +158,111 @@ function m3_(req, props) {
     if(JSON.stringify(actual)!==JSON.stringify(expected))return failure('PAYLOAD_CONFLICT');
     return json_({ok:true,version:M3_VERSION,op:req.op,id:req.id,count:1,duplicate,literal:true});
   } finally {lock.releaseLock();}
+}
+
+// M4: fixed destinations, exact headers, no raw-data reads or client-controlled activation.
+// Owner must explicitly set MP_M4_ENABLED=placement-3 after both AIs' live test approval.
+const M4_VERSION = 'm4-record-1';
+const M4_POLICY = 'placement-3';
+const M4_RESULTS = ['correct','incorrect','pending_review','invalid','dont_know_how','dont_understand_question','dont_recognise_notation','started_cant_finish'];
+const M4_TYPES = {attempt:'Attempts',event:'Events',session:'Sessions'};
+function m4Text_(v,max) { return typeof v==='string' && v.length<=max && !/\u0000/.test(v); }
+function m4Token_(v) { return typeof v==='string' && /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$/.test(v); }
+function m4Iso_(v) {
+  return typeof v==='string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(v) &&
+    Number.isFinite(Date.parse(v)) && new Date(Date.parse(v)).toISOString()===v;
+}
+function m4Int_(v,max) { return Number.isSafeInteger(v)&&v>=0&&v<=max; }
+function m4Id_(v,prefix) { return typeof v==='string'&&v.startsWith(prefix)&&/^[a-f0-9]{32}$/.test(v.slice(prefix.length)); }
+function m4Keys_(v,keys) { return !!v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).sort().join(',')===keys; }
+function m4Json_(v,max) {
+  if(!m4Text_(v,max))throw Error('JSON');
+  return JSON.parse(v);
+}
+function m4Prefixes_(env) {
+  return env==='test'?{attempt:'probe4-',session:'testsession4-',event:'testevent4-'}:{attempt:'attempt4-',session:'session4-',event:'event4-'};
+}
+function m4ValidRow_(kind,env,row) {
+  if(!Array.isArray(row)||!['test','production'].includes(env))return false;
+  const p=m4Prefixes_(env),id=(v,k)=>m4Id_(v,p[k]);
+  if(kind==='attempt'){
+    if(row.length!==25||!id(row[0],'attempt')||!m4Iso_(row[1])||!id(row[2],'session')||row[3]!=='assessment')return false;
+    if(![4,5,6,17,18,24].every(i=>m4Token_(row[i]))||!M4_RESULTS.includes(row[12])||!['unaided','paper','other_assistance'].includes(row[23]))return false;
+    if(!m4Text_(row[11],8000)||!m4Iso_(row[19])||!m4Iso_(row[20])||row[1]!==row[20])return false;
+    const elapsed=Date.parse(row[20])-Date.parse(row[19]);
+    if(!m4Int_(row[13],Number.MAX_SAFE_INTEGER)||elapsed!==row[13]||!m4Int_(row[21],row[13])||!m4Int_(row[22],1000000)||row[14]!==0||row[15]!==1)return false;
+    try{
+      const parameters=m4Json_(row[7],16000),display=m4Json_(row[8],24000),expected=m4Json_(row[9],16000),answer=m4Json_(row[10],24000),tags=m4Json_(row[16],8000);
+      if(!parameters||typeof parameters!=='object'||Array.isArray(parameters))return false;
+      if(!m4Keys_(display,'confidence,confidenceRequested,contentVersion,followupOf,latex,plannerBuild,policyVersion,prompt,responseKind,selectionReason,strand,visual'))return false;
+      if(!m4Text_(display.prompt,8000)||!m4Text_(display.latex,8000)||!['math','text'].includes(display.responseKind)||!m4Token_(display.contentVersion)||!m4Token_(display.plannerBuild)||display.policyVersion!==M4_POLICY||!m4Token_(display.selectionReason)||!m4Token_(display.strand))return false;
+      if(display.followupOf!==null&&!id(display.followupOf,'attempt'))return false;
+      if(typeof display.confidenceRequested!=='boolean'||(!display.confidenceRequested&&display.confidence!==null)||![null,'low','medium','high'].includes(display.confidence))return false;
+      // visual is inert JSON metadata. Rendering is separately restricted by the engine.
+      if(display.visual!==null&&(typeof display.visual!=='object'||Array.isArray(display.visual)))return false;
+      if(!m4Keys_(answer,'latex,text')||!m4Text_(answer.latex,8000)||!m4Text_(answer.text,8000)||(display.responseKind==='text'?answer.latex!=='':answer.text!==''))return false;
+      if(!Array.isArray(tags)||tags.length>50||!tags.every(t=>m4Text_(t,160)))return false;
+      void expected;
+    }catch(_){return false;}
+    return true;
+  }
+  if(kind==='session')return row.length===5&&id(row[0],'session')&&row[1]==='assessment'&&m4Iso_(row[2])&&row[3]===''&&row[4]==='started';
+  if(kind==='event'){
+    if(row.length!==6||!id(row[0],'event')||!m4Iso_(row[1])||!id(row[2],'session')||!['paused','resumed','first_pass_finished','item_excluded'].includes(row[3]))return false;
+    if(row[4]!==''&&!id(row[4],'attempt'))return false;
+    try {const d=m4Json_(row[5],24000);return !!d&&typeof d==='object'&&!Array.isArray(d)&&d.policyVersion===M4_POLICY;}catch(_){return false;}
+  }
+  return false;
+}
+function m4_(req,props){
+  const fail=code=>json_({ok:false,code});
+  const env=req.environment;
+  if(!['test','production'].includes(env))return fail('INVALID');
+  const enabled=props.getProperty('MP_M4_ENABLED')===M4_POLICY;
+  if(req.op==='capability'){
+    if(!m4Keys_(req,'environment,key,op,version'))return fail('INVALID');
+    const sid=props.getProperty('MP_SHEET_ID');if(!sid)return fail('NOT_CONFIGURED');
+    if(env==='production'&&enabled){
+      const ss=SpreadsheetApp.openById(sid);
+      for(const base of Object.values(M4_TYPES)){
+        const sh=ss.getSheetByName(base),h=MP_TABS[base].split(',');
+        if(!sh||sh.getLastColumn()!==h.length||JSON.stringify(sh.getRange(1,1,1,h.length).getValues()[0])!==JSON.stringify(h))return fail('SCHEMA_MISMATCH');
+      }
+    }
+    return json_({ok:true,version:M4_VERSION,op:'capability',environment:env,enabled:env==='test'||enabled,policyVersion:M4_POLICY});
+  }
+  if(!['write','verify'].includes(req.op)||!m4Keys_(req,'environment,id,key,kind,op,row,version')||
+     !Object.prototype.hasOwnProperty.call(M4_TYPES,req.kind)||!m4ValidRow_(req.kind,env,req.row)||req.id!==req.row[0])return fail('INVALID');
+  if(env==='production'&&!enabled)return fail('PRODUCTION_DISABLED');
+  const sid=props.getProperty('MP_SHEET_ID');if(!sid)return fail('NOT_CONFIGURED');
+  const base=M4_TYPES[req.kind],name=env==='production'?base:({attempt:'M4_Test',event:'M4_Test_Events',session:'M4_Test_Sessions'})[req.kind];
+  const headers=MP_TABS[base].split(',');
+  const lock=LockService.getScriptLock();if(!lock.tryLock(10000))return fail('BUSY');
+  try{
+    // Recheck under lock before accessing production storage.
+    if(env==='production'&&props.getProperty('MP_M4_ENABLED')!==M4_POLICY)return fail('PRODUCTION_DISABLED');
+    const ss=SpreadsheetApp.openById(sid);
+    let sh=ss.getSheetByName(name);
+    if(!sh){
+      if(env==='production')return fail('SCHEMA_MISMATCH');
+      if(req.op==='verify')return fail('NOT_FOUND');
+      sh=ss.insertSheet(name);
+    }
+    if(env==='test'&&!sh.getLastRow()){
+      if(sh.getMaxColumns()<headers.length)sh.insertColumnsAfter(sh.getMaxColumns(),headers.length-sh.getMaxColumns());
+      sh.getRange(1,1,1,headers.length).setValues([headers]).setFontWeight('bold');sh.setFrozenRows(1);SpreadsheetApp.flush();
+    }
+    if(sh.getLastColumn()!==headers.length||JSON.stringify(sh.getRange(1,1,1,headers.length).getValues()[0])!==JSON.stringify(headers))return fail('SCHEMA_MISMATCH');
+    const find=()=>sh.getLastRow()<2?[]:sh.getRange(2,1,sh.getLastRow()-1,1).createTextFinder(req.id).matchEntireCell(true).matchCase(true).findAll();
+    let hits=find();if(hits.length>1)return fail('DUPLICATE_CONFLICT');
+    const duplicate=hits.length===1;
+    if(!duplicate&&req.op==='write'){
+      sh.appendRow(req.row.map(v=>typeof v==='string'&&v!==''?"'"+v:v));
+      SpreadsheetApp.flush();hits=find();
+    }
+    if(hits.length!==1)return fail('NOT_FOUND');
+    const range=sh.getRange(hits[0].getRow(),1,1,headers.length);
+    if(range.getFormulas()[0].some(Boolean)||JSON.stringify(range.getValues()[0])!==JSON.stringify(req.row))return fail('PAYLOAD_CONFLICT');
+    return json_({ok:true,version:M4_VERSION,op:req.op,environment:env,kind:req.kind,id:req.id,count:1,duplicate,literal:true});
+  }finally{lock.releaseLock();}
 }

@@ -1,0 +1,4147 @@
+{
+  "contentVersion": "content-m4-3",
+  "policy": "placement-3",
+  "generatedBy": "tools/build_spec.mjs",
+  "limitations": [
+    "Prerequisite rationale is not yet written for any node. The placement-3 planner does not read prerequisites, so the broad placement is unaffected; the rationale must be completed and reviewed before targeted practice or prerequisite diagnosis (M5) uses the map."
+  ],
+  "nodes": {
+    "NOT-ARITH-SYM": {
+      "name": "Meaning of + − × ÷ =",
+      "strand": "notation",
+      "level": 1,
+      "type": "conceptual",
+      "responseKind": "math",
+      "objective": "Translate between ÷ and a fraction bar, and between repeated addition and ×; notation only, no calculation",
+      "prerequisites": [],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.not.arith-sym",
+          "version": "1.2.0",
+          "gradingRuleVersion": "not.arith-sym-rule-3",
+          "families": [
+            "division-as-fraction",
+            "repeated-addition-as-product"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "division-as-fraction": "form-required",
+            "repeated-addition-as-product": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "NOT-INEQ": {
+      "name": "Inequality symbols",
+      "strand": "notation",
+      "level": 2,
+      "type": "conceptual",
+      "responseKind": "math",
+      "objective": "Decide the true symbol (<, >, =) between two numbers or write a statement using ≤ / ≥",
+      "prerequisites": [
+        "NOT-ARITH-SYM"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.not.ineq",
+          "version": "1.2.0",
+          "gradingRuleVersion": "not.ineq-rule-3",
+          "families": [
+            "fraction-vs-decimal",
+            "negatives"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "fraction-vs-decimal": "form-required",
+            "negatives": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "NOT-FRAC-POW": {
+      "name": "Fraction bar and exponent notation",
+      "strand": "notation",
+      "level": 3,
+      "type": "conceptual",
+      "responseKind": "math",
+      "objective": "Write repeated multiplication as a power and a fraction bar as ÷; notation only, no calculation",
+      "prerequisites": [
+        "NOT-ARITH-SYM"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.not.frac-pow",
+          "version": "1.2.0",
+          "gradingRuleVersion": "not.frac-pow-rule-3",
+          "families": [
+            "product-as-power",
+            "fraction-as-division"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "product-as-power": "form-required",
+            "fraction-as-division": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "NOT-VARIABLE": {
+      "name": "Letters as numbers; implicit multiplication",
+      "strand": "notation",
+      "level": 4,
+      "type": "conceptual",
+      "responseKind": "math",
+      "objective": "Write products of numbers and letters in standard algebra notation (implicit multiplication, exponents)",
+      "prerequisites": [
+        "NOT-FRAC-POW"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.not.variable",
+          "version": "1.2.0",
+          "gradingRuleVersion": "not.variable-rule-3",
+          "families": [
+            "implicit-multiplication",
+            "repeated-factor-as-power"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "implicit-multiplication": "form-required",
+            "repeated-factor-as-power": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "NOT-FUNC": {
+      "name": "Function notation f(x)",
+      "strand": "notation",
+      "level": 5,
+      "type": "conceptual",
+      "responseKind": "math",
+      "objective": "Identify the input and the output in a statement f(a) = b",
+      "prerequisites": [
+        "NOT-VARIABLE"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.not.func",
+          "version": "1.2.0",
+          "gradingRuleVersion": "not.func-rule-3",
+          "families": [
+            "input",
+            "output"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "input": "form-required",
+            "output": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "NOT-SET": {
+      "name": "Set and interval notation",
+      "strand": "notation",
+      "level": 6,
+      "type": "conceptual",
+      "responseKind": "math",
+      "objective": "Count or list elements of A∪B, A∩B; translate an interval to an inequality",
+      "prerequisites": [
+        "NOT-INEQ"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.not.set",
+          "version": "1.2.0",
+          "gradingRuleVersion": "not.set-rule-3",
+          "families": [
+            "union-count",
+            "intersection-list",
+            "interval-to-inequality"
+          ],
+          "requiredFamilies": [
+            "union-count",
+            "intersection-list",
+            "interval-to-inequality"
+          ],
+          "acceptanceRules": {
+            "union-count": "form-required",
+            "intersection-list": "value-equivalent",
+            "interval-to-inequality": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "NOT-SIGMA": {
+      "name": "Summation notation",
+      "strand": "notation",
+      "level": 7,
+      "type": "conceptual",
+      "responseKind": "math",
+      "objective": "Read Σ notation: number of terms and first term, without summing",
+      "prerequisites": [
+        "NOT-VARIABLE"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.not.sigma",
+          "version": "1.2.0",
+          "gradingRuleVersion": "not.sigma-rule-3",
+          "families": [
+            "number-of-terms",
+            "first-term"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "number-of-terms": "form-required",
+            "first-term": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "NOT-CALC": {
+      "name": "Limit / derivative / integral notation",
+      "strand": "notation",
+      "level": 8,
+      "type": "conceptual",
+      "responseKind": "text",
+      "objective": "Read lim, d/dx, ∫ and state what quantity is asked for",
+      "prerequisites": [
+        "NOT-FUNC"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.not.calc",
+          "version": "1.2.0",
+          "gradingRuleVersion": "not.calc-rule-3",
+          "families": [
+            "limit-reading",
+            "derivative-reading",
+            "integral-reading"
+          ],
+          "requiredFamilies": [
+            "limit-reading",
+            "derivative-reading",
+            "integral-reading"
+          ],
+          "acceptanceRules": {
+            "limit-reading": "human-reviewed",
+            "derivative-reading": "human-reviewed",
+            "integral-reading": "human-reviewed"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "NUM-PLACE": {
+      "name": "Place value",
+      "strand": "number",
+      "level": 1,
+      "type": "conceptual",
+      "responseKind": "math",
+      "objective": "Give the value of a digit or compose a number from place values",
+      "prerequisites": [],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.num.place",
+          "version": "1.2.0",
+          "gradingRuleVersion": "num.place-rule-3",
+          "families": [
+            "digit-value",
+            "compose"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "digit-value": "form-required",
+            "compose": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "NUM-COMPARE": {
+      "name": "Compare and order whole numbers",
+      "strand": "number",
+      "level": 2,
+      "type": "conceptual",
+      "responseKind": "math",
+      "objective": "Order whole numbers; give the largest or smallest",
+      "prerequisites": [
+        "NUM-PLACE"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.num.compare",
+          "version": "1.2.0",
+          "gradingRuleVersion": "num.compare-rule-3",
+          "families": [
+            "largest",
+            "smallest-mixed-length"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "largest": "form-required",
+            "smallest-mixed-length": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "NUM-ROUND": {
+      "name": "Rounding",
+      "strand": "number",
+      "level": 3,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Round to a given place",
+      "prerequisites": [
+        "NUM-PLACE"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.num.round",
+          "version": "1.2.0",
+          "gradingRuleVersion": "num.round-rule-3",
+          "families": [
+            "nearest-hundred",
+            "nearest-tenth"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "nearest-hundred": "form-required",
+            "nearest-tenth": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": [
+        "rounding to significant figures"
+      ]
+    },
+    "NUM-NEG-ORDER": {
+      "name": "Negative numbers on the line",
+      "strand": "number",
+      "level": 4,
+      "type": "conceptual",
+      "responseKind": "math",
+      "objective": "Order integers including negatives",
+      "prerequisites": [
+        "NUM-COMPARE"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.num.neg-order",
+          "version": "1.2.0",
+          "gradingRuleVersion": "num.neg-order-rule-3",
+          "families": [
+            "smallest",
+            "largest-negatives"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "smallest": "form-required",
+            "largest-negatives": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "NUM-DEC-COMPARE": {
+      "name": "Compare decimals",
+      "strand": "number",
+      "level": 5,
+      "type": "conceptual",
+      "responseKind": "math",
+      "objective": "Order decimals with different lengths (0.5 vs 0.45)",
+      "prerequisites": [
+        "NUM-PLACE"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.num.dec-compare",
+          "version": "1.2.0",
+          "gradingRuleVersion": "num.dec-compare-rule-3",
+          "families": [
+            "larger",
+            "smallest-of-three"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "larger": "value-equivalent",
+            "smallest-of-three": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "NUM-ESTIMATE": {
+      "name": "Estimation",
+      "strand": "number",
+      "level": 6,
+      "type": "conceptual",
+      "responseKind": "math",
+      "objective": "Estimate a product or quotient to the nearest power of ten",
+      "prerequisites": [
+        "NUM-ROUND",
+        "ARI-MUL-FACTS"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.num.estimate",
+          "version": "1.2.0",
+          "gradingRuleVersion": "num.estimate-rule-3",
+          "families": [
+            "round-multiply",
+            "round-divide"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "round-multiply": "form-required",
+            "round-divide": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "NUM-SCI": {
+      "name": "Scientific notation",
+      "strand": "number",
+      "level": 7,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Convert between standard form and a×10^n",
+      "prerequisites": [
+        "NUM-PLACE",
+        "POW-INT-EXP"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.num.sci",
+          "version": "1.2.0",
+          "gradingRuleVersion": "num.sci-rule-3",
+          "families": [
+            "to-scientific",
+            "from-scientific"
+          ],
+          "requiredFamilies": [
+            "to-scientific",
+            "from-scientific"
+          ],
+          "acceptanceRules": {
+            "to-scientific": "form-required",
+            "from-scientific": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "ARI-ADD-1D": {
+      "name": "Single-digit addition facts",
+      "strand": "arithmetic",
+      "level": 1,
+      "type": "fluency",
+      "responseKind": "math",
+      "objective": "Recall sums of single-digit numbers",
+      "prerequisites": [],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.ari.add-1d",
+          "version": "1.4.0",
+          "gradingRuleVersion": "exact-integer-2",
+          "families": [
+            "add-1d"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "add-1d": "exact"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "ARI-SUB-1D": {
+      "name": "Subtraction facts",
+      "strand": "arithmetic",
+      "level": 2,
+      "type": "fluency",
+      "responseKind": "math",
+      "objective": "Recall differences within 20",
+      "prerequisites": [
+        "ARI-ADD-1D"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.ari.sub-1d",
+          "version": "1.2.0",
+          "gradingRuleVersion": "ari.sub-1d-rule-3",
+          "families": [
+            "within-20"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "within-20": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "ARI-MUL-FACTS": {
+      "name": "Multiplication facts",
+      "strand": "arithmetic",
+      "level": 3,
+      "type": "fluency",
+      "responseKind": "math",
+      "objective": "Recall products up to 10×10",
+      "prerequisites": [
+        "ARI-ADD-1D"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.ari.mul-facts",
+          "version": "1.2.0",
+          "gradingRuleVersion": "ari.mul-facts-rule-3",
+          "families": [
+            "times-table"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "times-table": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "ARI-DIV-FACTS": {
+      "name": "Division facts",
+      "strand": "arithmetic",
+      "level": 4,
+      "type": "fluency",
+      "responseKind": "math",
+      "objective": "Recall exact quotients from the multiplication table",
+      "prerequisites": [
+        "ARI-MUL-FACTS"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.ari.div-facts",
+          "version": "1.2.0",
+          "gradingRuleVersion": "ari.div-facts-rule-3",
+          "families": [
+            "exact-quotient"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "exact-quotient": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "ARI-ADD-MULTI": {
+      "name": "Multi-digit addition",
+      "strand": "arithmetic",
+      "level": 5,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Add multi-digit whole numbers with carrying",
+      "prerequisites": [
+        "ARI-ADD-1D",
+        "NUM-PLACE"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.ari.add-multi",
+          "version": "1.2.0",
+          "gradingRuleVersion": "ari.add-multi-rule-3",
+          "families": [
+            "three-digit",
+            "four-digit"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "three-digit": "form-required",
+            "four-digit": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "ARI-SUB-MULTI": {
+      "name": "Multi-digit subtraction",
+      "strand": "arithmetic",
+      "level": 6,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Subtract multi-digit whole numbers with borrowing",
+      "prerequisites": [
+        "ARI-SUB-1D",
+        "NUM-PLACE"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.ari.sub-multi",
+          "version": "1.2.0",
+          "gradingRuleVersion": "ari.sub-multi-rule-3",
+          "families": [
+            "borrow",
+            "across-zero"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "borrow": "form-required",
+            "across-zero": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "ARI-MUL-MULTI": {
+      "name": "Multi-digit multiplication",
+      "strand": "arithmetic",
+      "level": 7,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Multiply a multi-digit number by a one- or two-digit number",
+      "prerequisites": [
+        "ARI-MUL-FACTS",
+        "ARI-ADD-MULTI"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.ari.mul-multi",
+          "version": "1.2.0",
+          "gradingRuleVersion": "ari.mul-multi-rule-3",
+          "families": [
+            "three-by-one",
+            "two-by-two"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "three-by-one": "form-required",
+            "two-by-two": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "ARI-DIV-LONG": {
+      "name": "Long division",
+      "strand": "arithmetic",
+      "level": 8,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Divide with a remainder or exact multi-digit quotient",
+      "prerequisites": [
+        "ARI-DIV-FACTS",
+        "ARI-SUB-MULTI"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.ari.div-long",
+          "version": "1.2.0",
+          "gradingRuleVersion": "ari.div-long-rule-3",
+          "families": [
+            "by-one-digit",
+            "by-two-digit"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "by-one-digit": "form-required",
+            "by-two-digit": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "ARI-ORDER-OPS": {
+      "name": "Order of operations",
+      "strand": "arithmetic",
+      "level": 9,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Evaluate expressions with brackets, ×/÷ and +/−",
+      "prerequisites": [
+        "ARI-MUL-FACTS",
+        "NOT-ARITH-SYM"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.ari.order-ops",
+          "version": "1.2.0",
+          "gradingRuleVersion": "ari.order-ops-rule-3",
+          "families": [
+            "multiply-first",
+            "brackets-and-division"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "multiply-first": "form-required",
+            "brackets-and-division": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "ARI-FACTORS": {
+      "name": "Factors, primes, GCD and LCM",
+      "strand": "arithmetic",
+      "level": 10,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Find GCD or LCM of two numbers",
+      "prerequisites": [
+        "ARI-DIV-FACTS"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.ari.factors",
+          "version": "1.2.0",
+          "gradingRuleVersion": "ari.factors-rule-3",
+          "families": [
+            "gcd",
+            "lcm"
+          ],
+          "requiredFamilies": [
+            "gcd",
+            "lcm"
+          ],
+          "acceptanceRules": {
+            "gcd": "form-required",
+            "lcm": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "INT-ADD-SUB": {
+      "name": "Add and subtract integers",
+      "strand": "integers",
+      "level": 1,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Add and subtract signed integers",
+      "prerequisites": [
+        "NUM-NEG-ORDER",
+        "ARI-ADD-1D"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.int.add-sub",
+          "version": "1.2.0",
+          "gradingRuleVersion": "int.add-sub-rule-3",
+          "families": [
+            "add-negative",
+            "subtract-negative"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "add-negative": "form-required",
+            "subtract-negative": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "INT-MUL-DIV": {
+      "name": "Multiply and divide integers",
+      "strand": "integers",
+      "level": 2,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Multiply and divide signed integers",
+      "prerequisites": [
+        "INT-ADD-SUB",
+        "ARI-MUL-FACTS"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.int.mul-div",
+          "version": "1.2.0",
+          "gradingRuleVersion": "int.mul-div-rule-3",
+          "families": [
+            "multiply",
+            "divide"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "multiply": "form-required",
+            "divide": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "INT-ORDER-OPS": {
+      "name": "Order of operations with negatives",
+      "strand": "integers",
+      "level": 3,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Evaluate mixed-sign expressions, including (−a)² vs −a²",
+      "prerequisites": [
+        "INT-MUL-DIV",
+        "ARI-ORDER-OPS"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.int.order-ops",
+          "version": "1.2.0",
+          "gradingRuleVersion": "int.order-ops-rule-3",
+          "families": [
+            "bracket-square",
+            "negative-square"
+          ],
+          "requiredFamilies": [
+            "bracket-square",
+            "negative-square"
+          ],
+          "acceptanceRules": {
+            "bracket-square": "form-required",
+            "negative-square": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "INT-ABS": {
+      "name": "Absolute value",
+      "strand": "integers",
+      "level": 4,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Evaluate expressions with |·|",
+      "prerequisites": [
+        "INT-ADD-SUB"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.int.abs",
+          "version": "1.2.0",
+          "gradingRuleVersion": "int.abs-rule-3",
+          "families": [
+            "abs-of-difference",
+            "sum-of-abs"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "abs-of-difference": "form-required",
+            "sum-of-abs": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "FRA-MEANING": {
+      "name": "Fraction as a number",
+      "strand": "rational",
+      "level": 1,
+      "type": "conceptual",
+      "responseKind": "math",
+      "objective": "Give a fraction of a quantity (3/4 of 20)",
+      "prerequisites": [
+        "NUM-PLACE",
+        "ARI-DIV-FACTS"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.fra.meaning",
+          "version": "1.2.0",
+          "gradingRuleVersion": "fra.meaning-rule-3",
+          "families": [
+            "fraction-of-quantity",
+            "unit-fraction-of"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "fraction-of-quantity": "value-equivalent",
+            "unit-fraction-of": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "FRA-EQUIV": {
+      "name": "Equivalent fractions",
+      "strand": "rational",
+      "level": 2,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Find a missing term in equivalent fractions",
+      "prerequisites": [
+        "FRA-MEANING",
+        "ARI-MUL-FACTS"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.fra.equiv",
+          "version": "1.2.0",
+          "gradingRuleVersion": "fra.equiv-rule-3",
+          "families": [
+            "missing-numerator",
+            "missing-denominator"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "missing-numerator": "form-required",
+            "missing-denominator": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "FRA-SIMPLIFY": {
+      "name": "Write a fraction in lowest terms",
+      "strand": "rational",
+      "level": 3,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Reduce a fraction to lowest terms",
+      "prerequisites": [
+        "FRA-EQUIV",
+        "ARI-DIV-FACTS"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.fra.simplify",
+          "version": "1.4.0",
+          "gradingRuleVersion": "form-lowest-terms-2",
+          "families": [
+            "simplify-proper"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "simplify-proper": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "FRA-COMPARE": {
+      "name": "Compare fractions",
+      "strand": "rational",
+      "level": 4,
+      "type": "conceptual",
+      "responseKind": "math",
+      "objective": "Give the larger of two fractions",
+      "prerequisites": [
+        "FRA-EQUIV"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.fra.compare",
+          "version": "1.2.0",
+          "gradingRuleVersion": "fra.compare-rule-3",
+          "families": [
+            "unlike-denominators",
+            "same-numerator"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "unlike-denominators": "value-equivalent",
+            "same-numerator": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "FRA-ADD-LIKE": {
+      "name": "Add fractions with like denominators",
+      "strand": "rational",
+      "level": 5,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Add/subtract fractions with the same denominator",
+      "prerequisites": [
+        "FRA-MEANING"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.fra.add-like",
+          "version": "1.2.0",
+          "gradingRuleVersion": "fra.add-like-rule-3",
+          "families": [
+            "add",
+            "subtract"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "add": "value-equivalent",
+            "subtract": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "FRA-ADD-UNLIKE": {
+      "name": "Add fractions with unlike denominators",
+      "strand": "rational",
+      "level": 6,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Add proper fractions with different denominators",
+      "prerequisites": [
+        "FRA-EQUIV",
+        "FRA-ADD-LIKE",
+        "ARI-MUL-FACTS"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.fra.add-unlike",
+          "version": "1.4.0",
+          "gradingRuleVersion": "value-equivalent-final-2",
+          "families": [
+            "add-unlike-proper"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "add-unlike-proper": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "FRA-MUL": {
+      "name": "Multiply fractions",
+      "strand": "rational",
+      "level": 7,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Multiply fractions",
+      "prerequisites": [
+        "FRA-MEANING",
+        "ARI-MUL-FACTS"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.fra.mul",
+          "version": "1.2.0",
+          "gradingRuleVersion": "fra.mul-rule-3",
+          "families": [
+            "fraction-times-fraction",
+            "whole-times-fraction"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "fraction-times-fraction": "value-equivalent",
+            "whole-times-fraction": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "FRA-DIV": {
+      "name": "Divide fractions",
+      "strand": "rational",
+      "level": 8,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Divide fractions",
+      "prerequisites": [
+        "FRA-MUL"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.fra.div",
+          "version": "1.2.0",
+          "gradingRuleVersion": "fra.div-rule-3",
+          "families": [
+            "fraction-by-fraction",
+            "fraction-by-whole"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "fraction-by-fraction": "value-equivalent",
+            "fraction-by-whole": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "FRA-MIXED": {
+      "name": "Mixed numbers",
+      "strand": "rational",
+      "level": 9,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Convert between mixed numbers and improper fractions; add mixed numbers",
+      "prerequisites": [
+        "FRA-ADD-LIKE",
+        "ARI-DIV-FACTS"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.fra.mixed",
+          "version": "1.2.0",
+          "gradingRuleVersion": "fra.mixed-rule-3",
+          "families": [
+            "mixed-to-improper",
+            "add-mixed"
+          ],
+          "requiredFamilies": [
+            "mixed-to-improper",
+            "add-mixed"
+          ],
+          "acceptanceRules": {
+            "mixed-to-improper": "form-required",
+            "add-mixed": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "DEC-ADD-SUB": {
+      "name": "Add and subtract decimals",
+      "strand": "rational",
+      "level": 10,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Add/subtract decimals with different lengths",
+      "prerequisites": [
+        "NUM-DEC-COMPARE",
+        "ARI-ADD-MULTI"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.dec.add-sub",
+          "version": "1.2.0",
+          "gradingRuleVersion": "dec.add-sub-rule-3",
+          "families": [
+            "add-different-lengths",
+            "subtract-from-whole"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "add-different-lengths": "value-equivalent",
+            "subtract-from-whole": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "DEC-MUL-DIV": {
+      "name": "Multiply and divide decimals",
+      "strand": "rational",
+      "level": 11,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Multiply/divide decimals, including by powers of ten",
+      "prerequisites": [
+        "DEC-ADD-SUB",
+        "ARI-MUL-MULTI"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.dec.mul-div",
+          "version": "1.2.0",
+          "gradingRuleVersion": "dec.mul-div-rule-3",
+          "families": [
+            "multiply-decimals",
+            "divide-by-power-of-ten"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "multiply-decimals": "value-equivalent",
+            "divide-by-power-of-ten": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "DEC-FRAC-CONVERT": {
+      "name": "Convert fractions and decimals",
+      "strand": "rational",
+      "level": 12,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Write a decimal as a fraction in lowest terms and vice versa",
+      "prerequisites": [
+        "FRA-SIMPLIFY",
+        "DEC-MUL-DIV"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.dec.frac-convert",
+          "version": "1.2.0",
+          "gradingRuleVersion": "dec.frac-convert-rule-3",
+          "families": [
+            "decimal-to-fraction",
+            "fraction-to-decimal"
+          ],
+          "requiredFamilies": [
+            "decimal-to-fraction",
+            "fraction-to-decimal"
+          ],
+          "acceptanceRules": {
+            "decimal-to-fraction": "form-required",
+            "fraction-to-decimal": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "PCT-OF": {
+      "name": "Percent of a quantity",
+      "strand": "rational",
+      "level": 13,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Find p% of a number",
+      "prerequisites": [
+        "DEC-FRAC-CONVERT"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.pct.of",
+          "version": "1.2.0",
+          "gradingRuleVersion": "pct.of-rule-3",
+          "families": [
+            "percent-of-whole",
+            "percent-with-decimal-result"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "percent-of-whole": "value-equivalent",
+            "percent-with-decimal-result": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "PCT-CHANGE": {
+      "name": "Percent change",
+      "strand": "rational",
+      "level": 14,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Find a value after a percent increase/decrease, or the percent change",
+      "prerequisites": [
+        "PCT-OF"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.pct.change",
+          "version": "1.2.0",
+          "gradingRuleVersion": "pct.change-rule-3",
+          "families": [
+            "value-after-change",
+            "percent-change"
+          ],
+          "requiredFamilies": [
+            "value-after-change",
+            "percent-change"
+          ],
+          "acceptanceRules": {
+            "value-after-change": "value-equivalent",
+            "percent-change": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "RAT-RATIO": {
+      "name": "Ratios",
+      "strand": "rational",
+      "level": 15,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Share a quantity in a given ratio",
+      "prerequisites": [
+        "FRA-EQUIV"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.rat.ratio",
+          "version": "1.2.0",
+          "gradingRuleVersion": "rat.ratio-rule-3",
+          "families": [
+            "larger-share",
+            "smaller-share"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "larger-share": "form-required",
+            "smaller-share": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "RAT-PROPORTION": {
+      "name": "Proportions",
+      "strand": "rational",
+      "level": 16,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Solve a/b = x/d",
+      "prerequisites": [
+        "RAT-RATIO",
+        "ALG-LIN-1STEP"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.rat.proportion",
+          "version": "1.2.0",
+          "gradingRuleVersion": "rat.proportion-rule-3",
+          "families": [
+            "unknown-numerator",
+            "unknown-denominator"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "unknown-numerator": "value-equivalent",
+            "unknown-denominator": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "POW-INT-EXP": {
+      "name": "Integer powers",
+      "strand": "powers",
+      "level": 1,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Evaluate a^n for small positive n",
+      "prerequisites": [
+        "ARI-MUL-FACTS",
+        "NOT-FRAC-POW"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.pow.int-exp",
+          "version": "1.2.0",
+          "gradingRuleVersion": "pow.int-exp-rule-3",
+          "families": [
+            "positive-base",
+            "negative-base"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "positive-base": "form-required",
+            "negative-base": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "POW-RULES": {
+      "name": "Exponent laws",
+      "strand": "powers",
+      "level": 2,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Simplify a^m·a^n, a^m/a^n, (a^m)^n to a single power",
+      "prerequisites": [
+        "POW-INT-EXP"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.pow.rules",
+          "version": "1.2.0",
+          "gradingRuleVersion": "pow.rules-rule-3",
+          "families": [
+            "product",
+            "quotient",
+            "power-of-power"
+          ],
+          "requiredFamilies": [
+            "product",
+            "quotient",
+            "power-of-power"
+          ],
+          "acceptanceRules": {
+            "product": "form-required",
+            "quotient": "form-required",
+            "power-of-power": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "POW-ZERO-NEG": {
+      "name": "Zero and negative exponents",
+      "strand": "powers",
+      "level": 3,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Evaluate a^0 and a^(−n)",
+      "prerequisites": [
+        "POW-RULES",
+        "FRA-MEANING"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.pow.zero-neg",
+          "version": "1.2.0",
+          "gradingRuleVersion": "pow.zero-neg-rule-3",
+          "families": [
+            "zero-exponent",
+            "negative-exponent"
+          ],
+          "requiredFamilies": [
+            "zero-exponent",
+            "negative-exponent"
+          ],
+          "acceptanceRules": {
+            "zero-exponent": "form-required",
+            "negative-exponent": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "POW-SQRT": {
+      "name": "Square roots",
+      "strand": "powers",
+      "level": 4,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Evaluate square roots of perfect squares",
+      "prerequisites": [
+        "POW-INT-EXP"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.pow.sqrt",
+          "version": "1.2.0",
+          "gradingRuleVersion": "pow.sqrt-rule-3",
+          "families": [
+            "perfect-square",
+            "square-fraction"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "perfect-square": "form-required",
+            "square-fraction": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "POW-RADICAL": {
+      "name": "Simplify radicals",
+      "strand": "powers",
+      "level": 5,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Write √n as a√b",
+      "prerequisites": [
+        "POW-SQRT",
+        "ARI-FACTORS"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.pow.radical",
+          "version": "1.2.0",
+          "gradingRuleVersion": "pow.radical-rule-3",
+          "families": [
+            "simplify-root",
+            "product-of-roots"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "simplify-root": "form-required",
+            "product-of-roots": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "POW-RATIONAL-EXP": {
+      "name": "Rational exponents",
+      "strand": "powers",
+      "level": 6,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Evaluate a^(p/q)",
+      "prerequisites": [
+        "POW-ZERO-NEG",
+        "POW-SQRT"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.pow.rational-exp",
+          "version": "1.2.0",
+          "gradingRuleVersion": "pow.rational-exp-rule-3",
+          "families": [
+            "unit-fraction",
+            "general-fraction"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "unit-fraction": "form-required",
+            "general-fraction": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "ALG-EVAL": {
+      "name": "Evaluate expressions",
+      "strand": "algebra",
+      "level": 1,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Substitute values into an expression",
+      "prerequisites": [
+        "NOT-VARIABLE",
+        "INT-ORDER-OPS"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.alg.eval",
+          "version": "1.2.0",
+          "gradingRuleVersion": "alg.eval-rule-3",
+          "families": [
+            "linear",
+            "quadratic"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "linear": "form-required",
+            "quadratic": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "ALG-LIKE-TERMS": {
+      "name": "Combine like terms",
+      "strand": "algebra",
+      "level": 2,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Simplify by collecting like terms",
+      "prerequisites": [
+        "NOT-VARIABLE",
+        "INT-ADD-SUB"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.alg.like-terms",
+          "version": "1.2.0",
+          "gradingRuleVersion": "alg.like-terms-rule-3",
+          "families": [
+            "one-variable",
+            "two-variables"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "one-variable": "form-required",
+            "two-variables": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "ALG-DISTRIB": {
+      "name": "Distributive law",
+      "strand": "algebra",
+      "level": 3,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Expand a(bx+c) and simplify",
+      "prerequisites": [
+        "ALG-LIKE-TERMS",
+        "INT-MUL-DIV"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.alg.distrib",
+          "version": "1.2.0",
+          "gradingRuleVersion": "alg.distrib-rule-3",
+          "families": [
+            "expand-and-collect",
+            "negative-factor"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "expand-and-collect": "form-required",
+            "negative-factor": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "ALG-LIN-1STEP": {
+      "name": "One-step linear equations",
+      "strand": "algebra",
+      "level": 4,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Solve one-step linear equations",
+      "prerequisites": [
+        "INT-ADD-SUB",
+        "INT-MUL-DIV",
+        "NOT-VARIABLE"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.alg.lin-1step",
+          "version": "1.4.0",
+          "gradingRuleVersion": "value-equivalent-final-var-2",
+          "families": [
+            "lin-1step-add",
+            "lin-1step-sub",
+            "lin-1step-mul"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "lin-1step-add": "value-equivalent",
+            "lin-1step-sub": "value-equivalent",
+            "lin-1step-mul": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "ALG-LIN-2STEP": {
+      "name": "Two-step linear equations",
+      "strand": "algebra",
+      "level": 5,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Solve ax+b=c",
+      "prerequisites": [
+        "ALG-LIN-1STEP"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.alg.lin-2step",
+          "version": "1.2.0",
+          "gradingRuleVersion": "alg.lin-2step-rule-3",
+          "families": [
+            "ax-plus-b",
+            "divided-variable"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "ax-plus-b": "value-equivalent",
+            "divided-variable": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "ALG-LIN-BOTH": {
+      "name": "Variables on both sides",
+      "strand": "algebra",
+      "level": 6,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Solve linear equations with the variable on both sides or brackets",
+      "prerequisites": [
+        "ALG-LIN-2STEP",
+        "ALG-DISTRIB"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.alg.lin-both",
+          "version": "1.2.0",
+          "gradingRuleVersion": "alg.lin-both-rule-3",
+          "families": [
+            "both-sides",
+            "with-brackets"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "both-sides": "value-equivalent",
+            "with-brackets": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "ALG-LIN-INEQ": {
+      "name": "Linear inequalities",
+      "strand": "algebra",
+      "level": 7,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Solve a linear inequality, including dividing by a negative",
+      "prerequisites": [
+        "ALG-LIN-2STEP",
+        "NOT-INEQ"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.alg.lin-ineq",
+          "version": "1.2.0",
+          "gradingRuleVersion": "alg.lin-ineq-rule-3",
+          "families": [
+            "positive-coefficient",
+            "negative-coefficient"
+          ],
+          "requiredFamilies": [
+            "negative-coefficient"
+          ],
+          "acceptanceRules": {
+            "positive-coefficient": "value-equivalent",
+            "negative-coefficient": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "ALG-LITERAL": {
+      "name": "Rearrange formulas",
+      "strand": "algebra",
+      "level": 8,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Make a stated variable the subject",
+      "prerequisites": [
+        "ALG-LIN-2STEP"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.alg.literal",
+          "version": "1.2.0",
+          "gradingRuleVersion": "alg.literal-rule-3",
+          "families": [
+            "sum-with-product",
+            "half-product",
+            "linear-in-x"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "sum-with-product": "value-equivalent",
+            "half-product": "value-equivalent",
+            "linear-in-x": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "ALG-SYSTEM-2": {
+      "name": "Systems of two linear equations",
+      "strand": "algebra",
+      "level": 9,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Solve a 2×2 linear system",
+      "prerequisites": [
+        "ALG-LIN-BOTH"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.alg.system-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "alg.system-2-rule-3",
+          "families": [
+            "elimination",
+            "substitution"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "elimination": "value-equivalent",
+            "substitution": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "ALG-POLY-MUL": {
+      "name": "Multiply polynomials",
+      "strand": "algebra",
+      "level": 10,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Expand (ax+b)(cx+d)",
+      "prerequisites": [
+        "ALG-DISTRIB",
+        "POW-RULES"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.alg.poly-mul",
+          "version": "1.2.0",
+          "gradingRuleVersion": "alg.poly-mul-rule-3",
+          "families": [
+            "two-binomials",
+            "with-coefficients"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "two-binomials": "form-required",
+            "with-coefficients": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "ALG-FACTOR-GCF": {
+      "name": "Factor out a common factor",
+      "strand": "algebra",
+      "level": 11,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Factor a common monomial",
+      "prerequisites": [
+        "ALG-DISTRIB",
+        "ARI-FACTORS"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.alg.factor-gcf",
+          "version": "1.2.0",
+          "gradingRuleVersion": "alg.factor-gcf-rule-3",
+          "families": [
+            "numeric-factor",
+            "variable-factor"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "numeric-factor": "form-required",
+            "variable-factor": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "ALG-FACTOR-TRI": {
+      "name": "Factor quadratics",
+      "strand": "algebra",
+      "level": 12,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Factor x²+bx+c and simple ax²+bx+c",
+      "prerequisites": [
+        "ALG-POLY-MUL"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.alg.factor-tri",
+          "version": "1.2.0",
+          "gradingRuleVersion": "alg.factor-tri-rule-3",
+          "families": [
+            "monic",
+            "leading-coefficient"
+          ],
+          "requiredFamilies": [
+            "monic",
+            "leading-coefficient"
+          ],
+          "acceptanceRules": {
+            "monic": "form-required",
+            "leading-coefficient": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "ALG-QUAD-SOLVE": {
+      "name": "Solve quadratics by factoring",
+      "strand": "algebra",
+      "level": 13,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Solve a quadratic by factoring; give all solutions",
+      "prerequisites": [
+        "ALG-FACTOR-TRI"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.alg.quad-solve",
+          "version": "1.2.0",
+          "gradingRuleVersion": "alg.quad-solve-rule-3",
+          "families": [
+            "two-roots",
+            "common-factor-zero-root"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "two-roots": "value-equivalent",
+            "common-factor-zero-root": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "ALG-QUAD-FORMULA": {
+      "name": "Quadratic formula",
+      "strand": "algebra",
+      "level": 14,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Solve with the quadratic formula, exact form",
+      "prerequisites": [
+        "ALG-QUAD-SOLVE",
+        "POW-RADICAL"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.alg.quad-formula",
+          "version": "1.2.0",
+          "gradingRuleVersion": "alg.quad-formula-rule-3",
+          "families": [
+            "irrational-roots",
+            "rational-coefficient-roots"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "irrational-roots": "value-equivalent",
+            "rational-coefficient-roots": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "ALG-RATIONAL-EXPR": {
+      "name": "Rational expressions",
+      "strand": "algebra",
+      "level": 15,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Simplify or add rational expressions",
+      "prerequisites": [
+        "ALG-FACTOR-TRI",
+        "FRA-ADD-UNLIKE"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.alg.rational-expr",
+          "version": "1.2.0",
+          "gradingRuleVersion": "alg.rational-expr-rule-3",
+          "families": [
+            "difference-of-squares",
+            "trinomial-cancel"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "difference-of-squares": "form-required",
+            "trinomial-cancel": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": [
+        "adding rational expressions"
+      ]
+    },
+    "ALG-ABS-EQ": {
+      "name": "Absolute-value equations",
+      "strand": "algebra",
+      "level": 16,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Solve |ax+b|=c",
+      "prerequisites": [
+        "ALG-LIN-2STEP",
+        "INT-ABS"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.alg.abs-eq",
+          "version": "1.2.0",
+          "gradingRuleVersion": "alg.abs-eq-rule-3",
+          "families": [
+            "plain",
+            "with-coefficient"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "plain": "value-equivalent",
+            "with-coefficient": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "FUN-EVAL": {
+      "name": "Evaluate a function",
+      "strand": "functions",
+      "level": 1,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Evaluate f(a) for polynomial f",
+      "prerequisites": [
+        "NOT-FUNC",
+        "ALG-EVAL"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.fun.eval",
+          "version": "1.2.0",
+          "gradingRuleVersion": "fun.eval-rule-3",
+          "families": [
+            "quadratic",
+            "cubic"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "quadratic": "form-required",
+            "cubic": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "FUN-TABLE-RULE": {
+      "name": "Rule from a table",
+      "strand": "functions",
+      "level": 2,
+      "type": "conceptual",
+      "responseKind": "math",
+      "objective": "Find a linear rule from a table of values",
+      "prerequisites": [
+        "ALG-EVAL"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.fun.table-rule",
+          "version": "1.2.0",
+          "gradingRuleVersion": "fun.table-rule-rule-3",
+          "families": [
+            "increasing",
+            "decreasing"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "increasing": "value-equivalent",
+            "decreasing": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "FUN-SLOPE": {
+      "name": "Slope from two points",
+      "strand": "functions",
+      "level": 3,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Compute the slope through two points",
+      "prerequisites": [
+        "FRA-SIMPLIFY",
+        "INT-ADD-SUB"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.fun.slope",
+          "version": "1.2.0",
+          "gradingRuleVersion": "fun.slope-rule-3",
+          "families": [
+            "integer-slope",
+            "fraction-slope"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "integer-slope": "value-equivalent",
+            "fraction-slope": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "FUN-LINE-EQ": {
+      "name": "Equation of a line",
+      "strand": "functions",
+      "level": 4,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Give y=mx+b through given points or with given slope",
+      "prerequisites": [
+        "FUN-SLOPE",
+        "ALG-LIN-2STEP"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.fun.line-eq",
+          "version": "1.2.0",
+          "gradingRuleVersion": "fun.line-eq-rule-3",
+          "families": [
+            "two-points",
+            "point-and-slope"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "two-points": "value-equivalent",
+            "point-and-slope": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "FUN-COMPOSE": {
+      "name": "Composition",
+      "strand": "functions",
+      "level": 5,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Evaluate f(g(a)) or give f∘g",
+      "prerequisites": [
+        "FUN-EVAL"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.fun.compose",
+          "version": "1.2.0",
+          "gradingRuleVersion": "fun.compose-rule-3",
+          "families": [
+            "value",
+            "formula"
+          ],
+          "requiredFamilies": [
+            "value",
+            "formula"
+          ],
+          "acceptanceRules": {
+            "value": "form-required",
+            "formula": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "FUN-INVERSE": {
+      "name": "Inverse functions",
+      "strand": "functions",
+      "level": 6,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Find f⁻¹ for a linear function",
+      "prerequisites": [
+        "FUN-COMPOSE",
+        "ALG-LITERAL"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.fun.inverse",
+          "version": "1.2.0",
+          "gradingRuleVersion": "fun.inverse-rule-3",
+          "families": [
+            "linear",
+            "fraction-coefficient"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "linear": "value-equivalent",
+            "fraction-coefficient": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "FUN-DOMAIN": {
+      "name": "Domain",
+      "strand": "functions",
+      "level": 7,
+      "type": "conceptual",
+      "responseKind": "math",
+      "objective": "State the domain of a rational or root function",
+      "prerequisites": [
+        "FUN-EVAL",
+        "ALG-LIN-INEQ"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.fun.domain",
+          "version": "1.2.0",
+          "gradingRuleVersion": "fun.domain-rule-3",
+          "families": [
+            "square-root",
+            "reciprocal"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "square-root": "value-equivalent",
+            "reciprocal": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": [
+        "domains combining several restrictions"
+      ]
+    },
+    "FUN-TRANSFORM": {
+      "name": "Transformations",
+      "strand": "functions",
+      "level": 8,
+      "type": "conceptual",
+      "responseKind": "math",
+      "objective": "Describe or apply a shift/stretch to a formula",
+      "prerequisites": [
+        "FUN-EVAL"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.fun.transform",
+          "version": "1.2.0",
+          "gradingRuleVersion": "fun.transform-rule-3",
+          "families": [
+            "shift",
+            "stretch-reflect"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "shift": "value-equivalent",
+            "stretch-reflect": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "FUN-EXP": {
+      "name": "Exponential functions",
+      "strand": "functions",
+      "level": 9,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Evaluate a·b^x; compound growth",
+      "prerequisites": [
+        "POW-ZERO-NEG",
+        "FUN-EVAL"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.fun.exp",
+          "version": "1.2.0",
+          "gradingRuleVersion": "fun.exp-rule-3",
+          "families": [
+            "evaluate",
+            "growth"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "evaluate": "value-equivalent",
+            "growth": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "FUN-LOG-EVAL": {
+      "name": "Evaluate logarithms",
+      "strand": "functions",
+      "level": 10,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Evaluate log_b(b^k)",
+      "prerequisites": [
+        "POW-ZERO-NEG",
+        "NOT-FUNC"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.fun.log-eval",
+          "version": "1.2.0",
+          "gradingRuleVersion": "fun.log-eval-rule-3",
+          "families": [
+            "positive",
+            "reciprocal"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "positive": "form-required",
+            "reciprocal": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "FUN-LOG-RULES": {
+      "name": "Logarithm laws",
+      "strand": "functions",
+      "level": 11,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Combine or expand logarithms",
+      "prerequisites": [
+        "FUN-LOG-EVAL",
+        "POW-RULES"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.fun.log-rules",
+          "version": "1.2.0",
+          "gradingRuleVersion": "fun.log-rules-rule-3",
+          "families": [
+            "sum",
+            "difference"
+          ],
+          "requiredFamilies": [
+            "sum",
+            "difference"
+          ],
+          "acceptanceRules": {
+            "sum": "form-required",
+            "difference": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "FUN-EXP-EQ": {
+      "name": "Exponential equations",
+      "strand": "functions",
+      "level": 12,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Solve b^(ax+c)=b^k or with logarithms",
+      "prerequisites": [
+        "FUN-LOG-RULES",
+        "ALG-LIN-2STEP"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.fun.exp-eq",
+          "version": "1.2.0",
+          "gradingRuleVersion": "fun.exp-eq-rule-3",
+          "families": [
+            "same-base",
+            "related-bases"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "same-base": "value-equivalent",
+            "related-bases": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "GEO-RECT": {
+      "name": "Perimeter and area of rectangles",
+      "strand": "geometry",
+      "level": 1,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Perimeter and area of rectangles from side lengths",
+      "prerequisites": [
+        "ARI-MUL-FACTS"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.geo.rect",
+          "version": "1.2.0",
+          "gradingRuleVersion": "geo.rect-rule-3",
+          "families": [
+            "area",
+            "perimeter"
+          ],
+          "requiredFamilies": [
+            "area",
+            "perimeter"
+          ],
+          "acceptanceRules": {
+            "area": "form-required",
+            "perimeter": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "GEO-ANGLES": {
+      "name": "Angle facts",
+      "strand": "geometry",
+      "level": 2,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Missing angle in a triangle, on a line or around a point",
+      "prerequisites": [
+        "ARI-SUB-MULTI"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.geo.angles",
+          "version": "1.2.0",
+          "gradingRuleVersion": "geo.angles-rule-3",
+          "families": [
+            "straight-line",
+            "triangle",
+            "around-a-point"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "straight-line": "form-required",
+            "triangle": "form-required",
+            "around-a-point": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "GEO-TRI-AREA": {
+      "name": "Triangle area",
+      "strand": "geometry",
+      "level": 3,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Area of a triangle from base and height",
+      "prerequisites": [
+        "GEO-RECT",
+        "FRA-MUL"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.geo.tri-area",
+          "version": "1.2.0",
+          "gradingRuleVersion": "geo.tri-area-rule-3",
+          "families": [
+            "base-height",
+            "right-triangle-legs"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "base-height": "value-equivalent",
+            "right-triangle-legs": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "GEO-CIRCLE": {
+      "name": "Circles",
+      "strand": "geometry",
+      "level": 4,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Circumference and area in terms of π",
+      "prerequisites": [
+        "DEC-MUL-DIV",
+        "POW-INT-EXP"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.geo.circle",
+          "version": "1.2.0",
+          "gradingRuleVersion": "geo.circle-rule-3",
+          "families": [
+            "circumference",
+            "area"
+          ],
+          "requiredFamilies": [
+            "circumference",
+            "area"
+          ],
+          "acceptanceRules": {
+            "circumference": "form-required",
+            "area": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "GEO-PYTHAG": {
+      "name": "Pythagorean theorem",
+      "strand": "geometry",
+      "level": 5,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Missing side of a right triangle",
+      "prerequisites": [
+        "POW-SQRT"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.geo.pythag",
+          "version": "1.2.0",
+          "gradingRuleVersion": "geo.pythag-rule-3",
+          "families": [
+            "hypotenuse",
+            "leg"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "hypotenuse": "form-required",
+            "leg": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "GEO-VOLUME": {
+      "name": "Volume",
+      "strand": "geometry",
+      "level": 6,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Volume of prisms and cylinders",
+      "prerequisites": [
+        "GEO-RECT",
+        "GEO-CIRCLE"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.geo.volume",
+          "version": "1.2.0",
+          "gradingRuleVersion": "geo.volume-rule-3",
+          "families": [
+            "box",
+            "cylinder"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "box": "form-required",
+            "cylinder": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": [
+        "volumes of cones, pyramids and spheres"
+      ]
+    },
+    "GEO-SIMILAR": {
+      "name": "Similarity",
+      "strand": "geometry",
+      "level": 7,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Missing length in similar figures",
+      "prerequisites": [
+        "RAT-PROPORTION"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.geo.similar",
+          "version": "1.2.0",
+          "gradingRuleVersion": "geo.similar-rule-3",
+          "families": [
+            "scale-up",
+            "scale-down"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "scale-up": "value-equivalent",
+            "scale-down": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "GEO-DIST": {
+      "name": "Distance between points",
+      "strand": "geometry",
+      "level": 8,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Distance between two coordinate points",
+      "prerequisites": [
+        "GEO-PYTHAG",
+        "INT-ADD-SUB"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.geo.dist",
+          "version": "1.2.0",
+          "gradingRuleVersion": "geo.dist-rule-3",
+          "families": [
+            "whole-number",
+            "exact-root"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "whole-number": "form-required",
+            "exact-root": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "GEO-MIDPOINT": {
+      "name": "Midpoint",
+      "strand": "geometry",
+      "level": 9,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Midpoint of a segment",
+      "prerequisites": [
+        "FRA-MEANING",
+        "INT-ADD-SUB"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.geo.midpoint",
+          "version": "1.2.0",
+          "gradingRuleVersion": "geo.midpoint-rule-3",
+          "families": [
+            "integer",
+            "half-values"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "integer": "value-equivalent",
+            "half-values": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "GEO-CIRCLE-EQ": {
+      "name": "Circle equation",
+      "strand": "geometry",
+      "level": 10,
+      "type": "conceptual",
+      "responseKind": "math",
+      "objective": "Centre and radius from (x−h)²+(y−k)²=r²",
+      "prerequisites": [
+        "GEO-DIST",
+        "ALG-POLY-MUL"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.geo.circle-eq",
+          "version": "1.2.0",
+          "gradingRuleVersion": "geo.circle-eq-rule-3",
+          "families": [
+            "centre",
+            "radius"
+          ],
+          "requiredFamilies": [
+            "centre",
+            "radius"
+          ],
+          "acceptanceRules": {
+            "centre": "value-equivalent",
+            "radius": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "TRG-RATIOS": {
+      "name": "Right-triangle ratios",
+      "strand": "trigonometry",
+      "level": 1,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "sin, cos, tan as side ratios",
+      "prerequisites": [
+        "GEO-PYTHAG",
+        "FRA-SIMPLIFY"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.trg.ratios",
+          "version": "1.2.0",
+          "gradingRuleVersion": "trg.ratios-rule-3",
+          "families": [
+            "sine",
+            "tangent"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "sine": "value-equivalent",
+            "tangent": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "TRG-SPECIAL": {
+      "name": "Special-angle values",
+      "strand": "trigonometry",
+      "level": 2,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Exact sin/cos/tan of 30°, 45°, 60°",
+      "prerequisites": [
+        "TRG-RATIOS",
+        "POW-RADICAL"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.trg.special",
+          "version": "1.2.0",
+          "gradingRuleVersion": "trg.special-rule-3",
+          "families": [
+            "sin-cos",
+            "tangent"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "sin-cos": "form-required",
+            "tangent": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "TRG-RADIAN": {
+      "name": "Radians",
+      "strand": "trigonometry",
+      "level": 3,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Convert degrees ↔ radians",
+      "prerequisites": [
+        "GEO-CIRCLE",
+        "FRA-MUL"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.trg.radian",
+          "version": "1.2.0",
+          "gradingRuleVersion": "trg.radian-rule-3",
+          "families": [
+            "to-radians",
+            "to-degrees"
+          ],
+          "requiredFamilies": [
+            "to-radians",
+            "to-degrees"
+          ],
+          "acceptanceRules": {
+            "to-radians": "form-required",
+            "to-degrees": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "TRG-UNIT-CIRCLE": {
+      "name": "Unit circle",
+      "strand": "trigonometry",
+      "level": 4,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Exact values at standard angles in all quadrants",
+      "prerequisites": [
+        "TRG-SPECIAL",
+        "TRG-RADIAN"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.trg.unit-circle",
+          "version": "1.2.0",
+          "gradingRuleVersion": "trg.unit-circle-rule-3",
+          "families": [
+            "cosine",
+            "sine"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "cosine": "form-required",
+            "sine": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "TRG-IDENTITY": {
+      "name": "Pythagorean identity",
+      "strand": "trigonometry",
+      "level": 5,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Use sin²+cos²=1 to find a missing value",
+      "prerequisites": [
+        "TRG-UNIT-CIRCLE"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.trg.identity",
+          "version": "1.2.0",
+          "gradingRuleVersion": "trg.identity-rule-3",
+          "families": [
+            "acute",
+            "second-quadrant"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "acute": "value-equivalent",
+            "second-quadrant": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "TRG-SOLVE": {
+      "name": "Trigonometric equations",
+      "strand": "trigonometry",
+      "level": 6,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Solutions of sin x = k on an interval",
+      "prerequisites": [
+        "TRG-UNIT-CIRCLE",
+        "ALG-LIN-2STEP"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.trg.solve",
+          "version": "1.2.0",
+          "gradingRuleVersion": "trg.solve-rule-3",
+          "families": [
+            "sine",
+            "cosine"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "sine": "value-equivalent",
+            "cosine": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "TRG-LAWS": {
+      "name": "Law of sines and cosines",
+      "strand": "trigonometry",
+      "level": 7,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Missing side with the law of cosines",
+      "prerequisites": [
+        "TRG-RATIOS",
+        "ALG-LITERAL"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.trg.laws",
+          "version": "1.2.0",
+          "gradingRuleVersion": "trg.laws-rule-3",
+          "families": [
+            "cosine-60",
+            "cosine-120"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "cosine-60": "form-required",
+            "cosine-120": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": [
+        "law of sines",
+        "angles from the law of cosines"
+      ]
+    },
+    "STA-MEAN-MEDIAN": {
+      "name": "Mean, median, mode",
+      "strand": "statistics",
+      "level": 1,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Mean, median and mode of a small data set",
+      "prerequisites": [
+        "ARI-DIV-LONG",
+        "NUM-COMPARE"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.sta.mean-median",
+          "version": "1.2.0",
+          "gradingRuleVersion": "sta.mean-median-rule-3",
+          "families": [
+            "mode",
+            "mean",
+            "median"
+          ],
+          "requiredFamilies": [
+            "mean",
+            "median",
+            "mode"
+          ],
+          "acceptanceRules": {
+            "mode": "form-required",
+            "mean": "value-equivalent",
+            "median": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "STA-RANGE": {
+      "name": "Range and spread",
+      "strand": "statistics",
+      "level": 2,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Range and interquartile range",
+      "prerequisites": [
+        "STA-MEAN-MEDIAN"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.sta.range",
+          "version": "1.2.0",
+          "gradingRuleVersion": "sta.range-rule-3",
+          "families": [
+            "range",
+            "interquartile-range"
+          ],
+          "requiredFamilies": [
+            "range",
+            "interquartile-range"
+          ],
+          "acceptanceRules": {
+            "range": "form-required",
+            "interquartile-range": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "STA-PROB": {
+      "name": "Basic probability",
+      "strand": "statistics",
+      "level": 3,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Probability of an event with equally likely outcomes",
+      "prerequisites": [
+        "FRA-SIMPLIFY"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.sta.prob",
+          "version": "1.2.0",
+          "gradingRuleVersion": "sta.prob-rule-3",
+          "families": [
+            "bag",
+            "die"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "bag": "value-equivalent",
+            "die": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "STA-PROB-COMP": {
+      "name": "Compound probability",
+      "strand": "statistics",
+      "level": 4,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Independent \"and\" / mutually exclusive \"or\" probabilities",
+      "prerequisites": [
+        "STA-PROB",
+        "FRA-MUL"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.sta.prob-comp",
+          "version": "1.2.0",
+          "gradingRuleVersion": "sta.prob-comp-rule-3",
+          "families": [
+            "independent-and",
+            "exclusive-or"
+          ],
+          "requiredFamilies": [
+            "independent-and",
+            "exclusive-or"
+          ],
+          "acceptanceRules": {
+            "independent-and": "value-equivalent",
+            "exclusive-or": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "STA-COUNT": {
+      "name": "Counting principle",
+      "strand": "statistics",
+      "level": 5,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Number of outcomes by the multiplication principle",
+      "prerequisites": [
+        "ARI-MUL-MULTI"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.sta.count",
+          "version": "1.2.0",
+          "gradingRuleVersion": "sta.count-rule-3",
+          "families": [
+            "outfits",
+            "codes"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "outfits": "form-required",
+            "codes": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "STA-PERM-COMB": {
+      "name": "Permutations and combinations",
+      "strand": "statistics",
+      "level": 6,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "nPr and nCr",
+      "prerequisites": [
+        "STA-COUNT",
+        "ARI-DIV-LONG"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.sta.perm-comb",
+          "version": "1.2.0",
+          "gradingRuleVersion": "sta.perm-comb-rule-3",
+          "families": [
+            "permutation",
+            "combination"
+          ],
+          "requiredFamilies": [
+            "permutation",
+            "combination"
+          ],
+          "acceptanceRules": {
+            "permutation": "form-required",
+            "combination": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "STA-EXPECT": {
+      "name": "Expected value",
+      "strand": "statistics",
+      "level": 7,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Expected value of a discrete random variable",
+      "prerequisites": [
+        "STA-PROB-COMP",
+        "DEC-MUL-DIV"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.sta.expect",
+          "version": "1.2.0",
+          "gradingRuleVersion": "sta.expect-rule-3",
+          "families": [
+            "game",
+            "distribution"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "game": "value-equivalent",
+            "distribution": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "STA-STDDEV": {
+      "name": "Standard deviation",
+      "strand": "statistics",
+      "level": 8,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Population standard deviation of a small data set",
+      "prerequisites": [
+        "STA-MEAN-MEDIAN",
+        "POW-SQRT"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.sta.stddev",
+          "version": "1.2.0",
+          "gradingRuleVersion": "sta.stddev-rule-3",
+          "families": [
+            "classic",
+            "symmetric"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "classic": "form-required",
+            "symmetric": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": [
+        "sample standard deviation"
+      ]
+    },
+    "STA-COND": {
+      "name": "Conditional probability",
+      "strand": "statistics",
+      "level": 9,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "P(A|B) from a table or counts",
+      "prerequisites": [
+        "STA-PROB-COMP"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.sta.cond",
+          "version": "1.2.0",
+          "gradingRuleVersion": "sta.cond-rule-3",
+          "families": [
+            "two-way-table",
+            "cards"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "two-way-table": "value-equivalent",
+            "cards": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "SEQ-ARITH": {
+      "name": "Arithmetic sequences",
+      "strand": "advanced-hs",
+      "level": 1,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "n-th term of an arithmetic sequence",
+      "prerequisites": [
+        "ALG-EVAL"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.seq.arith",
+          "version": "1.2.0",
+          "gradingRuleVersion": "seq.arith-rule-3",
+          "families": [
+            "nth-term-value",
+            "nth-term-formula"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "nth-term-value": "form-required",
+            "nth-term-formula": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "SEQ-GEOM": {
+      "name": "Geometric sequences",
+      "strand": "advanced-hs",
+      "level": 2,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "n-th term of a geometric sequence",
+      "prerequisites": [
+        "POW-INT-EXP",
+        "ALG-EVAL"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.seq.geom",
+          "version": "1.2.0",
+          "gradingRuleVersion": "seq.geom-rule-3",
+          "families": [
+            "nth-term-value",
+            "fractional-ratio"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "nth-term-value": "form-required",
+            "fractional-ratio": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "SEQ-SUM": {
+      "name": "Series sums",
+      "strand": "advanced-hs",
+      "level": 3,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Sum of a finite arithmetic or geometric series",
+      "prerequisites": [
+        "SEQ-ARITH",
+        "SEQ-GEOM",
+        "NOT-SIGMA"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.seq.sum",
+          "version": "1.2.0",
+          "gradingRuleVersion": "seq.sum-rule-3",
+          "families": [
+            "arithmetic",
+            "geometric"
+          ],
+          "requiredFamilies": [
+            "arithmetic",
+            "geometric"
+          ],
+          "acceptanceRules": {
+            "arithmetic": "form-required",
+            "geometric": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "CPX-ARITH": {
+      "name": "Complex arithmetic",
+      "strand": "advanced-hs",
+      "level": 4,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Add/multiply complex numbers, i²=−1",
+      "prerequisites": [
+        "ALG-POLY-MUL"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.cpx.arith",
+          "version": "1.2.0",
+          "gradingRuleVersion": "cpx.arith-rule-3",
+          "families": [
+            "real-part",
+            "imaginary-part"
+          ],
+          "requiredFamilies": [
+            "real-part",
+            "imaginary-part"
+          ],
+          "acceptanceRules": {
+            "real-part": "form-required",
+            "imaginary-part": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "RSN-PATTERN": {
+      "name": "Generalize a pattern",
+      "strand": "reasoning",
+      "level": 1,
+      "type": "conceptual",
+      "responseKind": "math",
+      "objective": "Give the n-th term of a figurative/number pattern",
+      "prerequisites": [
+        "ALG-EVAL"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.rsn.pattern",
+          "version": "1.2.0",
+          "gradingRuleVersion": "rsn.pattern-rule-3",
+          "families": [
+            "linear-pattern",
+            "square-pattern"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "linear-pattern": "value-equivalent",
+            "square-pattern": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "RSN-LOGIC": {
+      "name": "Truth of statements",
+      "strand": "reasoning",
+      "level": 2,
+      "type": "conceptual",
+      "responseKind": "text",
+      "objective": "Decide whether a quantified statement is true and give a counterexample if not",
+      "prerequisites": [
+        "NOT-SET"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.rsn.logic",
+          "version": "1.2.0",
+          "gradingRuleVersion": "rsn.logic-rule-3",
+          "families": [
+            "universal-claim",
+            "existential-claim"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "universal-claim": "human-reviewed",
+            "existential-claim": "human-reviewed"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "RSN-COUNTEREX": {
+      "name": "Counterexamples",
+      "strand": "reasoning",
+      "level": 3,
+      "type": "conceptual",
+      "responseKind": "text",
+      "objective": "Give a counterexample to a false general claim",
+      "prerequisites": [
+        "RSN-LOGIC"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.rsn.counterex",
+          "version": "1.2.0",
+          "gradingRuleVersion": "rsn.counterex-rule-3",
+          "families": [
+            "number-claim",
+            "algebra-claim"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "number-claim": "human-reviewed",
+            "algebra-claim": "human-reviewed"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "RSN-PROOF-READ": {
+      "name": "Find the flaw in an argument",
+      "strand": "reasoning",
+      "level": 4,
+      "type": "conceptual",
+      "responseKind": "text",
+      "objective": "Identify the invalid step in a short algebraic argument",
+      "prerequisites": [
+        "ALG-LIN-BOTH"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.rsn.proof-read",
+          "version": "1.2.0",
+          "gradingRuleVersion": "rsn.proof-read-rule-3",
+          "families": [
+            "division-by-zero",
+            "square-root-sign",
+            "inequality-flip"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "division-by-zero": "human-reviewed",
+            "square-root-sign": "human-reviewed",
+            "inequality-flip": "human-reviewed"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "CAL-LIMIT": {
+      "name": "Limits (algebraic)",
+      "strand": "calculus",
+      "level": 1,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Evaluate a limit by factoring/cancelling",
+      "prerequisites": [
+        "ALG-FACTOR-TRI",
+        "NOT-CALC"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.cal.limit",
+          "version": "1.2.0",
+          "gradingRuleVersion": "cal.limit-rule-3",
+          "families": [
+            "difference-of-squares",
+            "trinomial"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "difference-of-squares": "form-required",
+            "trinomial": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "CAL-DERIV-POWER": {
+      "name": "Power-rule derivatives",
+      "strand": "calculus",
+      "level": 2,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Differentiate polynomials",
+      "prerequisites": [
+        "POW-RULES",
+        "NOT-CALC"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.cal.deriv-power",
+          "version": "1.2.0",
+          "gradingRuleVersion": "cal.deriv-power-rule-3",
+          "families": [
+            "polynomial",
+            "negative-and-root-powers"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "polynomial": "value-equivalent",
+            "negative-and-root-powers": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "CAL-DERIV-RULES": {
+      "name": "Product and chain rules",
+      "strand": "calculus",
+      "level": 3,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Differentiate products and compositions",
+      "prerequisites": [
+        "CAL-DERIV-POWER",
+        "FUN-COMPOSE"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.cal.deriv-rules",
+          "version": "1.2.0",
+          "gradingRuleVersion": "cal.deriv-rules-rule-3",
+          "families": [
+            "product",
+            "chain"
+          ],
+          "requiredFamilies": [
+            "product",
+            "chain"
+          ],
+          "acceptanceRules": {
+            "product": "value-equivalent",
+            "chain": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "CAL-TANGENT": {
+      "name": "Tangent slope",
+      "strand": "calculus",
+      "level": 4,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Slope or equation of a tangent line",
+      "prerequisites": [
+        "CAL-DERIV-POWER",
+        "FUN-LINE-EQ"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.cal.tangent",
+          "version": "1.2.0",
+          "gradingRuleVersion": "cal.tangent-rule-3",
+          "families": [
+            "slope",
+            "tangent-line"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "slope": "form-required",
+            "tangent-line": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "CAL-ANTIDERIV": {
+      "name": "Antiderivatives",
+      "strand": "calculus",
+      "level": 5,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Antiderivative of a polynomial",
+      "prerequisites": [
+        "CAL-DERIV-POWER"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.cal.antideriv",
+          "version": "1.2.0",
+          "gradingRuleVersion": "cal.antideriv-rule-3",
+          "families": [
+            "polynomial",
+            "negative-power"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "polynomial": "value-equivalent",
+            "negative-power": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "CAL-DEF-INT": {
+      "name": "Definite integrals",
+      "strand": "calculus",
+      "level": 6,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Evaluate a definite integral of a polynomial",
+      "prerequisites": [
+        "CAL-ANTIDERIV",
+        "FRA-ADD-UNLIKE"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.cal.def-int",
+          "version": "1.2.0",
+          "gradingRuleVersion": "cal.def-int-rule-3",
+          "families": [
+            "linear",
+            "quadratic"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "linear": "value-equivalent",
+            "quadratic": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": [
+        "integrals of non-polynomial functions"
+      ]
+    },
+    "CAL-GEOM-SERIES": {
+      "name": "Infinite geometric series",
+      "strand": "calculus",
+      "level": 7,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Sum of a convergent geometric series",
+      "prerequisites": [
+        "SEQ-SUM",
+        "CAL-LIMIT"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.cal.geom-series",
+          "version": "1.2.0",
+          "gradingRuleVersion": "cal.geom-series-rule-3",
+          "families": [
+            "positive-ratio",
+            "negative-ratio"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "positive-ratio": "value-equivalent",
+            "negative-ratio": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "CAL-PARTIAL": {
+      "name": "Partial derivatives",
+      "strand": "calculus",
+      "level": 8,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "First partial derivatives of a polynomial in two variables",
+      "prerequisites": [
+        "CAL-DERIV-POWER"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.cal.partial",
+          "version": "1.2.0",
+          "gradingRuleVersion": "cal.partial-rule-3",
+          "families": [
+            "with-respect-to-x",
+            "with-respect-to-y"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "with-respect-to-x": "value-equivalent",
+            "with-respect-to-y": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "LIN-VECTOR": {
+      "name": "Vector operations",
+      "strand": "linear-algebra",
+      "level": 1,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Add and scale vectors",
+      "prerequisites": [
+        "INT-MUL-DIV"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.lin.vector",
+          "version": "1.2.0",
+          "gradingRuleVersion": "lin.vector-rule-3",
+          "families": [
+            "combination",
+            "three-d"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "combination": "value-equivalent",
+            "three-d": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "LIN-DOT": {
+      "name": "Dot product",
+      "strand": "linear-algebra",
+      "level": 2,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Dot product of two vectors",
+      "prerequisites": [
+        "LIN-VECTOR"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.lin.dot",
+          "version": "1.2.0",
+          "gradingRuleVersion": "lin.dot-rule-3",
+          "families": [
+            "two-d",
+            "three-d"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "two-d": "form-required",
+            "three-d": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "LIN-MAT-MUL": {
+      "name": "Matrix multiplication",
+      "strand": "linear-algebra",
+      "level": 3,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Product of 2×2 matrices",
+      "prerequisites": [
+        "LIN-DOT"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.lin.mat-mul",
+          "version": "1.2.0",
+          "gradingRuleVersion": "lin.mat-mul-rule-3",
+          "families": [
+            "two-by-two",
+            "matrix-vector"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "two-by-two": "value-equivalent",
+            "matrix-vector": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "LIN-DET": {
+      "name": "Determinant 2×2",
+      "strand": "linear-algebra",
+      "level": 4,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Determinant of a 2×2 matrix",
+      "prerequisites": [
+        "INT-MUL-DIV"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.lin.det",
+          "version": "1.2.0",
+          "gradingRuleVersion": "lin.det-rule-3",
+          "families": [
+            "integer-entries",
+            "notation-det"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "integer-entries": "form-required",
+            "notation-det": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "LIN-INVERSE": {
+      "name": "Inverse 2×2",
+      "strand": "linear-algebra",
+      "level": 5,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Inverse of a 2×2 matrix",
+      "prerequisites": [
+        "LIN-DET",
+        "FRA-MUL"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.lin.inverse",
+          "version": "1.2.0",
+          "gradingRuleVersion": "lin.inverse-rule-3",
+          "families": [
+            "unimodular",
+            "determinant-two"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "unimodular": "value-equivalent",
+            "determinant-two": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "LIN-EIGEN": {
+      "name": "Eigenvalues 2×2",
+      "strand": "linear-algebra",
+      "level": 6,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Eigenvalues of a 2×2 matrix",
+      "prerequisites": [
+        "LIN-DET",
+        "ALG-QUAD-SOLVE"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.lin.eigen",
+          "version": "1.2.0",
+          "gradingRuleVersion": "lin.eigen-rule-3",
+          "families": [
+            "triangular",
+            "symmetric"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "triangular": "value-equivalent",
+            "symmetric": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": [
+        "eigenvectors",
+        "complex eigenvalues"
+      ]
+    },
+    "DIS-SETS": {
+      "name": "Set operations",
+      "strand": "discrete",
+      "level": 1,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Size of union/intersection/complement",
+      "prerequisites": [
+        "NOT-SET"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.dis.sets",
+          "version": "1.2.0",
+          "gradingRuleVersion": "dis.sets-rule-3",
+          "families": [
+            "inclusion-exclusion",
+            "complement"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "inclusion-exclusion": "form-required",
+            "complement": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "DIS-MOD": {
+      "name": "Modular arithmetic",
+      "strand": "discrete",
+      "level": 2,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Evaluate a mod n; simple congruences",
+      "prerequisites": [
+        "ARI-DIV-LONG"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.dis.mod",
+          "version": "1.2.0",
+          "gradingRuleVersion": "dis.mod-rule-3",
+          "families": [
+            "remainder",
+            "congruence"
+          ],
+          "requiredFamilies": [
+            "remainder",
+            "congruence"
+          ],
+          "acceptanceRules": {
+            "remainder": "form-required",
+            "congruence": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "DIS-INDUCTION": {
+      "name": "Read an induction proof",
+      "strand": "discrete",
+      "level": 3,
+      "type": "conceptual",
+      "responseKind": "text",
+      "objective": "State the base case and inductive step of a given claim",
+      "prerequisites": [
+        "RSN-PROOF-READ",
+        "SEQ-SUM"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.dis.induction",
+          "version": "1.2.0",
+          "gradingRuleVersion": "dis.induction-rule-3",
+          "families": [
+            "sum-formula",
+            "divisibility"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "sum-formula": "human-reviewed",
+            "divisibility": "human-reviewed"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": []
+    },
+    "DIS-GRAPH": {
+      "name": "Graph basics",
+      "strand": "discrete",
+      "level": 4,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Edges from degrees (handshake lemma)",
+      "prerequisites": [
+        "ARI-ADD-MULTI"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.dis.graph",
+          "version": "1.2.0",
+          "gradingRuleVersion": "dis.graph-rule-3",
+          "families": [
+            "handshake",
+            "complete-graph"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "handshake": "form-required",
+            "complete-graph": "form-required"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": [
+        "paths, cycles, connectivity"
+      ]
+    },
+    "ODE-SEPARABLE": {
+      "name": "Separable ODEs",
+      "strand": "differential-equations",
+      "level": 1,
+      "type": "procedural",
+      "responseKind": "math",
+      "objective": "Solve y'=ky with an initial condition",
+      "prerequisites": [
+        "CAL-ANTIDERIV",
+        "FUN-LOG-RULES"
+      ],
+      "prerequisiteRationale": null,
+      "probes": [
+        {
+          "generatorId": "gen.ode.separable",
+          "version": "1.2.0",
+          "gradingRuleVersion": "ode.separable-rule-3",
+          "families": [
+            "growth",
+            "decay"
+          ],
+          "requiredFamilies": [],
+          "acceptanceRules": {
+            "growth": "value-equivalent",
+            "decay": "value-equivalent"
+          }
+        }
+      ],
+      "evidence": "placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available",
+      "notProbed": [
+        "separable equations other than y' = ky"
+      ]
+    }
+  }
+}

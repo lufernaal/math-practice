@@ -1,19 +1,23 @@
 import { Rational } from '../lib/rational.js';
 import { readAnswer, nonOkGrade, FINAL_FORMS } from '../lib/answer.js';
-import { int, nonZeroInt, pick, paren } from '../lib/random.js';
+import { mixRng, int, nonZeroInt, pick, paren } from '../lib/random.js';
 
 // ALG-LIN-1STEP — solve a one-step linear equation with an integer solution.
 // Value-equivalent over FINAL forms: "5", "x=5", "\frac{10}{2}" accepted; "x=9-4" is an unevaluated
 // calculation (incorrect, tagged). A different variable name is a form error, not an input error.
 export const oneStepLinear = {
   id: 'gen.alg.lin-1step',
-  version: '1.1.0',
+  version: '1.4.0',
   nodeId: 'ALG-LIN-1STEP',
+  families: ['lin-1step-add', 'lin-1step-sub', 'lin-1step-mul'],
+  acceptanceRules: { 'lin-1step-add': 'value-equivalent', 'lin-1step-sub': 'value-equivalent', 'lin-1step-mul': 'value-equivalent' },
+  requiredFamilies: [],
   gradingRuleVersion: 'value-equivalent-final-var-2',
   acceptanceRule: 'value-equivalent',
-  generate(rng) {
+  generate(rng0, opts = {}) {
+    const rng = mixRng(rng0);
     const x = int(rng, -12, 12);
-    const kind = pick(rng, ['add', 'sub', 'mul']);
+    const kind = opts.family && /^lin-1step-(add|sub|mul)$/.test(opts.family) ? opts.family.slice(10) : pick(rng, ['add', 'sub', 'mul']);
     let latex, a;
     if (kind === 'add') { a = nonZeroInt(rng, -12, 12); latex = a > 0 ? `x+${a}=${x + a}` : `x-${-a}=${x + a}`; }
     else if (kind === 'sub') { a = int(rng, 1, 12); latex = `x-${a}=${x - a}`; }
@@ -23,7 +27,8 @@ export const oneStepLinear = {
       parameters: { kind, a, x },
       prompt: 'Solve for x. Give the value of x.',
       latex,
-      expected: { n: String(x), d: '1' },
+      expected: { n: String(x), d: '1', answer: `x=${x}` },
+      responseKind: 'math', visual: null,
     };
   },
   grade(item, answer) {
