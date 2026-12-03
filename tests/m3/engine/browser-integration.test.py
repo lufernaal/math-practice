@@ -3,7 +3,7 @@
 import subprocess, sys, time, json
 from playwright.sync_api import sync_playwright
 srv=subprocess.Popen([sys.executable,'-m','http.server','8771','-d',__import__('os').path.abspath(__import__('os').path.join(__import__('os').path.dirname(__file__),'..','..','..'))],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL); time.sleep(1)
-URL='http://localhost:8771/'; EP='https://script.google.com/macros/s/AKfycbTEST_x/exec'; KEY='a'*64
+URL='http://localhost:8771/engine/preview.html'; EP='https://script.google.com/macros/s/AKfycbTEST_x/exec'; KEY='a'*64
 res=[]; def_t=lambda n,c,extra='': (res.append((n,bool(c))), print(('PASS ' if c else 'FAIL ')+n+(' — '+str(extra) if extra and not c else '')))
 t=def_t
 server={}; calls=[]
@@ -132,7 +132,7 @@ with sync_playwright() as p:
     pf.click('#assessment'); pf.wait_for_timeout(400)
     t('storage failure blocks start instead of losing evidence', 'could not be saved' in pf.text_content('#notice') or pf.is_hidden('#question'), pf.text_content('#notice'))
     # M2 page still works
-    m2=ctx2.new_page(); m2.goto(URL+'m2/'); m2.wait_for_timeout(500); t('M2 test page still loads', 'Logging connection test' in m2.text_content('h1'))
+    m2=ctx2.new_page(); m2.goto('http://localhost:8771/m2/'); m2.wait_for_timeout(500); t('M2 test page still loads', 'Logging connection test' in m2.text_content('h1'))
     b.close()
 srv.terminate()
 print(f"\n{sum(c for _,c in res)}/{len(res)} passed")

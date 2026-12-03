@@ -9,4 +9,6 @@ import { batchC } from './generators/batch-c.js';
 import { batchD } from './generators/batch-d.js';
 export { familiarization } from './familiarization.js';
 export const CONTENT_VERSION = 'content-m4-3';
+// The M3 engineering preview walks only its four original generators (it does not page through the map).
+export const previewGenerators = [addSingleDigit, addUnlikeFractions, simplifyFraction, oneStepLinear];
 export const generators = [addSingleDigit, addUnlikeFractions, simplifyFraction, oneStepLinear, ...batchA, ...batchB, ...batchC, ...batchD];

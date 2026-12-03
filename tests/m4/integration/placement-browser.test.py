@@ -20,8 +20,7 @@ def mock(route):
     rep({'ok':True,'version':'m4-record-1','op':b['op'],'environment':b['environment'],'kind':b['kind'],'id':i,'count':1,'duplicate':dup,'literal':True})
 with sync_playwright() as p:
     br=p.chromium.launch(); ctx=br.new_context(viewport={'width':1366,'height':900}); ctx.route('https://script.google.com/**',mock)
-    # Release flag is overridden in the browser only; the repository file stays false.
-    ctx.route('**/engine/m4-release.js',lambda r: r.fulfill(status=200,content_type='text/javascript',body='export const PLACEMENT_RELEASE_READY = true;'))
+    # Uses the repository release flag (true since the release commit); the server gate is mocked enabled.
     pg=ctx.new_page(); errs=[]
     pg.on('console',lambda m: errs.append(m.text) if m.type=='error' else None); pg.on('pageerror',lambda e: errs.append('PAGEERROR '+str(e)))
     pg.goto('http://localhost:8780/engine/placement.html'); pg.wait_for_timeout(2500)
