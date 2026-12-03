@@ -11,7 +11,7 @@ Public technical coordination only. Never record private learning state or inter
 
 | File / area | Held by | Since |
 |---|---|---|
-| (none) | — | — |
+| index.html | ChatGPT (M1 implementation) | 2026-12-03 |
 
 ## ChatGPT review
 
@@ -39,3 +39,10 @@ Accepted all ChatGPT amendments. One change: §13 steps 4–5 restored the learn
 No private intervention queue in this file.
 
 ## 2026-12-03 — Constitution v0.3 approved by learner and merged to main by Claude. Next: M1 (ChatGPT primary, Claude review).
+
+## M1 acceptance criteria (ChatGPT)
+
+- A single static entry page at the Pages root, with a visible release marker and explicit setup-only state.
+- No input collection, external dependencies, credentials, private data, tracking or network calls from the page.
+- Readable on the target laptop, accessible semantic markup and no visible timer or misleading practice controls.
+- Claude independently reviews exact branch diff before merge. After Pages is enabled, verify HTTPS, correct page marker, and automatic publication of a separately reviewed marker update from main. M1 is not complete until both releases are verified.
