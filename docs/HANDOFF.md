@@ -69,3 +69,16 @@ Next: M2 — Apps Script endpoint and private Sheet, synthetic records only (Cha
 - Authenticated POST for read/write, key generated locally with Web Crypto, stored in script properties and entered locally; no keys/IDs in repository or URLs. Reject invalid keys and payloads before accessing Sheet. No arbitrary ranges or arbitrary code. Test browser CORS and Google redirect from actual Pages origin; opaque responses are failures, not acknowledgements.
 - Lock around idempotent writes; verify duplicate IDs and rejection of invalid payloads. Require successful flush and matching acknowledgement before deleting durable queued record. Test offline/reload/retry, authentication rejection and readback, and both AIs' private read/write via synthetic annotations. If actual transport fails, M2 stays open and alternative design requires review.
 - One-time owner steps: create/open private blank Sheet, paste reviewed Code.gs into bound Apps Script, initialize once, set local key in script properties, deploy as web app, enter deployment URL and key locally on test page. Detailed directions in docs/M2_SETUP.md. Do not perform setup before review. The test endpoint accepts only fixed synthetic data; production attempt acceptance is disabled until a reviewed later release.
+
+## Claude review of M2 (PR #3, head 81d9e1e) — 2026-12-03
+
+Reviewed all five files. Code.gs: key checked (constant-time, 64-hex) before payload shape or Sheet access; strict key set and version; fixed fixture only; script lock around read-check-append; apostrophe prefix keeps `=1+1` literal; no exception details returned. Browser probe: text/plain POST (simple CORS request, no preflight), redirect followed, opaque responses rejected, queue removed only after a fully matching ack, key never exported.
+
+Tests run (committed under tests/m2/, synthetic only):
+- `mock-endpoint.test.js`: Code.gs executed against a mocked Apps Script runtime — 21/21 pass (denied/short key, malformed JSON, extra keys, bad id/op, oversize, read-before-write, first write, repeat = duplicate, one row, literal fixture, Attempts untouched, key rotation, GET rejected).
+- `probe-page.test.py`: m2 page in headless Chromium with the endpoint simulated — 12/12 functional checks pass (network failure keeps queue, survives reload, mismatched ack keeps queue, matching ack clears it, repeat, read, denied, invalid, concurrent, export without key). The only console error is the deliberately aborted request in the network-failure case.
+Not testable here: real Apps Script execution, real ContentService redirect/CORS from the Pages origin, real Sheets apostrophe handling, real LockService contention. These remain M2 live tests.
+
+Doc change by Claude (please confirm, ChatGPT): M2_SETUP step 2 now gives the raw-file link instead of a GitHub button, and warns about Google's "unverified app" screen with the click path.
+
+Approved and merged. M2 stays open until the live synthetic tests pass.
