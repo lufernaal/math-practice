@@ -5,7 +5,8 @@ import {PLACEMENT_RELEASE_READY} from './m4-release.js';
 import {POLICY_VERSION,MAX_QUEUE,store4,addQueue,acceptAck,capability,send4,verifyBatch,syntheticBatch,eventRow,beginSession,parseNodes,buildRegistry,presentSelection,commitAttempt} from './m4-model.js';
 const $=id=>document.getElementById(id);
 const KEY='math-practice:m4:private',CONF='math-practice:m3:config';
-const FAM_VERSION='mathlive-0.107.1-familiarization-15';
+// A new content version or task set requires the current familiarization.
+const FAM_VERSION='mathlive-0.107.1:'+CONTENT_VERSION+':'+familiarization.length;
 let store,planner,nodes,registry,screen='home',blocked=false,busy=false,syncing=false,reconnect=false,clock=null,enterAfter=0,productionAvailable=false;
 const notice=t=>$('notice').textContent=t;
 const feedback=t=>$('feedback').textContent=t;
@@ -69,7 +70,7 @@ function selectAndRender(){
 }
 async function loadPlanner(){
  if(planner)return;
- const p=await import('../placement/index.js');if(p.PLACEMENT_VERSION!==POLICY_VERSION)throw Error('Planner version mismatch');
+ const p=await import('../placement/index.js');if(p.PLACEMENT_VERSION!==POLICY_VERSION||typeof p.PLANNER_BUILD!=='string'||!p.PLANNER_BUILD)throw Error('Planner version mismatch');
  const r=await fetch('../curriculum/skills.csv',{credentials:'omit',cache:'no-store'});if(!r.ok)throw Error('Map unavailable');
  const map=parseNodes(await r.text()),reg=buildRegistry(map,generators);
  if(new Set(map.map(n=>n.strand)).size<17||map.some(n=>!reg[n.node_id]?.length))throw Error('Incomplete placement coverage');
@@ -90,13 +91,13 @@ async function checkAvailability(){
 async function begin(){
  if(busy||session()||blocked||!readyWarm())return;
  if(!await checkAvailability()||!gate())return;
- safe(()=>{const x=beginSession(planner.createPlacement({nodes,registry}),CONTENT_VERSION);
+ safe(()=>{const x=beginSession(planner.createPlacement({nodes,registry}),CONTENT_VERSION,Date.now(),planner.PLANNER_BUILD);
  update(s=>{s.session=x.session;addQueue(s,x.record)});selectAndRender();drain();});
 }
 async function resume(){
  if(busy||!session()||session().done||blocked)return;
  if(!await checkAvailability()||!gate())return;
- safe(()=>{if(session().policyVersion!==POLICY_VERSION||session().contentVersion!==CONTENT_VERSION)throw Error('Stored session version requires recovery review');
+ safe(()=>{if(session().policyVersion!==POLICY_VERSION||session().contentVersion!==CONTENT_VERSION||session().plannerBuild!==planner.PLANNER_BUILD)throw Error('Stored session version requires recovery review');
  update(s=>{addQueue(s,eventRow(s.session,'resumed',s.session.current?.id||'',{contentVersion:s.session.contentVersion}));s.session.paused=false;s.session.sittingActive=0;s.session.breakSuggested=false;});
  selectAndRender();drain();});
 }
@@ -119,7 +120,7 @@ function submit(result=null){
   else{
    if(c.responseKind==='text'&&!c.text.trim()){feedback('Enter a response, or use one of the non-answer buttons.');startClock();return;}
    const g=generators.find(x=>x.id===c.generatorId&&x.version===c.generatorVersion&&x.gradingRuleVersion===c.rule);
-   if(!g||s.contentVersion!==CONTENT_VERSION)throw Error('Generator version mismatch');
+   if(!g||s.contentVersion!==CONTENT_VERSION||s.plannerBuild!==planner.PLANNER_BUILD)throw Error('Generator version mismatch');
    outcome=g.grade(c.item,{latex:c.answer,text:c.text});
    if(outcome.result==='invalid_input'){feedback('Finish the editor entry, or use one of the non-answer buttons.');startClock();return;}
   }
@@ -179,12 +180,11 @@ async function init(){
   if(!lock){notice('Math Practice is open in another tab. Close it and reload.');return;}
   try{
    store=store4(localStorage,KEY);
-   // Reuse only the ungraded familiarization completion marker; never import demo attempts.
-   if(!store.get().familiarizationVersion){let old;try{old=JSON.parse(localStorage.getItem('math-practice:m3:local')||'null')}catch(_){}if(old?.fam>=familiarization.length)update(s=>{s.familiarization=familiarization.length;s.familiarizationVersion=FAM_VERSION});}
+   // M3 markers do not establish completion of the current M4 task set.
    if(session()&&!session().done&&!session().paused)update(s=>{s.session.paused=true;if(s.session.current)s.session.current.interruptions++;if(s.queue.length<MAX_QUEUE)addQueue(s,eventRow(s.session,'paused',s.session.current?.id||'',{reason:'recovered interrupted session'}));});
    const c=JSON.parse(sessionStorage.getItem(CONF)||sessionStorage.getItem('math-practice:m2:config')||'null');if(c&&validEndpoint(c.endpoint)&&validKey(c.key)){$('endpoint').value=c.endpoint;$('key').value=c.key;}
    await Promise.race([customElements.whenDefined('math-field'),new Promise((_,reject)=>setTimeout(()=>reject(Error('Editor unavailable')),5000))]);
-   if(typeof $('answer').insert!=='function')throw Error('Editor unavailable');
+   if(typeof $('answer').insert!=='function')throw Error('Editor unavailable');$('answer').smartSuperscript=false;
    if(window.MathfieldElement){MathfieldElement.soundsDirectory=null;MathfieldElement.plonkSound=null;MathfieldElement.keypressSound=null;}
    wire();showHome();notice('Assessment release and connection must be verified before collecting answers.');if(store.get().queue.length)drain();
   }catch(_){notice('Editor or saved state unavailable. No assessment can start.');$('home').hidden=false;$('start').disabled=true;$('warm').disabled=true;$('test-queue').disabled=true;$('sync').disabled=true;$('verify').disabled=true;$('check').disabled=true;$('export').onclick=exportPrivate;}
