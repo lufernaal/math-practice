@@ -32,3 +32,9 @@ test('verification checks read/replay/conflict/denied/invalid',async()=>{
  const requests=[];const mock=async(_,opts)=>{const p=JSON.parse(opts.body);requests.push(p);let r={...response,duplicate:true,op:p.op};if(p.key!==config.key)r={ok:false,code:'DENIED'};else if(p.row&&p.row[11]!==row[11])r={ok:false,code:'INVALID'};else if(p.row&&p.row[1]!==row[1])r={ok:false,code:'PAYLOAD_CONFLICT'};return{ok:true,type:'cors',json:async()=>r}};
  assert.equal(await verifyFixture(config,row,mock),true);assert.equal(requests.length,6);
 });
+
+test('non-synthetic payload is rejected before network or durable queue',async()=>{
+ const altered=[...row];altered[11]='not a fixture';const st=store(memory(),'test');
+ assert.throws(()=>enqueue(st,altered));assert.equal(st.get().queue.length,0);
+ let called=false;await assert.rejects(()=>transmit(config,altered,async()=>{called=true}));assert.equal(called,false);
+});
