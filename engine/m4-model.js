@@ -20,7 +20,7 @@ export function validate4(s){
  if(!s||s.version!==1||!Number.isInteger(s.familiarization)||s.familiarization<0||!Array.isArray(s.queue)||s.queue.length>MAX_QUEUE)throw Error('Local data format unavailable');
  s.queue.forEach(validateEnvelope);if(new Set(s.queue.map(e=>e.row[0])).size!==s.queue.length)throw Error('Duplicate queue identity');
  if(s.testBatch!==null){if(!Array.isArray(s.testBatch)||!s.testBatch.every(e=>e.environment==='test'))throw Error('Invalid test batch');s.testBatch.forEach(validateEnvelope);}
- if(s.session&&(!idOK(s.session.id,prefixes.production.session)||typeof s.session.policyVersion!=='string'||!s.session.planner||typeof s.session.contentVersion!=='string'))throw Error('Local session incompatible');
+ if(s.session&&(!idOK(s.session.id,prefixes.production.session)||typeof s.session.policyVersion!=='string'||!s.session.planner||typeof s.session.contentVersion!=='string'||!token(s.session.plannerBuild)))throw Error('Local session incompatible');
  return s;
 }
 export function store4(storage,key,initial=empty4()){
@@ -62,9 +62,9 @@ export async function send4(config,e,op='write',fetcher=fetch){
 export function eventRow(session,type,attemptId='',details={},now=Date.now(),environment='production'){
  return record(environment,'event',[uid(prefixes[environment].event),iso(now),session.id,type,attemptId,json({...details,policyVersion:POLICY_VERSION},24000)]);
 }
-export function beginSession(planner,contentVersion,now=Date.now()){
- if(planner.version!==POLICY_VERSION||!token(contentVersion))throw Error('Version mismatch');
- const session={id:uid('session4'),mode:'assessment',started:now,policyVersion:POLICY_VERSION,contentVersion,planner,current:null,paused:false,done:false,sittingActive:0,breakSuggested:false};
+export function beginSession(planner,contentVersion,now=Date.now(),plannerBuild){
+ if(planner.version!==POLICY_VERSION||!token(contentVersion)||!token(plannerBuild))throw Error('Version mismatch');
+ const session={id:uid('session4'),mode:'assessment',started:now,policyVersion:POLICY_VERSION,plannerBuild,contentVersion,planner,current:null,paused:false,done:false,sittingActive:0,breakSuggested:false};
  return {session,record:record('production','session',[session.id,'assessment',iso(now),'','started'])};
 }
 // A full RFC-style CSV parser for quoted fields, CRLF, escaped quotes and embedded line breaks.
@@ -104,7 +104,7 @@ export function presentSelection(session,planner,generators,nodes,rng=Math.rando
 export function attemptRecord(session,c,outcome,now=Date.now()){
  if(!RESULTS.includes(outcome.result)||!MODALITIES.includes(c.modality)||!textOK(c.answer,8000)||!textOK(c.text,8000)||!textOK(c.work,8000)||!Number.isSafeInteger(now)||now<c.presented)throw Error('Cannot record response');
  const next=c.selection,elapsed=now-c.presented;
- const display={prompt:c.item.prompt,latex:c.item.latex||'',responseKind:c.responseKind,policyVersion:session.policyVersion,contentVersion:session.contentVersion,selectionReason:next.selectionReason,strand:next.strand,followupOf:next.followupOf||null,confidenceRequested:!!next.confidenceRequested,confidence:next.confidenceRequested?c.confidence:null,visual:c.item.visual??null};
+ const display={prompt:c.item.prompt,latex:c.item.latex||'',responseKind:c.responseKind,policyVersion:session.policyVersion,plannerBuild:session.plannerBuild,contentVersion:session.contentVersion,selectionReason:next.selectionReason,strand:next.strand,followupOf:next.followupOf||null,confidenceRequested:!!next.confidenceRequested,confidence:next.confidenceRequested?c.confidence:null,visual:c.item.visual??null};
  const row=[c.id,iso(now),session.id,'assessment',next.nodeId,c.generatorId,c.generatorVersion,json(c.item.parameters,16000),json(display,24000),json(c.item.expected,16000),json({latex:c.responseKind==='math'?c.answer:'',text:c.responseKind==='text'?c.text:''},24000),c.work,outcome.result,elapsed,0,1,json(outcome.errorTags||[],8000),ENGINE_VERSION,c.rule,iso(c.presented),iso(now),Math.min(elapsed,Math.max(0,Math.round(c.active))),c.interruptions,c.modality,c.item.family];
  return record('production','attempt',row);
 }
@@ -118,7 +118,7 @@ export function commitAttempt(store,planner,outcome,now=Date.now()){
 }
 export function syntheticBatch(now=Date.now()){
  const session={id:uid('testsession4')},start=iso(now-1000),end=iso(now);
- const mk=(kind,latex,text,work)=>{const id=uid('probe4');const d={prompt:"Synthetic only: = + - @ ' π √\nline two",latex:kind==='math'?'2+2':'',responseKind:kind,policyVersion:POLICY_VERSION,contentVersion:'content-m4-test',selectionReason:'synthetic:verification',strand:'synthetic',followupOf:null,confidenceRequested:true,confidence:'low',visual:null};return record('test','attempt',[id,end,session.id,'assessment','SYNTHETIC','fixture.m4','1',json({fixture:kind},16000),json(d,24000),json({value:'4'},16000),json({latex,text},24000),work,kind==='math'?'correct':'pending_review',1000,0,1,'[]',ENGINE_VERSION,'fixture-1',start,end,800,1,'paper','synthetic']);};
+ const mk=(kind,latex,text,work)=>{const id=uid('probe4');const d={prompt:"Synthetic only: = + - @ ' π √\nline two",latex:kind==='math'?'2+2':'',responseKind:kind,policyVersion:POLICY_VERSION,plannerBuild:'synthetic-test',contentVersion:'content-m4-test',selectionReason:'synthetic:verification',strand:'synthetic',followupOf:null,confidenceRequested:true,confidence:'low',visual:null};return record('test','attempt',[id,end,session.id,'assessment','SYNTHETIC','fixture.m4','1',json({fixture:kind},16000),json(d,24000),json({value:'4'},16000),json({latex,text},24000),work,kind==='math'?'correct':'pending_review',1000,0,1,'[]',ENGINE_VERSION,'fixture-1',start,end,800,1,'paper','synthetic']);};
  const a=mk('math','4','',"'=1+1\n+SUM(1,2)\nπ"),b=mk('text','',"=not a formula\n'quoted' 日本語",'');
  return [record('test','session',[session.id,'assessment',start,'','started']),a,b,eventRow(session,'paused',a.row[0],{reason:'synthetic test'},now,'test')];
 }
