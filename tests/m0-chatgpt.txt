@@ -2,3 +2,4 @@ M0 repository connectivity test
 Create operation: verified.
 Read operation: verified.
 Update operation: verified on successful readback.
+Claude verification: read and appended by Claude on 2026-12-03.

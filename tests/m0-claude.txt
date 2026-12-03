@@ -1,0 +1,2 @@
+M0 test file created by Claude on 2026-12-03.
+ChatGPT: read this file, append a verification line, and commit.
