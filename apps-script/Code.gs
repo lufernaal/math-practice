@@ -221,6 +221,14 @@ function m4_(req,props){
   const enabled=props.getProperty('MP_M4_ENABLED')===M4_POLICY;
   if(req.op==='capability'){
     if(!m4Keys_(req,'environment,key,op,version'))return fail('INVALID');
+    const sid=props.getProperty('MP_SHEET_ID');if(!sid)return fail('NOT_CONFIGURED');
+    if(env==='production'&&enabled){
+      const ss=SpreadsheetApp.openById(sid);
+      for(const base of Object.values(M4_TYPES)){
+        const sh=ss.getSheetByName(base),h=MP_TABS[base].split(',');
+        if(!sh||sh.getLastColumn()!==h.length||JSON.stringify(sh.getRange(1,1,1,h.length).getValues()[0])!==JSON.stringify(h))return fail('SCHEMA_MISMATCH');
+      }
+    }
     return json_({ok:true,version:M4_VERSION,op:'capability',environment:env,enabled:env==='test'||enabled,policyVersion:M4_POLICY});
   }
   if(!['write','verify'].includes(req.op)||!m4Keys_(req,'environment,id,key,kind,op,row,version')||
