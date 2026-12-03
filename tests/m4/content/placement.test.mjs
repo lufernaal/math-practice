@@ -1,7 +1,7 @@
 // Run: node --test tests/m4/content/placement.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createPlacement, selectNext, recordEvidence, classifyNode, CLASSIFICATIONS, LIMITS, NOTATION_FOLLOWUP } from '../../../placement/index.js';
+import { createPlacement, selectNext, recordEvidence, resolveReview, classifyNode, fingerprint, CLASSIFICATIONS, LIMITS, NOTATION_FOLLOWUP } from '../../../placement/index.js';
 
 const L = 8;
 const nodes = [];
@@ -12,13 +12,13 @@ const registry = Object.fromEntries(nodes.filter((n) => n.strand !== 'gamma').ma
 const idx = (id) => Number(id.split('-').pop());
 
 // answer(next, n) → string result or {result, modality, parameters}
-function run(answer, { max = 600 } = {}) {
-  let st = createPlacement({ nodes, registry }); let k = 0; const asked = [];
+function run(answer, { max = 600, reg = registry } = {}) {
+  let st = createPlacement({ nodes, registry: reg }); let k = 0; const asked = [];
   for (;;) {
     const { state, next } = selectNext(st); st = state;
     if (next.kind === 'complete') return { st, out: next.classifications, asked };
     assert.ok(++k < max, 'planner must terminate');
-    asked.push(next);
+    asked.push({ ...next, attemptId: 'a' + (k) });
     let a = answer(next, st.nodes[next.nodeId].evidence.length); if (typeof a === 'string') a = { result: a };
     st = recordEvidence(st, { attemptId: 'a' + k, nodeId: next.nodeId, generatorId: next.generatorId, family: next.family,
       parameters: a.parameters ?? { k }, result: a.result, modality: a.modality ?? 'unaided', strand: next.strand, followupOf: next.followupOf });
@@ -77,8 +77,12 @@ test('all pending review: nothing labelled failed (review blocker 2)', () => {
 test('interpretation response triggers a notation probe and an alternative form (review blocker 2)', () => {
   const { out, asked } = run(only('algebra', (i, n) => (i === 3 && n === 0 ? 'dont_recognise_notation' : i <= 3 ? 'correct' : 'incorrect')));
   const f = asked.find((a) => a.selectionReason === 'algebra:interpretation-followup');
-  assert.ok(f && f.nodeId === NOTATION_FOLLOWUP.algebra && f.followupOf === 'algebra-3', 'notation follow-up scheduled');
-  assert.ok(asked.some((a) => a.nodeId === 'algebra-3' && a.selectionReason === 'algebra:alternative-form'));
+  const orig = asked.find((a) => a.nodeId === 'algebra-3');
+  assert.ok(f && f.nodeId === NOTATION_FOLLOWUP.algebra && f.followupOf === orig.attemptId, 'notation follow-up linked to the original attempt');
+  const alt = asked.find((a) => a.nodeId === 'algebra-3' && a.selectionReason === 'algebra:alternative-form');
+  assert.ok(alt && alt.followupOf === orig.attemptId && alt.family !== orig.family, 'alternative form linked, different family');
+  const top = asked.findIndex((a) => a.selectionReason === 'algebra:survey-top'), fu = asked.indexOf(f);
+  assert.ok(top >= 0 && top < fu, 'top survey runs before follow-ups');
   assert.equal(C(out, 'algebra-3'), 'inconsistent', 'interpretation evidence kept distinct, not silently dropped');
 });
 
@@ -92,25 +96,85 @@ test('budget exhaustion is reported as such, with unresolved nodes (review block
 });
 
 test('repeated identical item and outside assistance never demonstrate (review blocker 4)', () => {
-  const dup = run(only('algebra', () => ({ result: 'correct', parameters: { fixed: 1 } })));
-  // same family can still differ; with fixed parameters, each family counts once → two families → can demonstrate
-  // so force a one-family registry for this check:
-  const reg1 = { ...registry, 'algebra-3': [{ generatorId: 'g.algebra-3', families: ['only'] }] };
-  let st = createPlacement({ nodes, registry: reg1 });
-  for (let k = 1; k <= 3; k++) st = recordEvidence(st, { attemptId: 'd' + k, nodeId: 'algebra-3', generatorId: 'g.algebra-3', family: 'only', parameters: { a: 1 }, result: 'correct', modality: 'unaided', strand: 'algebra' });
-  assert.equal(classifyNode(st.nodes['algebra-3'].evidence, reg1['algebra-3']), 'unverified');
+  const one = [{ generatorId: 'g', families: ['only'] }];
+  const e = (fp, modality = 'unaided') => ({ result: 'correct', family: 'only', modality, fingerprint: fp });
+  const same = fingerprint('g', 'only', { a: 1, b: 2 }), sameReordered = fingerprint('g', 'only', { b: 2, a: 1 });
+  assert.equal(same, sameReordered, 'fingerprint is canonical');
+  assert.equal(classifyNode([e(same), e(sameReordered), e(same)], one), 'unverified', 'identical item counts once');
   const aided = run(only('algebra', () => ({ result: 'correct', modality: 'other_assistance' })));
   assert.deepEqual(aided.out.strands.algebra.demonstrated, []);
-  assert.ok(aided.out.nodes['algebra-3'].aidedCount >= 1 || Object.values(aided.out.nodes).some((n) => n.aidedCount > 0));
-  void dup;
+  assert.ok(Object.values(aided.out.nodes).some((n) => n.aidedCount > 0));
 });
 
-test('invalid items terminate and are excluded (review blocker 5)', () => {
+test('required facets: two of three is not demonstrated; all three is (second review 1)', () => {
+  const reg3 = [{ generatorId: 'g', families: ['f1', 'f2', 'f3'], requiredFamilies: ['f1', 'f2', 'f3'] }];
+  const e = (family, i) => ({ result: 'correct', family, modality: 'unaided', fingerprint: 'x' + i });
+  assert.equal(classifyNode([e('f1', 1), e('f2', 2)], reg3), 'unverified');
+  assert.equal(classifyNode([e('f1', 1), e('f2', 2), e('f3', 3)], reg3), 'demonstrated');
+  const regAll = Object.fromEntries(Object.entries(registry).map(([k, v]) => [k, k === 'algebra-7' ? reg3 : v]));
+  const { out, asked } = run(only('algebra', () => 'correct'), { reg: regAll });
+  assert.deepEqual(out.nodes['algebra-7'].facetsRequired, ['f1', 'f2', 'f3']);
+  assert.deepEqual([...asked.filter((a) => a.nodeId === 'algebra-7').map((a) => a.family)].sort(), ['f1', 'f2', 'f3'], 'planner asks each required facet');
+  assert.equal(out.nodes['algebra-7'].classification, 'demonstrated');
+});
+
+test('interpretation gives no direction and never recurses (second review 2)', () => {
+  const { out, asked } = run(only('algebra', () => 'dont_understand_question'));
+  assert.ok(!asked.some((a) => a.selectionReason === 'algebra:search-down'), 'no downward search from interpretation evidence');
+  assert.ok(!asked.some((a) => a.selectionReason === 'algebra:search'), 'no bisection from interpretation evidence');
+  const fu = asked.filter((a) => a.followupOf);
+  for (const f of fu) assert.ok(!fu.some((g) => g.followupOf === f.attemptId), 'follow-ups do not spawn follow-ups');
+  assert.deepEqual(out.strands.algebra.notAcquired, []);
+  assert.ok(out.strands.algebra.reassessmentSuggested);
+});
+
+test('invalid items terminate, are excluded and are reported as unresolved coverage (review blocker 5, second review 3)', () => {
   const { out } = run(only('algebra', () => 'invalid'));
   const s = out.strands.algebra;
   assert.ok(s.items <= LIMITS.firstPassItemsPerStrand);
   assert.deepEqual(s.notAcquired, []);
-  assert.ok(Object.values(out.nodes).some((n) => n.itemUnavailable));
+  assert.ok(s.itemUnavailable.length > 0);
+  assert.equal(s.stopReason, 'paused: items unavailable');
+  assert.equal(s.reassessmentSuggested, true);
+});
+
+test('report: no-probe nodes per strand, first pass only, outstanding review count', () => {
+  const extraNodes = [...nodes, { node_id: 'algebra-np', strand: 'algebra', level: 99 }];
+  let st = createPlacement({ nodes: extraNodes, registry });
+  let { state, next } = selectNext(st);
+  st = recordEvidence(state, { attemptId: 'p1', nodeId: next.nodeId, generatorId: next.generatorId, family: next.family, parameters: { a: 1 }, result: 'pending_review', modality: 'unaided', strand: next.strand, followupOf: next.followupOf });
+  let c = (selectNext(st)).state; const out = (() => { let s2 = st; for (;;) { const r = selectNext(s2); if (r.next.kind === 'complete') return r.next.classifications; s2 = recordEvidence(r.state, { attemptId: 'q' + r.state.turn, nodeId: r.next.nodeId, generatorId: r.next.generatorId, family: r.next.family, parameters: { r: r.state.turn }, result: 'correct', modality: 'unaided', strand: r.next.strand, followupOf: r.next.followupOf }); } })();
+  void c;
+  assert.equal(out.firstPassOnly, true);
+  assert.equal(out.outstandingReview, 1);
+  const strandName = next.strand;
+  if (strandName === 'algebra') assert.deepEqual(out.strands.algebra.noProbe, ['algebra-np']);
+});
+
+test('pending review resolved by a linked review; raw record kept', () => {
+  let st = createPlacement({ nodes, registry });
+  let r = selectNext(st);
+  st = recordEvidence(r.state, { attemptId: 'pr1', nodeId: r.next.nodeId, generatorId: r.next.generatorId, family: r.next.family, parameters: { a: 1 }, result: 'pending_review', modality: 'unaided', strand: r.next.strand, followupOf: null });
+  const st2 = resolveReview(st, { attemptId: 'pr1', result: 'correct', reviewer: 'claude' });
+  const ev = st2.nodes[r.next.nodeId].evidence[0];
+  assert.equal(ev.result, 'pending_review', 'raw result untouched');
+  assert.equal(ev.review.result, 'correct');
+  assert.deepEqual(resolveReview(st2, { attemptId: 'pr1', result: 'correct' }), st2, 'same review idempotent');
+  assert.throws(() => resolveReview(st2, { attemptId: 'pr1', result: 'incorrect' }), /conflicting review/);
+});
+
+test('evidence validation at the selection boundary (second review 4)', () => {
+  const { state, next } = selectNext(createPlacement({ nodes, registry }));
+  const ok = { attemptId: 'v1', nodeId: next.nodeId, generatorId: next.generatorId, family: next.family, parameters: { a: 1 }, result: 'correct', modality: 'unaided', strand: next.strand, followupOf: null };
+  assert.throws(() => recordEvidence(state, { ...ok, generatorId: 'other' }), /not registered/);
+  assert.throws(() => recordEvidence(state, { ...ok, family: 'zzz' }), /not registered/);
+  assert.throws(() => recordEvidence(state, { ...ok, result: 'great' }), /unknown result/);
+  assert.throws(() => recordEvidence(state, { ...ok, modality: 'calculator' }), /unknown modality/);
+  assert.throws(() => recordEvidence(state, { ...ok, nodeId: 'geometry-0', generatorId: 'g.geometry-0' }), /selection/);
+  assert.throws(() => recordEvidence(state, { ...ok, family: next.family === 'f1' ? 'f2' : 'f1' }), /selection/);
+  const after = recordEvidence(state, ok);
+  assert.deepEqual(recordEvidence(after, { ...ok, parameters: { a: 1 } }), after, 'replay idempotent');
+  assert.throws(() => recordEvidence(after, { ...ok, attemptId: 'v2' }), /selection/, 'a second answer needs a new selection');
 });
 
 test('per-node cap holds on every path; foundation failure never blocks another strand', () => {

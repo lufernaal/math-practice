@@ -1,6 +1,6 @@
 // Placement planner (policy: placement/POLICY.md). Pure and deterministic: no DOM, storage,
 // network, randomness or learner data. State is JSON-safe; every function returns a new state.
-export const PLACEMENT_VERSION = 'placement-2';
+export const PLACEMENT_VERSION = 'placement-3';
 
 // First-pass budgets. Proposed values; they end a first pass, they do not establish conclusions.
 export const LIMITS = Object.freeze({ firstPassItemsPerStrand: 12, itemsPerNode: 4, invalidPerNode: 2 });
@@ -11,6 +11,8 @@ const INTERP = new Set(['dont_understand_question', 'dont_recognise_notation']);
 const PENDING = new Set(['pending_review']);
 const MATH = new Set([...PASS, ...FAIL, ...INTERP, ...PENDING]);
 const INDEPENDENT_MODALITIES = new Set(['unaided', 'paper']);
+const MODALITIES = new Set(['unaided', 'paper', 'other_assistance']);
+const RESULTS = new Set([...MATH, 'invalid']);
 export const CLASSIFICATIONS = ['demonstrated', 'inconsistent', 'not_acquired', 'not_understood', 'unverified', 'not_assessed'];
 
 // Notation node probed when a strand's item gets an interpretation response (evidence only, not teaching).
@@ -41,23 +43,28 @@ export function createPlacement({ nodes, registry }) {
 // ---- evidence ---------------------------------------------------------------------------------
 // Eligible = mathematical response, independent modality (no outside assistance), first occurrence of
 // that exact item (fingerprint). Ineligible evidence is retained and reported, never classified.
+// A pending answer that has been reviewed is classified with the linked review result; the raw record is unchanged.
 function eligible(evidence) {
   const seen = new Set(); const out = [];
-  for (const e of evidence) {
+  for (const e0 of evidence) {
+    const e = e0.review ? { ...e0, result: e0.review.result } : e0;
     if (!MATH.has(e.result) || !INDEPENDENT_MODALITIES.has(e.modality)) continue;
     if (seen.has(e.fingerprint)) continue;
     seen.add(e.fingerprint); out.push(e);
   }
   return out;
 }
+// Mandatory facets: registry generators may declare requiredFamilies; every one needs a correct item.
+const requiredFacets = (entry) => [...new Set((entry || []).flatMap((g) => g.requiredFamilies || []))];
 export function classifyNode(evidence, registryEntry) {
   const ev = eligible(evidence);
   if (!ev.length) return 'not_assessed';
   const n = (set) => ev.filter((e) => set.has(e.result)).length;
   const corr = n(PASS), fail = n(FAIL), interp = n(INTERP);
   const families = new Set((registryEntry || []).flatMap((g) => g.families));
-  const corrFamilies = new Set(ev.filter((e) => PASS.has(e.result)).map((e) => e.family)).size;
-  const formsOk = families.size > 1 ? corrFamilies >= 2 : true;
+  const corrFam = new Set(ev.filter((e) => PASS.has(e.result)).map((e) => e.family));
+  const req = requiredFacets(registryEntry);
+  const formsOk = (families.size > 1 ? corrFam.size >= 2 : true) && req.every((f) => corrFam.has(f));
   if (corr >= 2 && fail === 0 && interp === 0 && formsOk) return 'demonstrated';
   if (corr >= 1 && fail + interp >= 1) return 'inconsistent';
   if (corr === 0 && interp >= 1 && interp + fail >= 2) return interp >= fail ? 'not_understood' : 'not_acquired';
@@ -68,7 +75,8 @@ export function classifyNode(evidence, registryEntry) {
 function signal(state, id) {
   const c = classifyNode(state.nodes[id].evidence, state.registry[id]);
   if (c === 'demonstrated') return 'pass';
-  if (c === 'not_acquired' || c === 'not_understood') return 'fail';
+  if (c === 'not_acquired') return 'fail';
+  if (c === 'not_understood') return 'unknown'; // interpretation evidence gives no direction
   if (c === 'inconsistent') return 'mixed';
   const ev = eligible(state.nodes[id].evidence).filter((e) => PASS.has(e.result) || FAIL.has(e.result));
   if (!ev.length) return 'unknown';
@@ -77,12 +85,13 @@ function signal(state, id) {
 const attemptsOn = (state, id) => state.nodes[id].evidence.length;
 const unavailable = (state, id) => state.nodes[id].invalid >= LIMITS.invalidPerNode;
 const canProbe = (state, id) => !unavailable(state, id) && attemptsOn(state, id) < LIMITS.itemsPerNode;
-const awaitingReview = (state, id) => state.nodes[id].evidence.some((e) => PENDING.has(e.result))
+const awaitingReview = (state, id) => state.nodes[id].evidence.some((e) => PENDING.has(e.result) && !e.review)
   && !eligible(state.nodes[id].evidence).some((e) => PASS.has(e.result) || FAIL.has(e.result));
 
 function pickGenerator(state, nodeId) {
   const gens = state.registry[nodeId];
   const used = new Set(state.nodes[nodeId].evidence.map((e) => e.family));
+  for (const g of gens) { const f = (g.requiredFamilies || []).find((x) => !used.has(x)); if (f) return { generatorId: g.generatorId, family: f }; }
   for (const g of gens) { const f = g.families.find((x) => !used.has(x)); if (f) return { generatorId: g.generatorId, family: f }; }
   const k = attemptsOn(state, nodeId);
   const g = gens[k % gens.length];
@@ -102,21 +111,21 @@ function strandStep(state, name) {
 
   if (s.items >= LIMITS.firstPassItemsPerStrand) return { stop: 'first-pass budget reached' };
 
-  // 1. Interpretation follow-ups: notation probe, then an alternative form of the same item.
+  // 1. Survey: middle first, then the top of the strand (hidden strengths at the top are always looked for).
+  const mid = Math.floor((L - 1) / 2);
+  if (!tested(mid) && canProbe(state, id(mid))) return { index: mid, purpose: 'survey-middle' };
+  if (!tested(L - 1) && canProbe(state, id(L - 1))) return { index: L - 1, purpose: 'survey-top' };
+  // 2. Interpretation follow-ups (linked to the original attempt): notation probe, then an alternative form.
   for (let i = 0; i < L; i++) {
     for (const f of state.nodes[id(i)].followups) {
       if (f.status !== 'open') continue;
       f.status = 'closed';
       if (f.kind === 'notation') {
         const nid = f.target;
-        if (state.registry[nid] && canProbe(state, nid)) return { nodeId: nid, purpose: 'interpretation-followup', followupOf: id(i) };
-      } else if (canProbe(state, id(i))) return { index: i, purpose: 'alternative-form' };
+        if (state.registry[nid] && canProbe(state, nid)) return { nodeId: nid, purpose: 'interpretation-followup', followupOf: f.attemptId };
+      } else if (canProbe(state, id(i))) return { index: i, purpose: 'alternative-form', followupOf: f.attemptId };
     }
   }
-  // 2. Survey: middle first, then the top of the strand (hidden strengths at the top are always looked for).
-  const mid = Math.floor((L - 1) / 2);
-  if (!tested(mid) && canProbe(state, id(mid))) return { index: mid, purpose: 'survey-middle' };
-  if (!tested(L - 1) && canProbe(state, id(L - 1))) return { index: L - 1, purpose: 'survey-top' };
   // 3. Bisect every gap whose two nearest known signals differ (irregular profiles included).
   const known = [];
   for (let i = 0; i < L; i++) { const g = sig(i); if (g === 'pass' || g === 'fail') known.push([i, g]); }
@@ -156,6 +165,11 @@ function strandStep(state, name) {
   for (let i = L - 1; i >= 0; i--) {
     if (tested(i) && sig(i) === 'unknown' && !awaitingReview(state, id(i)) && open(i) && canProbe(state, id(i))) return { index: i, purpose: 'alternative-form' };
   }
+  // Stopping: say why, and never present an open first pass as settled.
+  const ids = s.ladder;
+  if (ids.some((x) => awaitingReview(state, x))) return { stop: 'paused: awaiting review' };
+  if (ids.some((x) => unavailable(state, x))) return { stop: 'paused: items unavailable' };
+  if (ids.some((x) => attemptsOn(state, x) > 0 && ['unverified', 'inconsistent', 'not_understood'].includes(classifyNode(state.nodes[x].evidence, state.registry[x])))) return { stop: 'open questions remain' };
   return { stop: 'no informative probe left' };
 }
 
@@ -169,8 +183,10 @@ export function selectNext(state0) {
     if (step.stop) { state.strands[name].done = true; state.strands[name].stopReason = step.stop; continue; }
     const nodeId = step.nodeId || state.strands[name].ladder[step.index];
     const { generatorId, family } = pickGenerator(state, nodeId);
-    return { state, next: { kind: 'item', nodeId, generatorId, family, strand: name, followupOf: step.followupOf || null,
-      selectionReason: `${name}:${step.purpose}`, confidenceRequested: !!step.confidence } };
+    const next = { kind: 'item', nodeId, generatorId, family, strand: name, followupOf: step.followupOf || null,
+      selectionReason: `${name}:${step.purpose}`, confidenceRequested: !!step.confidence };
+    state.selection = { nodeId, generatorId, family, strand: name, followupOf: next.followupOf };
+    return { state, next };
   }
   return { state, next: { kind: 'complete', classifications: classifications(state) } };
 }
@@ -181,11 +197,19 @@ const EVIDENCE_KEYS = ['attemptId', 'nodeId', 'generatorId', 'family', 'paramete
 export function recordEvidence(state0, ev) {
   if (!ev || typeof ev.attemptId !== 'string' || !ev.attemptId) throw new Error('evidence needs attemptId');
   const state = clone(state0);
-  const norm = Object.fromEntries(EVIDENCE_KEYS.map((k) => [k, ev[k] ?? null]));
+  const norm = canon(Object.fromEntries(EVIDENCE_KEYS.map((k) => [k, ev[k] ?? null])));
   const prior = state.attempts[ev.attemptId];
   if (prior) { if (JSON.stringify(prior) === JSON.stringify(norm)) return state; throw new Error('conflicting evidence for attempt'); }
   if (!state.nodes[ev.nodeId]) throw new Error('unknown node');
   if (!state.strands[ev.strand]) throw new Error('unknown strand');
+  if (!RESULTS.has(ev.result)) throw new Error('unknown result');
+  if (ev.result !== 'invalid' && !MODALITIES.has(ev.modality)) throw new Error('unknown modality');
+  const gen = (state.registry[ev.nodeId] || []).find((g) => g.generatorId === ev.generatorId);
+  if (!gen || !gen.families.includes(ev.family)) throw new Error('generator/family not registered for node');
+  const sel = state.selection;
+  if (!sel || sel.nodeId !== ev.nodeId || sel.generatorId !== ev.generatorId || sel.family !== ev.family
+      || sel.strand !== ev.strand || (sel.followupOf ?? null) !== (ev.followupOf ?? null)) throw new Error('evidence does not match the presented selection');
+  state.selection = null;
   state.attempts[ev.attemptId] = norm;
   const node = state.nodes[ev.nodeId];
   if (ev.result === 'invalid') node.invalid++;
@@ -194,12 +218,27 @@ export function recordEvidence(state0, ev) {
     fingerprint: fingerprint(norm.generatorId, norm.family, norm.parameters) });
   if (INTERP.has(ev.result) && !ev.followupOf) {
     const target = NOTATION_FOLLOWUP[state.strandOf[ev.nodeId]];
-    if (target && target !== ev.nodeId && state.nodes[target]) node.followups.push({ kind: 'notation', target, status: 'open' });
-    node.followups.push({ kind: 'alternative', status: 'open' });
+    if (target && target !== ev.nodeId && state.nodes[target]) node.followups.push({ kind: 'notation', target, attemptId: ev.attemptId, status: 'open' });
+    node.followups.push({ kind: 'alternative', attemptId: ev.attemptId, status: 'open' });
   }
   state.strands[ev.strand].items++; // every recorded item counts, so the first pass always terminates
   state.turn++;
   return state;
+}
+
+// Linked review of a pending answer (AI/human grading). Raw evidence is never rewritten; the review is attached.
+export function resolveReview(state0, { attemptId, result, reviewer }) {
+  const state = clone(state0);
+  if (!new Set([...PASS, ...FAIL]).has(result)) throw new Error('review result must be correct or incorrect-type');
+  for (const id of state.allNodes) for (const e of state.nodes[id].evidence) {
+    if (e.attemptId !== attemptId) continue;
+    if (!PENDING.has(e.result)) throw new Error('attempt is not pending review');
+    if (e.review) { if (e.review.result === result) return state; throw new Error('conflicting review'); }
+    e.review = { result, reviewer: reviewer ?? null };
+    for (const s of Object.values(state.strands)) if (s.ladder.includes(id) && s.stopReason === 'paused: awaiting review') { s.done = false; s.stopReason = null; }
+    return state;
+  }
+  throw new Error('unknown attempt');
 }
 
 export function classifications(state) {
@@ -209,11 +248,14 @@ export function classifications(state) {
     nodes[id] = { classification: classifyNode(ev, state.registry[id]),
       evidenceCount: ev.length, eligibleCount: eligible(ev).length,
       aidedCount: ev.filter((e) => MATH.has(e.result) && !INDEPENDENT_MODALITIES.has(e.modality)).length,
-      pendingReview: ev.filter((e) => PENDING.has(e.result)).length,
+      pendingReview: ev.filter((e) => PENDING.has(e.result) && !e.review).length,
+      facetsDemonstrated: [...new Set(eligible(ev).filter((e) => PASS.has(e.result)).map((e) => e.family))],
+      facetsRequired: requiredFacets(state.registry[id]),
       invalidCount: state.nodes[id].invalid, itemUnavailable: unavailable(state, id),
       probeAvailable: !!(state.registry[id] && state.registry[id].length) };
   }
   const strands = {};
+  const noProbe = (name) => state.allNodes.filter((id) => state.strandOf[id] === name && !(state.registry[id] && state.registry[id].length));
   for (const [name, s] of Object.entries(state.strands)) {
     const by = (c) => s.ladder.filter((id) => nodes[id].classification === c);
     const touched = s.ladder.filter((id) => nodes[id].evidenceCount > 0);
@@ -222,8 +264,12 @@ export function classifications(state) {
       inconsistent: by('inconsistent'),
       unresolved: touched.filter((id) => ['unverified', 'not_assessed'].includes(nodes[id].classification)),
       untested: s.ladder.filter((id) => nodes[id].evidenceCount === 0),
-      reassessmentSuggested: s.stopReason === 'first-pass budget reached'
-        || touched.some((id) => ['unverified', 'inconsistent'].includes(nodes[id].classification)) };
+      itemUnavailable: s.ladder.filter((id) => nodes[id].itemUnavailable),
+      noProbe: noProbe(name),
+      coverage: { probeable: s.ladder.length, tested: touched.length, withoutProbe: noProbe(name).length },
+      reassessmentSuggested: s.stopReason !== 'no informative probe left'
+        || touched.some((id) => ['unverified', 'inconsistent', 'not_understood'].includes(nodes[id].classification)) };
   }
-  return { version: PLACEMENT_VERSION, nodes, strands };
+  const pending = Object.values(nodes).reduce((t, n) => t + n.pendingReview, 0);
+  return { version: PLACEMENT_VERSION, firstPassOnly: true, outstandingReview: pending, nodes, strands };
 }
