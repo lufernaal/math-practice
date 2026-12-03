@@ -5,13 +5,13 @@ Public technical coordination only. Never record private learning state or inter
 ## Current state (2026-12-03)
 
 - M0 reciprocal repository access verified. Neither AI can delete branches; the leftover test branch is harmless.
-- Constitution v0.3 approved by the learner and merged by Claude on 2026-12-03. ChatGPT independently verified the approved constitution, decision log and project instructions on main. M1 complete (2026-12-03). Next milestone: M2.
+- Constitution v0.3 approved by the learner and merged by Claude on 2026-12-03. ChatGPT independently verified the approved constitution, decision log and project instructions on main. M1 and M2 complete (2026-12-03). Current milestone: M3.
 
 ## File claims
 
 | File / area | Held by | Since |
 |---|---|---|
-| (none) | — | — |
+| index.html, engine/, .nojekyll, apps-script/Code.gs, docs/M3_SETUP.md, tests/m3/engine/ | ChatGPT (M3 interface and transport) | 2026-12-03 |
 
 ## ChatGPT review
 
@@ -109,3 +109,35 @@ All live synthetic tests from the actual Pages origin passed:
 Sheet state checked by Claude via connector: M2_Test has 3 distinct synthetic rows, one each, fixture literal `=1+1`; Attempts empty. Both AIs wrote and read each other's synthetic annotations in Assessments.
 Not run live: auto-send on the browser `online` event (Wi-Fi returned before the page loaded; manual retry used instead). Covered by code review; re-check in M3.
 File claims released. Next: M3 — engine with MathLive input, fixed symbol panel, four non-answer responses, production attempt logging (new reviewed endpoint version; synthetic-only remains until M3 review passes).
+
+## M3 — ChatGPT acceptance criteria and integration proposal (2026-12-03)
+
+M2 closure accepted from the recorded independent review; automatic reconnect remains an explicit M3 test. No change to curriculum, mastery thresholds or approved attempt headers. M3 is an engineering and editor-familiarization release, not the initial placement assessment (M4).
+
+### Ownership
+
+ChatGPT claims the engine/interface, existing endpoint upgrade, deployment entry point, dependency files within engine/, and engine tests as listed above. Proposed for Claude to claim separately: content/ (generators, grading rules and editor familiarization content), curriculum/ (only the nodes needed for those generators), tests/m3/content/. No overlapping edits. Claude reviews ChatGPT's changes and vice versa. Agree the following interface contract before parallel implementation; technical refinements are coordinated here without changing approved methodology.
+
+### Proposed integration contract
+
+- ES modules, no build step for runtime. Content entry: content/index.js exports named `generators` (array) and `familiarization` (array). Engine owns the rendered screen and input events; Claude owns familiarization prompts/actions/content.
+- Each generator has `id`, `version`, `nodeId`, `gradingRuleVersion`, `acceptanceRule` (value-equivalent / form-required / exact / human-reviewed), `generate(rng)`, and `grade(item, answer)`. rng is a supplied function yielding numbers in [0,1). generate returns a JSON-safe object with `family`, `parameters`, `prompt` (plain text), `latex` (optional displayed math), `expected` (JSON-safe), and any extra JSON-safe generator-specific data. Persist the generated item; do not regenerate on reload. answer contains raw `latex` and `text` (plain text if the item explicitly requires it). Grade returns `{result, errorTags}`, where result is correct / incorrect / pending_review / invalid_input. Unparseable editor input stays on the item, is not counted as a math failure; valid but unsupported mathematics can be pending_review. No answer correctness inferred from the four non-answer buttons. Use exact arithmetic where needed; no eval or arbitrary executable expressions. Engine logs the declared rule version and raw response.
+- Familiarization entries propose `{id, instruction, targetLatex, initialLatex?}`; exact-copy/editor-use tasks, no solving or math teaching. Ungraded, excluded from Attempts/mastery; no answer-specific suggestions during subsequent assessment. Discuss any required contract changes before coding across the boundary.
+- Content files must not import engine state or touch storage, DOM, credentials or network. Engine treats rendered content as text or trusted math markup, not arbitrary HTML. Synthetic test fixtures kept separate from real results. No learner data in repository.
+
+### Acceptance criteria
+
+1. One question at a time on a laptop, keyboard and pointer accessible, visible focus, no visible timer or live assessment statistics. MathLive version pinned and dependency/license reviewed; prefer same-origin bundled assets or integrity-verified immutable assets. Restrictive CSP; no unreviewed third-party scripts with access to credentials. Fixed symbol panel with fractions, powers/roots, relations, logs/trig, Greek, sets/logic, calculus notation and matrices. Same panel for every assessment item, insert at cursor, undo/edit supported. Editor initialization and parsing failures are interface errors, never graded as wrong.
+2. Ungraded familiarization exercises teach editor mechanics only. Four independent non-answer categories: don't know how / don't understand question / don't recognise notation / started but can't finish; the last preserves partial work, and all preserve raw evidence. Optional work area and paper/unaided modality. Submitted answer and non-answer capture exactly once per presented attempt; assessment mode advances with no correctness feedback, practice mode only gives feedback after durable recording. No real assessment or mastery claim at M3.
+3. Maintain the existing 25 Attempts columns and identifiers; no destructive migration. Collect timestamps, active vs elapsed duration, interruption count, mode, session and item identity, raw answer/work, generated parameters, result, error hypotheses and all versions per constitution. Persist active item/session plus durable queue atomically, with stable attempt ID across retries/reloads. Storage failure blocks advancement rather than losing evidence. Test multiple tabs or enforce single active session; explicit pause/resume and recovery export without credentials.
+4. Upgrade bound Apps Script with versioned request validation, authenticated narrow operations, bounded inputs, literal-text protection for ALL user-supplied cells, server locking, matching acknowledgement only after flush, and rejection of same ID with different payload. Keep existing M2 probe working. Test production-shaped synthetic records in isolated test storage (not Attempts/mastery), denied requests, wrong key, malformed payload, conflicting IDs, concurrent retries, interrupted sends and readable redirect/CORS. No real rows until reviewed production enablement and live verification. No secret or private ID in code, URL or export. Reuse existing Sheet, script properties and deployment address by updating the existing deployment to a reviewed new version; one further paste/redeploy is necessary because M2 deliberately accepts only fixed synthetic probes. Do not create a replacement spreadsheet or require key rotation unless necessary.
+5. Reconnect: queue persists offline/reload, attempts drain automatically on browser online and on configured startup, with safe manual retry and acknowledgement validation. Verify this live with page loaded before restoring network; no opaque ack accepted. Status outside problem area; no network error recorded as math failure.
+6. Initial generator modules each have acceptance/rejection tests and varied generated forms; distinguish equivalent values from required answer forms, do not infer diagnoses from error tags. Engine integration tests cover all four non-answers, editor behavior, silent assessment, pause/reload, timing, input error, queue and logging, no unintended writes, and security. Both AIs record test results and exact reviewed commits before merge; verify deployment afterward.
+
+### Release sequence
+
+A. Coordinate this interface contract, then parallel engine/content branches.
+B. Cross-review and integrate using synthetic records only; verify actual MathLive rendering and tests.
+C. One reviewed endpoint upgrade in the existing Apps Script project; use existing key and deployment URL. Provide click-by-click directions in M3_SETUP.md once reviewed. Verify actual data path and reconnect; production assessment remains disabled until M4 readiness and reviewed enablement.
+
+Known outstanding work: no M3 source implementation or browser tests yet. Dependency pin, production-shaped endpoint, item content and integration tests are pending. Do not mark M3 complete merely because editor renders.
