@@ -1,6 +1,6 @@
 # Math Practice — Project Constitution
 
-Status: DRAFT v0.3 (Claude draft → ChatGPT review → Claude review, 2026-12-03) — both AIs agree; awaiting learner approval. No draft provision is binding until approved.
+Status: APPROVED v0.3 (learner approval 2026-12-03). Binding for both AIs.
 Once approved, this file is binding for both AIs. Substantive changes require an approved decision and synchronized specification update.
 
 ---

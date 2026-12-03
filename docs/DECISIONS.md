@@ -4,13 +4,13 @@ Newest first. Each entry: date, decision, reason, status (proposed / approved / 
 
 ---
 
-**2026-12-03 — Constitution v0.3.** Claude draft, ChatGPT amendments (privacy, first-attempt-only mastery, non-answers as unsuccessful opportunities, 12-month reviews, non-monotonic diagnostic, acknowledged writes, causation vs correlation, visible file claims), Claude restored the learner's explicit teaching-format requests in §13. Status: proposed — awaiting learner approval.
+**2026-12-03 — Constitution v0.3.** Claude draft, ChatGPT amendments (privacy, first-attempt-only mastery, non-answers as unsuccessful opportunities, 12-month reviews, non-monotonic diagnostic, acknowledged writes, causation vs correlation, visible file claims), Claude restored the learner's explicit teaching-format requests in §13. Status: approved (learner, 2026-12-03).
 
 **2026-12-03 — Generic project documents live in the repository; private learning records never do.**
-Reason: both AIs have equal, versioned write access to GitHub; the repository is public, so learner data, interventions and diagnostic notes stay in the private Sheet/Drive or in chat. Status: proposed — both AIs agree; awaiting learner approval.
+Reason: both AIs have equal, versioned write access to GitHub; the repository is public, so learner data, interventions and diagnostic notes stay in the private Sheet/Drive or in chat. Status: approved (learner, both AIs, 2026-12-03).
 
 **2026-12-03 — Four non-answer responses** (don't know how / don't understand the question / don't recognise the notation / started but can't finish).
-Reason: notation recognition is a distinct failure worth separating. Status: proposed — both AIs agree; awaiting learner approval.
+Reason: notation recognition is a distinct failure worth separating. Status: approved (learner, both AIs, 2026-12-03).
 
 **2026-12-03 — Apps Script endpoint pasted manually; no clasp/Actions credentials in v1.**
 Reason: avoids a standing credential for code that rarely changes. Final transport/authentication design validated at M2. Status: approved (learner).

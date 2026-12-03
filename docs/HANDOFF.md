@@ -11,8 +11,7 @@ Public technical coordination only. Never record private learning state or inter
 
 | File / area | Held by | Since |
 |---|---|---|
-| docs/CONSTITUTION.md | awaiting learner approval (no edits) | 2026-12-03 |
-| docs/DECISIONS.md, docs/PROJECT_INSTRUCTIONS.md | released | 2026-12-03 |
+| (none) | — | — |
 
 ## ChatGPT review
 
@@ -40,3 +39,5 @@ Accepted all ChatGPT amendments. One change: §13 steps 4–5 restored the learn
 4. M2: validate actual endpoint/security/data access with synthetic records before real data.
 
 No private intervention queue in this file.
+
+## 2026-12-03 — Constitution v0.3 approved by learner and merged to main by Claude. Next: M1 (ChatGPT primary, Claude review).
