@@ -1,0 +1,3 @@
+# MathLive dependency gate
+
+Required before merging or deploying: vendor the exact npm package mathlive@0.107.1 (MIT; retain its license and asset notices). The engine expects engine/vendor/mathlive-0.107.1/mathlive.min.js and its relative fonts/ assets. No runtime CDN, no fallback, no access to credentials from unreviewed remote scripts. Preserve the package layout, inspect package metadata and integrity, record a SHA-256 manifest and verify the assets with a real browser. Do not copy unrelated package files or share font files outside the application. The current ChatGPT execution environment cannot resolve npm/CDN hosts; Claude must supply the reviewed assets before merge. See https://mathlive.io/mathlive/guides/integration/ .

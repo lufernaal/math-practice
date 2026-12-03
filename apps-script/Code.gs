@@ -1,4 +1,4 @@
-// M2 synthetic-only transport probe. Never enable real attempts in this version.
+// M2 compatibility + M3 production-shaped synthetic-only probe. No real attempts accepted.
 const MP_VERSION = 'm2-probe-1';
 const MP_FIXTURE = '=1+1'; // deliberately formula-like; must remain literal
 const MP_TABS = {
@@ -57,12 +57,14 @@ function doGet() { return json_({ok:false, code:'POST_REQUIRED'}); }
 function doPost(e) {
   try {
     const raw = e && e.postData && e.postData.contents;
-    if (typeof raw !== 'string' || raw.length > 2048) return json_({ok:false,code:'INVALID'});
+    if (typeof raw !== 'string' || raw.length > 16000) return json_({ok:false,code:'INVALID'});
     let req;
     try { req = JSON.parse(raw); } catch (_) { return json_({ok:false,code:'INVALID'}); }
     if (!req || typeof req !== 'object' || Array.isArray(req)) return json_({ok:false,code:'INVALID'});
     const props = PropertiesService.getScriptProperties();
     if (!equalKey_(req.key, props.getProperty('MP_ACCESS_KEY'))) return json_({ok:false,code:'DENIED'});
+    if (req.version === 'm3-probe-1') return m3_(req, props);
+    if (raw.length > 2048) return json_({ok:false,code:'INVALID'});
     if (Object.keys(req).sort().join(',') !== 'id,key,op,version' ||
         req.version !== MP_VERSION || !['write','read'].includes(req.op) ||
         typeof req.id !== 'string' || !/^probe-[a-f0-9]{32}$/.test(req.id)) {
@@ -96,4 +98,62 @@ function doPost(e) {
     // Never expose exception details, credentials or spreadsheet IDs.
     return json_({ok:false,code:'SERVER_ERROR'});
   }
+}
+
+// M3 only: exact fixed synthetic fixture, dynamic ID/timestamp. No user-entered answer
+// or raw Attempts access. Existing headers, M2_Test and script properties are unchanged.
+const M3_VERSION = 'm3-probe-1';
+function m3Fixture_(id, now) {
+  return [id,now,'synthetic-m3','assessment','SYNTHETIC','fixture.m3','1','{"a":2,"b":2}','{"prompt":"Synthetic","latex":"2+2"}','{"value":"4"}','{"latex":"4","text":""}','=1+1','correct',1000,0,1,'[]','engine-m3-1','fixture-1',new Date(Date.parse(now)-1000).toISOString(),now,800,1,'unaided','synthetic'];
+}
+function m3_(req, props) {
+  const failure = code => json_({ok:false,code});
+  if (!['write','read'].includes(req.op) || typeof req.id !== 'string' || !/^probe3-[a-f0-9]{32}$/.test(req.id))
+    return failure('INVALID');
+  const keys = Object.keys(req).sort().join(',');
+  if (keys !== (req.op==='write'?'id,key,op,row,version':'id,key,op,version')) return failure('INVALID');
+  let expected;
+  if (req.op==='write') {
+    if (!Array.isArray(req.row) || req.row.length!==25 || req.row[0]!==req.id ||
+        typeof req.row[1]!=='string' || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(req.row[1]) ||
+        !Number.isFinite(Date.parse(req.row[1])) || new Date(Date.parse(req.row[1])).toISOString()!==req.row[1]) return failure('INVALID');
+    expected=m3Fixture_(req.id,req.row[1]);
+    if (JSON.stringify(req.row)!==JSON.stringify(expected)) return failure('INVALID');
+  }
+  const sid=props.getProperty('MP_SHEET_ID');
+  if(!sid)return failure('NOT_CONFIGURED');
+  const lock=LockService.getScriptLock();
+  if(!lock.tryLock(10000))return failure('BUSY');
+  try {
+    const ss=SpreadsheetApp.openById(sid), headers=MP_TABS.Attempts.split(',');
+    let sh=ss.getSheetByName('M3_Test');
+    if(!sh){
+      if(req.op==='read')return failure('NOT_FOUND');
+      sh=ss.insertSheet('M3_Test');
+    }
+    if(sh.getMaxColumns()<headers.length)sh.insertColumnsAfter(sh.getMaxColumns(),headers.length-sh.getMaxColumns());
+    if(!sh.getLastRow()){sh.getRange(1,1,1,25).setValues([headers]).setFontWeight('bold');sh.setFrozenRows(1);SpreadsheetApp.flush();}
+    if(JSON.stringify(sh.getRange(1,1,1,25).getValues()[0])!==JSON.stringify(headers))return failure('SCHEMA_MISMATCH');
+    const matches=()=>sh.getLastRow()<2?[]:sh.getRange(2,1,sh.getLastRow()-1,1).createTextFinder(req.id).matchEntireCell(true).matchCase(true).findAll();
+    let rows=matches();
+    if(rows.length>1)return failure('DUPLICATE_CONFLICT');
+    const duplicate=rows.length===1;
+    if(!duplicate&&req.op==='write'){
+      // All strings forced literal, including leading equals, dates, IDs and JSON.
+      // No learner-provided data is accepted by this probe.
+      sh.appendRow(expected.map(v=>typeof v==='string'?"'"+v:v));
+      SpreadsheetApp.flush();
+      rows=matches();
+    }
+    if(rows.length!==1)return failure('NOT_FOUND');
+    const range=sh.getRange(rows[0].getRow(),1,1,25);
+    const actual=range.getValues()[0];
+    if(range.getFormulas()[0].some(Boolean))return failure('FIXTURE_MISMATCH');
+    if(req.op==='read'){
+      if(typeof actual[1]!=='string'||!Number.isFinite(Date.parse(actual[1])))return failure('FIXTURE_MISMATCH');
+      expected=m3Fixture_(req.id,actual[1]);
+    }
+    if(JSON.stringify(actual)!==JSON.stringify(expected))return failure('PAYLOAD_CONFLICT');
+    return json_({ok:true,version:M3_VERSION,op:req.op,id:req.id,count:1,duplicate,literal:true});
+  } finally {lock.releaseLock();}
 }
