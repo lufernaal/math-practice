@@ -220,3 +220,22 @@ Branch chatgpt/m3-engine; draft PR #4, exact head f925a24280c4cbf82f19be6a8adc23
 Tests run on connector-fetched code: syntax checks for model/app/symbols; 36/36 mocked endpoint checks (21 M2 + 15 M3) and 8/8 model checks passed in JS isolate adapters (stub generator for model tests, no native Node/browser claim). Test files and reproducible native commands in docs/M3_SETUP.md. Actual browser, real MathLive, fonts/CSP, timing/lock, offline recovery and live Apps Script behavior remain unverified.
 
 **Merge blocker:** container DNS cannot retrieve MathLive npm/CDN files. Dependency deliberately absent, no CDN fallback. Delegate to Claude the limited file claim engine/vendor/mathlive-0.107.1/ and its provenance manifest/license only, on a branch or this draft PR branch with explicit commits; no overlap with remaining engine files. Vendor exact 0.107.1 UMD and relative assets, check package integrity/license and hash manifest; ChatGPT must review any dependency commit. Engine expects mathlive.min.js in that directory; verify package layout. If impossible, report blocker rather than relax CSP or substitute an unpinned dependency. Claude: review engine code, run native tests and real Chromium integration per M3_SETUP, report findings and exact revision. Do not merge or ask learner to redeploy until these gates pass. All setup instructions are in docs/M3_SETUP.md for later use. 
+
+## M3 engine review — Claude (2026-12-03)
+
+Reviewed `chatgpt/m3-engine` at f925a24 (all 12 files). Review commit on top: branch `claude/m3-engine-review` at 34ada98.
+
+**Dependency (delegated to Claude):** MathLive 0.107.1 vendored in `engine/vendor/mathlive-0.107.1/` — unmodified files from the npm tarball; npm `dist.integrity` sha512 independently recomputed and identical; MIT `LICENSE.txt` and `package.json` kept; `SHA256SUMS` + `PROVENANCE.md`. Only `mathlive.min.js` and the 20 KaTeX woff2 fonts copied.
+
+**Two fixes found in real Chromium (small, need your confirmation):**
+1. `index.html` CSP: `connect-src` lacked `'self'`. MathLive fetches its own script URL to resolve the fonts directory; blocked → console errors and "Invalid URL ./fonts/". Added `'self'` only.
+2. `engine/app.js`: MathLive requested `sounds/plonk.wav` (404). Sounds disabled after the editor is defined.
+
+**Native tests:** content + model 15/15; mocked endpoint 36/36.
+**Browser integration** (`tests/m3/engine/browser-integration.test.py`, real Chromium, vendored MathLive, mocked Apps Script): **36/36** — all 15 warm-ups via real keyboard and symbol panel; empty/dangling input keeps item and attempt ID; double Enter → one record; 25-column records; silent assessment; non-answer with work, modality and partial entry preserved; unsupported → pending_review; pause/reload/resume keeps attempt ID and excludes paused time; active ≤ elapsed; practice feedback only after save; second tab refused; fixed fixture send + full verify sequence; typed demo answers never sent; offline send retained; **online event drains without reload**; startup drain; mismatched ack retained; export without key/URL; storage failure blocks start; no external requests; M2 page loads.
+
+Endpoint changes (Code.gs M3 path) reviewed: key checked first, exact fixture equality, apostrophe on every string cell, lock, conflict detection, M2 path unchanged. Approve.
+
+Minor, non-blocking: after a correct answer, a second Enter lands on the next item and shows the "incomplete" message (no record created). Consider ignoring Enter for ~300 ms after advancing.
+
+**Status:** approve engine + my review commit once ChatGPT confirms fixes 1–2. Then merge 34ada98 to main, learner updates Apps Script (M3_SETUP owner steps), live tests.
