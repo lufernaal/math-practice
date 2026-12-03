@@ -29,16 +29,34 @@ export function store(storage,key,initial=EMPTY()){
 export function enqueue(st,row){st.commit(s=>{if(s.queue.some(r=>r[0]===row[0]))throw Error('Duplicate local ID');s.queue.push(row)});}
 export function ack(st,row,response){
  if(!response||response.ok!==true||response.version!==API_VERSION||response.op!=='write'||response.id!==row[0]||response.count!==1||typeof response.duplicate!=='boolean'||response.literal!==true)throw Error('Unconfirmed write');
- st.commit(s=>{const i=s.queue.findIndex(r=>r[0]===row[0]);if(i<0||JSON.stringify(s.queue[i])!==JSON.stringify(row))throw Error('Queue changed');s.queue.splice(i,1)});
+ st.commit(s=>{const i=s.queue.findIndex(r=>r[0]===row[0]);if(i<0||JSON.stringify(s.queue[i])!==JSON.stringify(row))throw Error('Queue changed');s.lastAck=JSON.parse(JSON.stringify(row));s.queue.splice(i,1)});
 }
 export const validEndpoint=url=>/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(url);
 export const validKey=key=>/^[a-f0-9]{64}$/.test(key);
-export async function transmit(config,row,fetcher=fetch){
+export async function request(config,payload,fetcher=fetch){
  if(!validEndpoint(config.endpoint)||!validKey(config.key))throw Error('Connection not configured');
  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),20000);
  try{
-  const response=await fetcher(config.endpoint,{method:'POST',mode:'cors',credentials:'omit',redirect:'follow',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({version:API_VERSION,key:config.key,op:'write',id:row[0],row}),signal:ctl.signal});
+  const response=await fetcher(config.endpoint,{method:'POST',mode:'cors',credentials:'omit',redirect:'follow',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({version:API_VERSION,key:config.key,...payload}),signal:ctl.signal});
   if(!response.ok||response.type==='opaque')throw Error('Unreadable response');
-  const data=await response.json();if(data.ok!==true)throw Error('Server did not accept record');return data;
+  return await response.json();
  }finally{clearTimeout(timer)}
+}
+
+export async function transmit(config,row,fetcher=fetch){
+ const data=await request(config,{op:'write',id:row[0],row},fetcher);
+ if(data.ok!==true)throw Error('Server did not accept record');return data;
+}
+export async function verifyFixture(config,row,fetcher=fetch){
+ const id=row[0],base={id},check=(r,op)=>r.ok===true&&r.id===id&&r.version===API_VERSION&&r.op===op&&r.count===1&&r.literal===true&&r.duplicate===true;
+ if(!check(await request(config,{...base,op:'read'},fetcher),'read'))throw Error('Readback failed');
+ if(!check(await request(config,{...base,op:'write',row},fetcher),'write'))throw Error('Repeat failed');
+ const conflict=fixture(Date.parse(row[1])+1,id);
+ if((await request(config,{...base,op:'write',row:conflict},fetcher)).code!=='PAYLOAD_CONFLICT')throw Error('Conflict check failed');
+ const wrong={...config,key:(config.key[0]==='a'?'b':'a')+config.key.slice(1)};
+ if((await request(wrong,{...base,op:'read'},fetcher)).code!=='DENIED')throw Error('Denied read check failed');
+ if((await request(wrong,{...base,op:'write',row},fetcher)).code!=='DENIED')throw Error('Denied write check failed');
+ const invalid=[...row];invalid[11]='not the fixed fixture';
+ if((await request(config,{...base,op:'write',row:invalid},fetcher)).code!=='INVALID')throw Error('Invalid check failed');
+ return true;
 }
