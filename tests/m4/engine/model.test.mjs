@@ -10,7 +10,7 @@ const gens=[gen('g.a','A','math'),gen('g.b','B','text')];
 // Contract stub deliberately independent of not-yet-merged planner. Run real planner/browser in integration.
 const fakePlanner={createPlacement:()=>({version:POLICY_VERSION,step:0,evidence:[]}),selectNext(s){if(s.step>=2)return{state:s,next:{kind:'complete',classifications:{firstPassOnly:true,outstandingReview:1}}};const n=nodes[s.step];return{state:{...s,selection:n.node_id},next:{kind:'item',nodeId:n.node_id,generatorId:gens[s.step].id,family:'f1',strand:n.strand,selectionReason:n.strand+':survey-middle',followupOf:null,confidenceRequested:s.step===1}}},recordEvidence(s,e){if(s.selection!==e.nodeId)throw Error('wrong selection');return {...s,step:s.step+1,evidence:[...s.evidence,e]}}};
 function ackFor(e,op='write'){return{ok:true,version:RECORD_VERSION,op,environment:e.environment,kind:e.kind,id:e.row[0],count:1,duplicate:op==='verify',literal:true};}
-function started(){const storage=mem(),st=store4(storage,'test');const x=beginSession(fakePlanner.createPlacement(),'content-test',now);st.commit(s=>{s.session=x.session;addQueue(s,x.record)});return{storage,st};}
+function started(){const storage=mem(),st=store4(storage,'test');const x=beginSession(fakePlanner.createPlacement(),'content-test',now,'test-build');st.commit(s=>{s.session=x.session;addQueue(s,x.record)});return{storage,st};}
 function present(st){const x=presentSelection(st.get().session,fakePlanner,gens,nodes,()=>0.5,now);st.commit(s=>{s.session.planner=x.planner;s.session.current=x.current});return x;}
 test('CSV quoted fields, registry and required facets',()=>{
  const a=parseNodes('node_id,strand,level,response_kind,objective\r\nA,arithmetic,1,math,"a,b and ""quote"""\r\nB,reasoning,2,text,"two\nlines"\r\n');
@@ -38,7 +38,7 @@ test('selected item and draft survive JSON round-trip; family contract enforced'
 });
 test('atomic evidence and immutable row before next selection, both answer kinds',()=>{
  const {st,storage}=started();present(st);st.commit(s=>Object.assign(s.session.current,{answer:'4',work:"'=1+1",modality:'paper',active:750,interruptions:1}));const e=commitAttempt(st,fakePlanner,{result:'correct',errorTags:[]},now+1000);
- assert.equal(e.row.length,25);assert.equal(e.row[11],"'=1+1");assert.equal(e.row[21],750);assert.equal(e.row[23],'paper');assert.equal(st.get().session.current,null);assert.equal(st.get().session.planner.evidence.length,1);
+ assert.equal(e.row.length,25);assert.equal(JSON.parse(e.row[8]).plannerBuild,'test-build');assert.equal(e.row[11],"'=1+1");assert.equal(e.row[21],750);assert.equal(e.row[23],'paper');assert.equal(st.get().session.current,null);assert.equal(st.get().session.planner.evidence.length,1);
  const reopened=store4(storage,'test');assert.deepEqual(reopened.get().queue[1],e);assert.throws(()=>commitAttempt(reopened,fakePlanner,{result:'correct'},now+1000));
  present(reopened);reopened.commit(s=>Object.assign(s.session.current,{text:'Written answer',confidence:'low'}));const b=commitAttempt(reopened,fakePlanner,{result:'pending_review'},now+500);assert.deepEqual(JSON.parse(b.row[10]),{latex:'',text:'Written answer'});assert.equal(JSON.parse(b.row[8]).confidence,'low');assert.equal(b.row[12],'pending_review');assert.equal(presentSelection(reopened.get().session,fakePlanner,gens,nodes).complete.firstPassOnly,true);
 });
