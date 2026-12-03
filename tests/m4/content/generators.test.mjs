@@ -16,6 +16,7 @@ const PER_FAMILY = Number(process.env.PER_FAMILY || 150);
 function perturb(item) {
   const e = item.expected, a = e.answer;
   if (e.kind === 'symbol') return a === '<' ? '>' : '<';
+  if (e.kind === 'inequality' && a.includes('\\neq')) return a + '+1';
   if (e.kind === 'inequality') return a.includes('<') ? a.replace('<', '>') : a.includes('>') ? a.replace('>', '<') : a.replace('\\leq', '\\geq').replace('\\geq', '\\leq');
   if (e.kind === 'list') return a.split(',')[0] + '+1';
   if (e.kind === 'tuple' || e.kind === 'matrix') return null; // shape-specific; covered by unit tests

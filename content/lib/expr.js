@@ -27,7 +27,7 @@ export function prepare(latex) {
 
 // ---- parser -----------------------------------------------------------------------------------
 export function parseExpr(src) {
-  let i = 0, depth = 0;
+  let i = 0, depth = 0, absDepth = 0;
   const peek = (k = 0) => src[i + k];
   const starts = (t) => src.startsWith(t, i);
   const eat = (c) => (src[i] === c ? (i++, true) : false);
@@ -65,7 +65,7 @@ export function parseExpr(src) {
     }
     if (eat('(')) { enter(); const e = expr(); leave(); need(')'); return { t: 'paren', a: e }; }
     if (peek() === '{') return { t: 'paren', a: group() };
-    if (eat('|')) { enter(); const e = expr(); leave(); need('|'); return { t: 'abs', a: e }; }
+    if (eat('|')) { enter(); absDepth++; const e = expr(); absDepth--; leave(); need('|'); return { t: 'abs', a: e }; }
     if (/[a-zA-Z]/.test(peek() || '')) { const name = src[i++]; return { t: 'var', name }; }
     if (src[i] === '\\') throw new Unsupported();
     return null;
@@ -77,7 +77,7 @@ export function parseExpr(src) {
     return base;
   }
   function unaryNoImplicit() { if (eat('-')) { const u = unaryNoImplicit(); if (!u) throw new Incomplete(); return { t: 'neg', a: u }; } return power(); }
-  const implicitStart = () => { const c = peek(); return c !== undefined && (/[a-zA-Z0-9.({]/.test(c) || (c === '\\' && !starts('\\right'))); };
+  const implicitStart = () => { const c = peek(); return c !== undefined && (/[a-zA-Z0-9.({]/.test(c) || (c === '|' && absDepth === 0) || (c === '\\' && !starts('\\right'))); };
   function factor() {
     let a = power(); if (!a) return null;
     while (implicitStart()) { const save = i; const b = power(); if (!b) { i = save; break; } a = { t: '*', a, b, implicit: true }; }
