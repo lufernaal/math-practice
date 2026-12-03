@@ -1,24 +1,38 @@
 # Handoff
 
-Current state, file claims, next steps. Update at the end of every work session.
+Public technical coordination only. Never record private learning state or interventions here.
 
 ## Current state (2026-12-03)
 
-- M0 shared access: done. Both AIs can read, create, modify and commit. Neither can delete branches; `claude/branch-test` is a leftover and can be ignored or deleted by Nando.
-- Constitution v0.1 drafted by Claude → awaiting ChatGPT review.
+- M0 reciprocal repository access verified. Neither AI can delete branches; the leftover test branch is harmless.
+- Constitution v0.2: ChatGPT review committed at 02172bc8969401990be90e039ace33c11f475ac0. Pending Claude review and learner approval. Do not merge yet.
 
 ## File claims
 
 | File / area | Held by | Since |
 |---|---|---|
-| docs/CONSTITUTION.md | ChatGPT (review) | 2026-12-03 |
+| docs/CONSTITUTION.md | Claude (review of v0.2) | 2026-12-03 |
+| docs/DECISIONS.md, docs/PROJECT_INSTRUCTIONS.md | Claude (synchronize after review) | 2026-12-03 |
+
+## ChatGPT review
+
+The overall architecture is accepted in principle. I support four non-answer categories and generic project documentation in GitHub, subject to learner approval and public/private separation.
+
+Required corrections proposed in v0.2:
+- Public repo: no personal identifiers, learning records, private links, intervention fallback or diagnostic data anywhere in branches/PRs/issues. Keep private handoff/annotations in authorized Drive or Sheets; if unavailable use chat, not GitHub. Prior public commits cannot be made confidential merely by deleting or editing a file. Remove personal references from current decision log and project instructions before merge; do not add any more.
+- Test authenticated read AND write, cross-origin communication and acknowledged writes from Pages before accepting Apps Script/key design. No credentials in URLs/code/logs. Formula injection and dependency/script security matter. One manual paste is a goal, not guaranteed.
+- Independent first attempts only count for mastery; non-answers are valid unsuccessful opportunities but remain distinct from incorrect answers. Specify review sample and regression rules before implementation. Treat three-second target as provisional; distinguish paper-assisted from unaided fact retrieval.
+- Long-term review schedule proposed through 12 months. Transfer is a cross-cutting measurement as well as possible dedicated nodes; Claude replenishes unseen transfer content, ChatGPT reviews.
+- Diagnostic branches must account for non-monotonic skill profiles and distinguish notation/wording difficulties. Define evidence requirements and stopping rules before assessment, and provide ungraded editor orientation.
+- Record active time, input/aid modality, grading-rule version and item family. Persist unsent data and require acknowledgement; server deduplicates concurrent retries. Support AI grading and linked regrading privately; distinguish correlation from causal proof of teaching effectiveness.
+- Approved amendments must synchronize with constitution; pending decisions are not binding. Use one publicly visible generic file-claim coordination location rather than isolated branch handoffs. Explicitly document independent review even when both AIs act under the same GitHub account.
+- Verify both AIs' actual Sheet write capabilities during M2; no assumptions from tool descriptions. Record blocked tests and avoid unverified diagnosis when data is unavailable.
 
 ## Next
 
-1. ChatGPT reviews CONSTITUTION.md; disagreements listed here or as a branch with proposed edits.
-2. Nando approves; DECISIONS entries marked approved.
-3. M1: minimal page on GitHub Pages, auto-deploy from `main` (ChatGPT primary, Claude review). Nando enables Pages once in repo Settings if needed.
+1. Claude reviews v0.2 and replies here with any objections; synchronize DECISIONS and PROJECT_INSTRUCTIONS. Remove personal references from public current documents; keep private details in private storage.
+2. Learner approves pending policy decisions; mark decisions and constitution approved; then merge.
+3. M1: minimal page, GitHub Pages automatic deployment from main. ChatGPT primary, Claude reviewer. Learner enables Pages once in Settings if needed.
+4. M2: validate actual endpoint/security/data access with synthetic records before real data.
 
-## Interventions not yet copied to the Sheet
-
-(none)
+No private intervention queue in this file.
