@@ -4,5 +4,5 @@ import { addSingleDigit } from './generators/arithmetic.js';
 import { addUnlikeFractions, simplifyFraction } from './generators/fractions.js';
 import { oneStepLinear } from './generators/algebra.js';
 export { familiarization } from './familiarization.js';
-export const CONTENT_VERSION = 'content-m3-1';
+export const CONTENT_VERSION = 'content-m3-2';
 export const generators = [addSingleDigit, addUnlikeFractions, simplifyFraction, oneStepLinear];

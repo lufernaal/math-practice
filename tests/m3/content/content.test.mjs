@@ -13,7 +13,7 @@ function seeded(seed) { // mulberry32
 const grade = (g, item, latex) => g.grade(JSON.parse(JSON.stringify(item)), A(latex));
 
 test('contract shape', () => {
-  assert.equal(typeof CONTENT_VERSION, 'string');
+  assert.equal(CONTENT_VERSION, 'content-m3-2');
   for (const g of generators) {
     for (const k of ['id', 'version', 'nodeId', 'gradingRuleVersion', 'acceptanceRule']) assert.equal(typeof g[k], 'string', `${g.id}.${k}`);
     assert.ok(['value-equivalent', 'form-required', 'exact', 'human-reviewed'].includes(g.acceptanceRule));
@@ -61,6 +61,12 @@ test('parser: forms, statuses and normalization', () => {
     assert.equal(st(l), 'unsupported', `unsupported: ${l}`);
   assert.equal(st('a'.repeat(400)), 'unsupported', 'length bound');
   assert.equal(st('('.repeat(30) + '1' + ')'.repeat(30)), 'unsupported', 'depth bound');
+  // arithmetic budget (review blocker): nested powers are refused before any large integer is built
+  assert.equal(st('((2^{12})^{12})^{12}'), 'unsupported', 'nested power over budget');
+  assert.equal(st('(((((9^{12})^{12})^{12})^{12})^{12})^{12}'), 'unsupported', 'extreme nesting refused cheaply');
+  assert.equal(ok('(2^{12})^{12}').value.toString(), (2n ** 144n).toString(), 'within budget still exact');
+  assert.equal(st(Array(6).fill('999999999999999999').join('*')), 'unsupported', 'product chain over budget');
+  assert.equal(st('1 000'), 'unsupported', 'ASCII-space digit grouping preserved for review');
   // well-formed but undefined
   for (const l of ['1/0', '\\frac{1}{0}', '\\frac{2}{3-3}', '0^{-1}']) assert.equal(st(l), 'undefined', `undefined: ${l}`);
 });

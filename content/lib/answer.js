@@ -13,6 +13,10 @@
 import { Rational } from './rational.js';
 
 const MAX_LEN = 300, MAX_DEPTH = 24, MAX_DIGITS = 18, MAX_EXP = 12;
+// Arithmetic budget: no numerator or denominator, intermediate or final, may exceed this many bits.
+// Checked BEFORE each multiplication-like step, so no oversized integer is ever created.
+export const MAX_BITS = 256;
+const bits = (x) => (x === 0n ? 0 : (x < 0n ? -x : x).toString(2).length);
 const INCOMPLETE = { status: 'incomplete' }, UNSUPPORTED = { status: 'unsupported' }, UNDEFINED = { status: 'undefined' };
 
 // Only markup-level rewrites that cannot change meaning. Returns null when the input is
@@ -25,7 +29,8 @@ export function normalizeLatex(latex) {
   s = s.replace(/\\cdot|\\times|×/g, '*').replace(/\\div|÷/g, '/');
   s = s.replace(/[−–]/g, '-');
   s = s.replace(/\{,\}/g, '.'); // MathLive decimal-comma markup {,} only when explicitly braced
-  // Thousands separators: 1\,000 or 1\ 000 → 1000 (groups of exactly three digits).
+  // Thousands separators in LaTeX spacing form only: 1\,000 or 1\ 000 → 1000 (groups of exactly three digits).
+  // A plain ASCII space between digits ("1 000") is ambiguous → unsupported (pending_review).
   for (let prev; prev !== s;) { prev = s; s = s.replace(/(\d)(?:\\,|\\ |\\;|\\:)(\d{3})(?!\d)/g, '$1$2'); }
   // Any other spacing between two digits is ambiguous.
   if (/\d(?:\s|\\,|\\;|\\:|\\!|\\ |\\quad|\\qquad)+\d/.test(s)) return null;
@@ -61,7 +66,11 @@ function parse(src) {
   const peek = () => src[i];
   const eat = (c) => (src[i] === c ? (i++, true) : false);
   const enter = () => { if (++depth > MAX_DEPTH) throw new Unsupported(); };
-  const div = (a, b) => { if (b.n === 0n) throw new Undefined(); return a.div(b); };
+  const budget = (...n) => { if (n.reduce((t, k) => t + k, 0) > MAX_BITS) throw new Unsupported(); };
+  // Pre-checks bound the size of each result before it is computed.
+  const mul = (a, b) => { budget(bits(a.n), bits(b.n)); budget(bits(a.d), bits(b.d)); return a.mul(b); };
+  const div = (a, b) => { if (b.n === 0n) throw new Undefined(); budget(bits(a.n), bits(b.d)); budget(bits(a.d), bits(b.n)); return a.div(b); };
+  const addsub = (a, b, op) => { budget(bits(a.n), bits(b.d), 1); budget(bits(b.n), bits(a.d), 1); budget(bits(a.d), bits(b.d)); return op === '+' ? a.add(b) : a.sub(b); };
   function number() {
     const m = /^(\d*)(\.\d+)?/.exec(src.slice(i));
     if (!m || (!m[1] && !m[2]) || (m[1] === '' && !m[2])) return null;
@@ -90,6 +99,7 @@ function parse(src) {
     if (!ex.value.isInteger() || ex.value.n > BigInt(MAX_EXP) || ex.value.n < -BigInt(MAX_EXP)) throw new Unsupported();
     const e = Number(ex.value.n);
     if (base.value.n === 0n && e <= 0) throw new Undefined();
+    budget(bits(base.value.n) * Math.abs(e)); budget(bits(base.value.d) * Math.abs(e));
     let v = Rational.of(1n);
     for (let k = 0; k < Math.abs(e); k++) v = v.mul(base.value);
     if (e < 0) v = Rational.of(1n).div(v);
@@ -101,9 +111,9 @@ function parse(src) {
       const isMixed = left.kind === 'num' && !left.decimal && src.startsWith('\\frac', i);
       const right = power(); if (!right) return null;
       if (isMixed && right.kind === 'frac' && right.num.kind === 'num' && right.den.kind === 'num' && !right.num.decimal && !right.den.decimal) {
-        left = { kind: 'mixed', whole: left.value.n, num: right.num.value.n, den: right.den.value.n, value: left.value.add(right.value) };
+        left = { kind: 'mixed', whole: left.value.n, num: right.num.value.n, den: right.den.value.n, value: addsub(left.value, right.value, '+') };
       } else {
-        left = { kind: 'op', value: left.value.mul(right.value) };
+        left = { kind: 'op', value: mul(left.value, right.value) };
       }
     }
     return left;
@@ -116,7 +126,7 @@ function parse(src) {
   function term() {
     let left = unary(); if (!left) return null;
     for (;;) {
-      if (eat('*')) { const r = unary(); if (!r) return null; left = { kind: 'op', value: left.value.mul(r.value) }; }
+      if (eat('*')) { const r = unary(); if (!r) return null; left = { kind: 'op', value: mul(left.value, r.value) }; }
       else if (eat('/')) { const r = unary(); if (!r) return null; left = { kind: 'slash', num: left, den: r, value: div(left.value, r.value) }; }
       else return left;
     }
@@ -124,8 +134,8 @@ function parse(src) {
   function expr() {
     let left = term(); if (!left) return null;
     for (;;) {
-      if (eat('+')) { const r = term(); if (!r) return null; left = { kind: 'op', value: left.value.add(r.value) }; }
-      else if (eat('-')) { const r = term(); if (!r) return null; left = { kind: 'op', value: left.value.sub(r.value) }; }
+      if (eat('+')) { const r = term(); if (!r) return null; left = { kind: 'op', value: addsub(left.value, r.value, '+') }; }
+      else if (eat('-')) { const r = term(); if (!r) return null; left = { kind: 'op', value: addsub(left.value, r.value, '-') }; }
       else return left;
     }
   }
