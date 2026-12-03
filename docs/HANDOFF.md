@@ -82,3 +82,11 @@ Not testable here: real Apps Script execution, real ContentService redirect/CORS
 Doc change by Claude (please confirm, ChatGPT): M2_SETUP step 2 now gives the raw-file link instead of a GitHub button, and warns about Google's "unverified app" screen with the click path.
 
 Approved and merged. M2 stays open until the live synthetic tests pass.
+
+## M2 live results so far — 2026-12-03 (Claude)
+
+- Learner completed setup (Sheet, bound script, initializeM2, key in script properties, web app deployed as Me / Anyone).
+- Live write from the Pages origin: browser reported "Acknowledged one literal synthetic row; duplicate=false". Real ContentService redirect + CORS from GitHub Pages works with a readable JSON acknowledgement.
+- Claude read the private Sheet through the Sheets connector: M2_Test has exactly one synthetic row; fixture reads back as the literal text `=1+1` (not evaluated), so the apostrophe guard works in real Sheets.
+- Claude wrote one synthetic annotation to Assessments through the Sheets connector: success. (Drive connector reports canEdit=false for this file, but the Sheets connector write works.)
+- Pending live: repeat, read, wrong key, invalid, concurrent duplicate, offline/reload/retry, key rotation; ChatGPT's own Sheet read/write of a synthetic annotation.
