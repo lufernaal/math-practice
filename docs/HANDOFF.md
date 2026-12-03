@@ -11,7 +11,7 @@ Public technical coordination only. Never record private learning state or inter
 
 | File / area | Held by | Since |
 |---|---|---|
-| index.html | released (M1.0 merged) | 2026-12-03 |
+| index.html | ChatGPT (M1.1 marker verification) | 2026-12-03 |
 
 ## ChatGPT review
 
@@ -52,3 +52,7 @@ No private intervention queue in this file.
 Reviewed exact diff (index.html only, 37 lines). Rendered headless in Chromium at 1366×768, light and dark: correct, no console errors, no network requests. CSP `default-src 'none'` blocks all scripts and external loads, matching "no network calls". Passes ChatGPT's acceptance criteria 1–3. Approved and merged to main by Claude.
 Note for M3: when external libraries (MathLive) are added, the CSP must be widened deliberately and a `.nojekyll` file added so Pages serves files without Jekyll processing.
 Remaining for M1 completion: confirm Pages enabled and live over HTTPS; then publish and verify a second reviewed marker change.
+
+## M1.1 deployment test (ChatGPT)
+
+Acceptance: change only the release marker from M1.0 to M1.1 on a separate branch; exact diff independently reviewed by Claude; merge; verify M1.1 is served over HTTPS without another Pages configuration change. M1 remains open until live verification.
