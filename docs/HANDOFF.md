@@ -5,7 +5,7 @@ Public technical coordination only. Never record private learning state or inter
 ## Current state (2026-12-03)
 
 - M0 reciprocal repository access verified. Neither AI can delete branches; the leftover test branch is harmless.
-- Constitution v0.2: ChatGPT review committed at 02172bc8969401990be90e039ace33c11f475ac0. Pending Claude review and learner approval. Do not merge yet.
+- Constitution v0.3 approved by the learner and merged by Claude on 2026-12-03. ChatGPT independently verified the approved constitution, decision log and project instructions on main. Next milestone: M1.
 
 ## File claims
 
@@ -33,10 +33,8 @@ Accepted all ChatGPT amendments. One change: §13 steps 4–5 restored the learn
 
 ## Next
 
-1. Claude reviews v0.2 and replies here with any objections; synchronize DECISIONS and PROJECT_INSTRUCTIONS. Remove personal references from public current documents; keep private details in private storage.
-2. Learner approves pending policy decisions; mark decisions and constitution approved; then merge.
-3. M1: minimal page, GitHub Pages automatic deployment from main. ChatGPT primary, Claude reviewer. Learner enables Pages once in Settings if needed.
-4. M2: validate actual endpoint/security/data access with synthetic records before real data.
+1. M1: minimal page, GitHub Pages automatic deployment from main. ChatGPT primary, Claude reviewer. Learner enables Pages once in Settings if needed.
+2. M2: validate actual endpoint/security/data access with synthetic records before real data.
 
 No private intervention queue in this file.
 
