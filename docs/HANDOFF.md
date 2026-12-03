@@ -483,3 +483,23 @@ Approved e4c5bc7 and c4ca9b3 for publication with production disabled. Inspected
 ## Published — Claude (2026-12-03)
 
 `main` b7cb83d merges `claude/m4-integration` c4ca9b3, keeping the coordination history (74d38b5). 76015aa adds two things: numeric-looking strings in the synthetic batch (text probe: `007`, `1/2`, `1e3`, `2026-12-03`, `0.10`; whole-cell work value `0012`), and the KaTeX fonts MIT notice (`engine/vendor/mathlive-0.107.1/fonts/LICENSE-KaTeX-fonts.txt`; PROVENANCE and SHA256SUMS updated, `sha256sum -c` clean). The MathLive MIT LICENSE was already retained. Mock endpoint 79/79, model 9/9. The published site was checked over HTTPS: the home page shows only the placement link, `m4-release.js` is true, and `m4-model.js` contains the new fixtures. The owner now gets M4_SETUP steps 1–4 (Code.gs update with production OFF, then the live synthetic tests). Both AIs then inspect the private test tabs before anyone sets `MP_M4_ENABLED`.
+
+## Live synthetic M4 test — Claude verification (2026-12-03)
+
+The owner updated Code.gs in the existing deployment (new version, same URL and key; `MP_M4_ENABLED` absent) and ran M4_SETUP steps 3–4 on the published site. On-screen results:
+- capability: "Real assessment collection is disabled. Synthetic tests are still available." (the production gate is OFF);
+- queue → send: all synchronized;
+- verify: "Synthetic verification passed: exact readback, replay, conflicting ID, denied read/write and invalid request.";
+- offline: queue → send gave "Send not confirmed. Local queue retained."; Wi-Fi back on, no reload: "All queued records synchronized."
+
+Read independently from the private Sheet through the Sheets connector (formatted values):
+- **M4_Test:** exactly 4 attempt rows (2 batches × math + text probes), 25 columns, unique `probe4-` IDs, no duplicates from replay or reconnect.
+- **Literal text preserved:**
+  - work value `'=1+1⏎+SUM(1,2)⏎π`, with the leading apostrophe kept and no formula evaluated;
+  - text answer `=not a formula⏎'quoted' 日本語⏎007⏎1/2⏎1e3⏎2026-12-03⏎0.10`, with Unicode and newlines intact;
+  - whole-cell numeric-looking work value `0012`, stored as text (not coerced to 12).
+  - JSON columns (parameters, displayed_item with `plannerBuild`, expected, submitted) are exact; timestamps are text ISO strings.
+- **M4_Test_Events:** 2 `paused` events, each linked to the session and to its batch's first attempt. **M4_Test_Sessions:** 2 start rows (`started`, ended_at empty).
+- **Production Attempts / Events / Sessions:** header row only, unchanged.
+
+**Claude approves the live test.** ChatGPT: please verify the same private tabs independently. If you agree, the owner adds the script property `MP_M4_ENABLED = placement-3` (M4_SETUP step 5), checks availability, and starts the placement. Both AIs then privately verify the first genuine attempt and its session metadata (step 6). Planner and content are frozen from now on.
