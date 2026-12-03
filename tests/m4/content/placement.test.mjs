@@ -207,3 +207,51 @@ test('real map: every notation follow-up target exists', async () => {
   for (const t of Object.values(NOTATION_FOLLOWUP)) assert.ok(ids.has(t), t);
   assert.ok(ids.size >= 120);
 });
+
+test('placement-3.1: cannot answer anything → at least one confirmed weakness per strand', () => {
+  const { out } = run(() => 'dont_know_how');
+  for (const s of ['algebra', 'geometry']) assert.ok(out.strands[s].notAcquired.length >= 1, s);
+});
+
+test('placement-3.1: aided-only strand is open, flagged and suggests reassessment', () => {
+  const { out } = run(only('algebra', () => ({ result: 'correct', modality: 'other_assistance' })));
+  const s = out.strands.algebra;
+  assert.equal(s.stopReason, 'open questions remain');
+  assert.ok(s.aidedOrInvalidOnly.length >= 1 && s.reassessmentSuggested);
+});
+
+test('placement-3.1: every map strand is reported, including strands without generators', () => {
+  const { out } = run(() => 'correct');
+  assert.equal(out.strands.gamma.stopReason, 'no probe available');
+  assert.deepEqual(out.strands.gamma.noProbe, ['gamma-0']);
+  assert.equal(out.strands.gamma.reassessmentSuggested, true);
+});
+
+test('placement-3.1: alternative form never reuses the original family; deferred when impossible', () => {
+  const reg1 = Object.fromEntries(Object.entries(registry).map(([k, v]) => [k, k.startsWith('algebra') ? [{ generatorId: v[0].generatorId, families: ['only'] }] : v]));
+  const { out, asked } = run(only('algebra', (i, n) => (i === 3 && n === 0 ? 'dont_recognise_notation' : i <= 3 ? 'correct' : 'incorrect')), { reg: reg1 });
+  assert.ok(!asked.some((a) => a.selectionReason === 'algebra:alternative-form'), 'no fake rephrasing with the same family');
+  assert.ok(out.strands.algebra.followupsDeferred.includes('algebra-3'));
+});
+
+test('placement-3.1: first exposure is consumed by an aided answer', () => {
+  const reg = [{ families: ['only'] }];
+  const e = (modality, fp = 'same') => ({ result: 'correct', family: 'only', modality, fingerprint: fp });
+  assert.equal(classifyNode([e('other_assistance'), e('unaided'), e('unaided', 'other')], reg), 'unverified', 'the repeat after help does not count');
+  assert.equal(classifyNode([e('other_assistance'), e('unaided', 'b'), e('unaided', 'c')], reg), 'demonstrated');
+});
+
+test('placement-3.1: review of a cross-strand follow-up reopens the strand that scheduled it', () => {
+  let st = createPlacement({ nodes, registry }); let k = 0; let fuAttempt = null;
+  for (let guard = 0; guard < 400; guard++) {
+    const r = selectNext(st); if (r.next.kind === 'complete') break;
+    const n = r.next; const isFu = n.selectionReason === 'algebra:interpretation-followup';
+    const result = isFu ? 'pending_review' : (n.nodeId === 'algebra-3' && r.state.nodes['algebra-3'].evidence.length === 0 ? 'dont_recognise_notation' : 'correct');
+    const id = 'c' + (++k); if (isFu) fuAttempt = id;
+    st = recordEvidence(r.state, { attemptId: id, nodeId: n.nodeId, generatorId: n.generatorId, family: n.family, parameters: { k }, result, modality: 'unaided', strand: n.strand, followupOf: n.followupOf });
+  }
+  assert.ok(fuAttempt, 'follow-up happened');
+  st.strands.algebra.done = true; st.strands.algebra.stopReason = 'paused: awaiting review';
+  const st2 = resolveReview(st, { attemptId: fuAttempt, result: 'correct', reviewer: 'claude' });
+  assert.equal(st2.strands.algebra.done, false);
+});

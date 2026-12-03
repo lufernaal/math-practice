@@ -1,6 +1,6 @@
 // Placement planner (policy: placement/POLICY.md). Pure and deterministic: no DOM, storage,
 // network, randomness or learner data. State is JSON-safe; every function returns a new state.
-export const PLACEMENT_VERSION = 'placement-3';
+export const PLACEMENT_VERSION = 'placement-3.1';
 
 // First-pass budgets. Proposed values; they end a first pass, they do not establish conclusions.
 export const LIMITS = Object.freeze({ firstPassItemsPerStrand: 12, itemsPerNode: 4, invalidPerNode: 2 });
@@ -48,9 +48,10 @@ function eligible(evidence) {
   const seen = new Set(); const out = [];
   for (const e0 of evidence) {
     const e = e0.review ? { ...e0, result: e0.review.result } : e0;
-    if (!MATH.has(e.result) || !INDEPENDENT_MODALITIES.has(e.modality)) continue;
-    if (seen.has(e.fingerprint)) continue;
-    seen.add(e.fingerprint); out.push(e);
+    const repeat = seen.has(e.fingerprint);
+    seen.add(e.fingerprint); // first exposure is consumed even when aided or invalid
+    if (repeat || !MATH.has(e.result) || !INDEPENDENT_MODALITIES.has(e.modality)) continue;
+    out.push(e);
   }
   return out;
 }
@@ -88,8 +89,13 @@ const canProbe = (state, id) => !unavailable(state, id) && attemptsOn(state, id)
 const awaitingReview = (state, id) => state.nodes[id].evidence.some((e) => PENDING.has(e.result) && !e.review)
   && !eligible(state.nodes[id].evidence).some((e) => PASS.has(e.result) || FAIL.has(e.result));
 
-function pickGenerator(state, nodeId) {
+function pickGenerator(state, nodeId, excludeFamily = null) {
   const gens = state.registry[nodeId];
+  if (excludeFamily !== null) { // alternative form: a family never used on this node, never the original
+    const used = new Set(state.nodes[nodeId].evidence.map((e) => e.family));
+    for (const g of gens) { const f = g.families.find((x) => x !== excludeFamily && !used.has(x)); if (f) return { generatorId: g.generatorId, family: f }; }
+    return null;
+  }
   const used = new Set(state.nodes[nodeId].evidence.map((e) => e.family));
   for (const g of gens) { const f = (g.requiredFamilies || []).find((x) => !used.has(x)); if (f) return { generatorId: g.generatorId, family: f }; }
   for (const g of gens) { const f = g.families.find((x) => !used.has(x)); if (f) return { generatorId: g.generatorId, family: f }; }
@@ -123,7 +129,12 @@ function strandStep(state, name) {
       if (f.kind === 'notation') {
         const nid = f.target;
         if (state.registry[nid] && canProbe(state, nid)) return { nodeId: nid, purpose: 'interpretation-followup', followupOf: f.attemptId };
-      } else if (canProbe(state, id(i))) return { index: i, purpose: 'alternative-form', followupOf: f.attemptId };
+      } else if (canProbe(state, id(i))) {
+        const orig = state.nodes[id(i)].evidence.find((e) => e.attemptId === f.attemptId);
+        const pick = pickGenerator(state, id(i), orig ? orig.family : null);
+        if (pick) return { index: i, purpose: 'alternative-form', followupOf: f.attemptId, pick };
+        f.status = 'deferred: no different form available';
+      }
     }
   }
   // 3. Bisect every gap whose two nearest known signals differ (irregular profiles included).
@@ -158,18 +169,19 @@ function strandStep(state, name) {
     if ((prev && prev[1] !== g) || (next && next[1] !== g)) boundary.add(i);
   }
   for (let i = 0; i < L; i++) if (sig(i) === 'mixed') boundary.add(i);
+  if (known.length && !known.some(([, g]) => g === 'pass')) boundary.add(known[0][0]); // no success anywhere: confirm the lowest failure
   for (const i of [...boundary].sort((x, y) => y - x)) {
     if (open(i) && canProbe(state, id(i)) && !awaitingReview(state, id(i))) return { index: i, purpose: 'confirm', confidence: true };
   }
   // 7. Nodes with only interpretation evidence: another form (pending-review nodes wait for review).
   for (let i = L - 1; i >= 0; i--) {
-    if (tested(i) && sig(i) === 'unknown' && !awaitingReview(state, id(i)) && open(i) && canProbe(state, id(i))) return { index: i, purpose: 'alternative-form' };
+    if (tested(i) && sig(i) === 'unknown' && !awaitingReview(state, id(i)) && open(i) && canProbe(state, id(i))) return { index: i, purpose: 'another-item' };
   }
   // Stopping: say why, and never present an open first pass as settled.
   const ids = s.ladder;
   if (ids.some((x) => awaitingReview(state, x))) return { stop: 'paused: awaiting review' };
   if (ids.some((x) => unavailable(state, x))) return { stop: 'paused: items unavailable' };
-  if (ids.some((x) => attemptsOn(state, x) > 0 && ['unverified', 'inconsistent', 'not_understood'].includes(classifyNode(state.nodes[x].evidence, state.registry[x])))) return { stop: 'open questions remain' };
+  if (ids.some((x) => attemptsOn(state, x) > 0 && ['unverified', 'inconsistent', 'not_understood', 'not_assessed'].includes(classifyNode(state.nodes[x].evidence, state.registry[x])))) return { stop: 'open questions remain' };
   return { stop: 'no informative probe left' };
 }
 
@@ -182,7 +194,7 @@ export function selectNext(state0) {
     if (!step) continue;
     if (step.stop) { state.strands[name].done = true; state.strands[name].stopReason = step.stop; continue; }
     const nodeId = step.nodeId || state.strands[name].ladder[step.index];
-    const { generatorId, family } = pickGenerator(state, nodeId);
+    const { generatorId, family } = step.pick || pickGenerator(state, nodeId);
     const next = { kind: 'item', nodeId, generatorId, family, strand: name, followupOf: step.followupOf || null,
       selectionReason: `${name}:${step.purpose}`, confidenceRequested: !!step.confidence };
     state.selection = { nodeId, generatorId, family, strand: name, followupOf: next.followupOf };
@@ -234,8 +246,11 @@ export function resolveReview(state0, { attemptId, result, reviewer }) {
     if (e.attemptId !== attemptId) continue;
     if (!PENDING.has(e.result)) throw new Error('attempt is not pending review');
     if (e.review) { if (e.review.result === result) return state; throw new Error('conflicting review'); }
-    e.review = { result, reviewer: reviewer ?? null };
-    for (const s of Object.values(state.strands)) if (s.ladder.includes(id) && s.stopReason === 'paused: awaiting review') { s.done = false; s.stopReason = null; }
+    e.review = { result, reviewer: reviewer ?? null, attemptId };
+    const scheduled = state.attempts[attemptId] && state.attempts[attemptId].strand;
+    for (const [name, s] of Object.entries(state.strands)) {
+      if ((name === scheduled || s.ladder.includes(id)) && s.done && s.stopReason !== 'first-pass budget reached') { s.done = false; s.stopReason = null; }
+    }
     return state;
   }
   throw new Error('unknown attempt');
@@ -256,7 +271,9 @@ export function classifications(state) {
   }
   const strands = {};
   const noProbe = (name) => state.allNodes.filter((id) => state.strandOf[id] === name && !(state.registry[id] && state.registry[id].length));
-  for (const [name, s] of Object.entries(state.strands)) {
+  const allStrands = [...new Set(state.allNodes.map((id) => state.strandOf[id]))];
+  for (const name of allStrands) {
+    const s = state.strands[name] || { ladder: [], items: 0, stopReason: 'no probe available' };
     const by = (c) => s.ladder.filter((id) => nodes[id].classification === c);
     const touched = s.ladder.filter((id) => nodes[id].evidenceCount > 0);
     strands[name] = { items: s.items, stopReason: s.stopReason,
@@ -266,9 +283,12 @@ export function classifications(state) {
       untested: s.ladder.filter((id) => nodes[id].evidenceCount === 0),
       itemUnavailable: s.ladder.filter((id) => nodes[id].itemUnavailable),
       noProbe: noProbe(name),
+      aidedOrInvalidOnly: touched.filter((id) => nodes[id].eligibleCount === 0),
+      followupsDeferred: s.ladder.filter((id) => state.nodes[id].followups.some((f) => f.status.startsWith('deferred'))),
       coverage: { probeable: s.ladder.length, tested: touched.length, withoutProbe: noProbe(name).length },
       reassessmentSuggested: s.stopReason !== 'no informative probe left'
-        || touched.some((id) => ['unverified', 'inconsistent', 'not_understood'].includes(nodes[id].classification)) };
+        || touched.some((id) => ['unverified', 'inconsistent', 'not_understood', 'not_assessed'].includes(nodes[id].classification))
+        || touched.length * 2 < s.ladder.length || noProbe(name).length > 0 };
   }
   const pending = Object.values(nodes).reduce((t, n) => t + n.pendingReview, 0);
   return { version: PLACEMENT_VERSION, firstPassOnly: true, outstandingReview: pending, nodes, strands };

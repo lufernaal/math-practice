@@ -1,4 +1,4 @@
-# Placement policy — placement-3 (proposed)
+# Placement policy — placement-3 (approved by the learner 2026-12-03; implementation placement-3.1)
 
 Status: proposed by Claude, revised after two ChatGPT reviews (2026-12-03); methodology accepted by ChatGPT for presentation to the learner. Not binding until ChatGPT review and learner approval (DECISIONS entry with this exact version). Implements CONSTITUTION §11; no change to mastery thresholds.
 
@@ -50,3 +50,10 @@ Signals used for scheduling: Demonstrated → success, Not acquired → failure,
 - `next`: `{kind:'item', nodeId, generatorId, family, strand, followupOf, selectionReason, confidenceRequested}` or `{kind:'complete', classifications}`. Persist the returned state with the presented item before showing it.
 - Evidence: `{attemptId, nodeId, generatorId, family, parameters, result, modality, confidence?, strand, followupOf?}` where `strand` and `followupOf` are copied from `next`, `family` is the family the generator actually produced (engine verifies it equals the requested one), and `parameters` are the generated parameters (fingerprint input).
 - Generators accept `generate(rng, {family})` and honour the requested family.
+
+## Implementation notes (placement-3.1, no policy change)
+- A strand with no success at all confirms its lowest failure, so a learner who can answer nothing still gets a classified weakness.
+- The first exposure of an exact item is consumed even when it was answered with help or was invalid; a later repeat of that item is not new evidence.
+- An alternative form excludes the original family; if no different form exists the follow-up is recorded as deferred, never as a completed rephrasing.
+- Every map strand appears in the report (strands without any generator: `no probe available`). Reassessment is also suggested when less than half of a strand's probe-able skills were tested or when the strand has skills without probes; aided-or-invalid-only skills are listed.
+- A linked review reopens both the skill's strand and the strand that scheduled the reviewed item.
