@@ -21,13 +21,15 @@ const NOT_PROBED = {
   'DIS-GRAPH': ['paths, cycles, connectivity'],
   'ODE-SEPARABLE': ['separable equations other than y\' = ky'],
 };
-const spec = { contentVersion: CONTENT_VERSION, policy: PLACEMENT_VERSION, generatedBy: 'tools/build_spec.mjs', nodes: {} };
+const spec = { contentVersion: CONTENT_VERSION, policy: PLACEMENT_VERSION, generatedBy: 'tools/build_spec.mjs',
+  limitations: ['Prerequisite rationale is not yet written for any node. The placement-3 planner does not read prerequisites, so the broad placement is unaffected; the rationale must be completed and reviewed before targeted practice or prerequisite diagnosis (M5) uses the map.'],
+  nodes: {} };
 for (const n of nodes) {
   const gens = generators.filter((g) => g.nodeId === n.node_id);
   spec.nodes[n.node_id] = {
     name: n.name, strand: n.strand, level: Number(n.level), type: n.type, responseKind: n.response_kind, objective: n.objective,
     prerequisites: n.prerequisites ? n.prerequisites.split(';') : [],
-    prerequisiteRationale: 'pending — needed for M5 diagnosis; placement does not use prerequisites',
+    prerequisiteRationale: null, // see limitations[0]
     probes: gens.map((g) => ({ generatorId: g.id, version: g.version, gradingRuleVersion: g.gradingRuleVersion, families: g.families, requiredFamilies: g.requiredFamilies || [], acceptanceRules: g.acceptanceRules || {} })),
     evidence: 'placement-3: Demonstrated needs ≥ 2 independent correct items, every mandatory facet, two families when available',
     notProbed: NOT_PROBED[n.node_id] || [],

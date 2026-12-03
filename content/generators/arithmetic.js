@@ -5,7 +5,7 @@ import { mixRng, int } from '../lib/random.js';
 // ARI-ADD-1D — single-digit addition fact (fluency node). Exact integer answer.
 export const addSingleDigit = {
   id: 'gen.ari.add-1d',
-  version: '1.3.0',
+  version: '1.4.0',
   nodeId: 'ARI-ADD-1D',
   families: ['add-1d'],
   acceptanceRules: { 'add-1d': 'exact' },

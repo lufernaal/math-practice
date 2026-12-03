@@ -8,5 +8,5 @@ import { batchB } from './generators/batch-b.js';
 import { batchC } from './generators/batch-c.js';
 import { batchD } from './generators/batch-d.js';
 export { familiarization } from './familiarization.js';
-export const CONTENT_VERSION = 'content-m4-2';
+export const CONTENT_VERSION = 'content-m4-3';
 export const generators = [addSingleDigit, addUnlikeFractions, simplifyFraction, oneStepLinear, ...batchA, ...batchB, ...batchC, ...batchD];

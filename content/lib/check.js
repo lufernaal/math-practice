@@ -7,7 +7,7 @@
 import { readAnswer, nonOkGrade, FINAL_FORMS } from './answer.js';
 import { Rational, gcd } from './rational.js';
 import { prepare, parseExpr, evaluate, variables, hasDecimal, close, splitTop, parseMatrix, walk, Incomplete, Unsupported } from './expr.js';
-import { toNumber, numEqual, numTerms, toRF, rfEqual, rfMinus, rfDependsOn, polyDegree, polyContent } from './exact.js';
+import { toNumber, numEqual, numTerms, toRF, rfEqual, rfMinus, rfDependsOn, polyDegree, polyContent, zerosExcluded } from './exact.js';
 
 const R = (o) => Rational.fromJSON(o);
 const ok = (tags = []) => ({ result: 'correct', errorTags: tags });
@@ -19,7 +19,11 @@ function safe(fn) { try { return fn(); } catch (e) { return fromError(e); } }
 const latexOf = (a) => (a && typeof a.latex === 'string' ? a.latex : '');
 const tryExact = (f) => { try { return f(); } catch (e) { if (e instanceof Unsupported) return null; throw e; } };
 const VAR = (opts) => opts.variable || 'x';
-const strip = (s) => s.replace(/[{}\s]/g, '');
+// Structural key: the parse tree without redundant parenthesis nodes (grouping is kept by the tree).
+const unparen = (n) => { if (!n || typeof n !== 'object') return n; while (n.t === 'paren') n = n.a; const o = {}; for (const k of Object.keys(n).sort()) o[k] = k === 'raw' || k === 'decimal' ? n[k] : unparen(n[k]); return o; };
+const astKey = (s) => { try { return JSON.stringify(unparen(parseExpr(s))); } catch (e) { return null; } };
+// Token-safe text form: whitespace removed; braces around a single-character script are optional.
+const tokenForm = (s) => s.replace(/\s+/g, '').replace(/([\^_])\{([^{}\\])\}/g, '$1$2');
 
 // ---------------- rational answers (BigInt-exact) ----------------
 function labelled(r, opts) { return r.variable && r.variable !== VAR(opts) ? no(['wrong_variable']) : null; }
@@ -92,6 +96,7 @@ function normalForm(t, value) {
   }
   return terms.length === numTerms(value);
 }
+const isZeroLiteral = (t) => { while (t.t === 'paren') t = t.a; return t.t === 'num' && t.v === 0 && !/^-/.test(t.raw ?? ''); };
 export function exact(expected, answer, opts = {}) {
   return safe(() => {
     const s = prepare(latexOf(answer), opts);
@@ -110,12 +115,13 @@ export function exact(expected, answer, opts = {}) {
     if (A && W) {
       if (!numEqual(A, W)) return no(hasDecimal(t) && close(evaluate(t), evaluate(parseExpr(bodyOf(prepare(opts.canonical, opts), opts)[0])), 1e-6) ? ['decimal_not_exact'] : wrongTags(evaluate(t), opts));
       if (hasDecimal(t) && !opts.allowDecimal) return no(['decimal_not_exact']);
+      if (numTerms(A) === 0) return isZeroLiteral(t) ? ok() : no(['not_simplified']);
       if (!normalForm(t, A)) return no([opts.radicalSimplified ? 'radical_not_simplified' : 'not_simplified']);
       return ok();
     }
     const v = evaluate(t);
     if (!Number.isFinite(v)) return no(['undefined_value']);
-    if (!close(v, expected.value, 1e-9)) return no(wrongTags(v, opts));
+    if (!close(v, expected.value, 1e-6)) return no(wrongTags(v, opts));
     return review(['not_exactly_decidable']);
   });
 }
@@ -178,27 +184,47 @@ export function expression(expected, answer, opts = {}) {
     const vars = opts.vars || variables(w);
     const allowed = opts.upToConstant ? [...vars, 'C'] : vars;
     if (variables(t).some((v) => !allowed.includes(v))) return no(['wrong_variable']);
-    let T = tryExact(() => toRF(t)), W = tryExact(() => toRF(w));
-    if (!(T && W)) { // half-integer powers of a variable: substitute v = s² (items with √v have v > 0)
+    const domain = opts.domain || {};
+    const positiveAll = vars.length > 0 && vars.every((v) => (domain.positive || []).includes(v));
+    const canonKeys = [expected.latex, opts.canonical].filter(Boolean).map((c) => { const q = lhsSplit(prepare(c, opts), { ...opts, lhsAny: true }); return q.body ? astKey(q.body) : null; }).filter(Boolean);
+    const structural = canonKeys.includes(astKey(sp.body));
+    let T = tryExact(() => toRF(t)), W = tryExact(() => toRF(w)), tt = t;
+    if (!(T && W) && positiveAll) { // half-integer powers: substitute v = s², valid only on a stated v > 0 domain
       const t2 = tryExact(() => halfPowers(t)), w2 = tryExact(() => halfPowers(w));
-      if (t2 && w2) { T = tryExact(() => toRF(t2)); W = tryExact(() => toRF(w2)); }
+      if (t2 && w2) { T = tryExact(() => toRF(t2)); W = tryExact(() => toRF(w2)); tt = t2; }
     }
     if (T && W) {
-      if (opts.upToConstant) return vars.some((v) => rfDependsOn(rfMinus(T, W), v)) ? no() : ok();
-      if (!rfEqual(T, W)) return no();
-      return formCheck(t, opts);
+      const equal = opts.upToConstant ? !vars.some((v) => rfDependsOn(rfMinus(T, W), v)) : rfEqual(T, W);
+      if (!equal) return no();
+      // Cross-multiplied equality holds only where both sides are defined: every variable denominator
+      // in the response must be nonzero on the item's stated domain, unless the response is the canonical form.
+      const f = opts.upToConstant ? ok() : formCheck(t, opts);
+      if (f.result !== 'correct') return f; // a required final form not met is decided regardless of domain
+      if (!structural && !denominatorsSafe(tt, domain)) return review(['domain_not_verified']);
+      return f;
     }
-    // Outside the exact subset: numerical disagreement disproves; agreement only allows a structural match.
+    // Outside the exact subset: a clear numerical disagreement at several points disproves; agreement
+    // only allows a structural match with the canonical form; everything else is reviewed.
     const envs = POINTS.map((p, k) => ({ C: 0, ...Object.fromEntries(vars.map((v, j) => [v, p + j * 0.731 + k * 0.113])) }));
     const pts = envs.filter((env) => Number.isFinite(evaluate(w, env)) && Number.isFinite(evaluate(t, env)));
+    if (pts.length < 4) return review(['not_exactly_decidable']);
+    const far = (a, b) => !close(a, b, 1e-4);
     if (opts.upToConstant) {
       const d = pts.map((env) => evaluate(t, env) - evaluate(w, env));
-      if (d.some((x) => !close(x, d[0], 1e-6))) return no();
-    } else if (pts.some((env) => !close(evaluate(t, env), evaluate(w, env), 1e-6))) return no();
-    const canon = [expected.latex, opts.canonical].filter(Boolean).map((c) => { const q = lhsSplit(prepare(c, opts), { ...opts, lhsAny: true }); return strip(q.body || ''); });
-    if (canon.includes(strip(sp.body))) return formCheck(t, opts);
+      if (d.filter((x) => far(x, d[0])).length >= 2) return no();
+    } else if (pts.filter((env) => far(evaluate(t, env), evaluate(w, env))).length >= 2) return no();
+    if (structural) return formCheck(t, opts);
     return review(['not_exactly_decidable']);
   });
+}
+// Denominators of the response: divisors and bases of negative powers that contain a variable.
+function denominatorsSafe(t, domain) {
+  const dens = [];
+  walk(t, (n) => {
+    if (n.t === '/' && variables(n.b).length) dens.push(n.b);
+    if (n.t === '^' && variables(n.a).length) { const e = tryExact(() => toNumber(n.b)); if (!e || (e.size === 1 && e.get('0|1')?.n < 0n)) dens.push(n.a); }
+  });
+  return dens.every((d) => { const p = tryExact(() => toRF(d)); return !!p && zerosExcluded(p.n, domain); });
 }
 function halfPowers(t) {
   let used = false;
@@ -265,6 +291,7 @@ const FLIP = { '<': '>', '>': '<', '≤': '≥', '≥': '≤', '≠': '≠' };
 function intervalToIneq(s, v) {
   const m = /^([[(])(.*),(.*)([\])])$/.exec(s); if (!m) return null;
   const [, lb, a, b, rb] = m, inf = (x) => /^\+?\\infty$/.test(x), ninf = (x) => /^-\\infty$/.test(x);
+  if ((inf(b) && rb === ']') || (ninf(a) && lb === '[')) return { closedInfinity: true };
   if (inf(b) && !ninf(a)) return { l: v, op: lb === '[' ? '≥' : '>', r: a };
   if (ninf(a) && !inf(b)) return { l: v, op: rb === ']' ? '≤' : '<', r: b };
   throw new Unsupported(); // bounded intervals: review
@@ -274,9 +301,15 @@ export function inequality(expected, answer, opts = {}) {
     const s = prepare(latexOf(answer), opts);
     let l, op, r;
     const u = /^\(-\\infty,(.*)\)\\cup\((.*),\\infty\)$/.exec(s);
-    if (u) { if (u[1] !== u[2]) return no(); [l, op, r] = [expected.variable, '≠', u[1]]; }
+    if (u) {
+      const A = tryExact(() => toNumber(parseExpr(u[1]))), B = tryExact(() => toNumber(parseExpr(u[2])));
+      if (!(A && B)) return review(['not_exactly_decidable']);
+      if (!numEqual(A, B)) return no();
+      [l, op, r] = [expected.variable, '≠', u[1]];
+    }
     else {
       const iv = intervalToIneq(s, expected.variable);
+      if (iv && iv.closedInfinity) return no(['closed_infinite_endpoint']);
       if (iv) ({ l, op, r } = iv);
       else {
         const m = /^(.*?)(≤|≥|<|>|≠)(.*)$/.exec(s);
@@ -348,9 +381,12 @@ export function symbol(expected, answer) {
 // Notation-only answers: the answer must be one of the accepted written forms (no calculation implied).
 export function literal(expected, answer) {
   return safe(() => {
-    const s = strip(prepare(latexOf(answer)));
-    const forms = expected.forms.map((f) => strip(prepare(f)));
-    return forms.includes(s) ? ok() : no(['different_notation']);
+    const raw = prepare(latexOf(answer)); if (!raw.trim()) throw new Incomplete();
+    const forms = expected.forms.map((f) => prepare(f));
+    if (forms.map(tokenForm).includes(tokenForm(raw))) return ok();
+    const k = astKey(raw); // same structure, different spelling: a person decides whether the notation is the one asked for
+    if (k && forms.map(astKey).includes(k)) return review(['alternative_notation']);
+    return no(['different_notation']);
   });
 }
 export function text(_expected, answer) {

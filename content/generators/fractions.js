@@ -10,7 +10,7 @@ const fromExpected = (e) => Rational.fromJSON(e);
 // or exact decimal. An unevaluated calculation (e.g. the prompt copied back) is not a result.
 export const addUnlikeFractions = {
   id: 'gen.fra.add-unlike',
-  version: '1.3.0',
+  version: '1.4.0',
   nodeId: 'FRA-ADD-UNLIKE',
   families: ['add-unlike-proper'],
   acceptanceRules: { 'add-unlike-proper': 'value-equivalent' },
@@ -56,7 +56,7 @@ export const addUnlikeFractions = {
 // for this objective and tagged so.
 export const simplifyFraction = {
   id: 'gen.fra.simplify',
-  version: '1.3.0',
+  version: '1.4.0',
   nodeId: 'FRA-SIMPLIFY',
   families: ['simplify-proper'],
   acceptanceRules: { 'simplify-proper': 'form-required' },

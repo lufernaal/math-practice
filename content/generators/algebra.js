@@ -7,7 +7,7 @@ import { mixRng, int, nonZeroInt, pick, paren } from '../lib/random.js';
 // calculation (incorrect, tagged). A different variable name is a form error, not an input error.
 export const oneStepLinear = {
   id: 'gen.alg.lin-1step',
-  version: '1.3.0',
+  version: '1.4.0',
   nodeId: 'ALG-LIN-1STEP',
   families: ['lin-1step-add', 'lin-1step-sub', 'lin-1step-mul'],
   acceptanceRules: { 'lin-1step-add': 'value-equivalent', 'lin-1step-sub': 'value-equivalent', 'lin-1step-mul': 'value-equivalent' },

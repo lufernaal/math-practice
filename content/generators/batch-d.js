@@ -54,7 +54,7 @@ export const batchD = [
   } }),
   make({ id: 'gen.cal.deriv-power', nodeId: 'CAL-DERIV-POWER', families: {
     'polynomial': (r) => { const cs = [nonZeroInt(r, -5, 5), int(r, -6, 6), int(r, -9, 9), int(r, -9, 9)]; const d = [3 * cs[0], 2 * cs[1], cs[2]]; return { prompt: 'Differentiate with respect to x.', latex: poly(cs), parameters: { cs }, kind: 'expression', value: { latex: poly(d) }, opts: { lhsAny: true, vars: ['x'] }, answer: poly(d) }; },
-    'negative-and-root-powers': (r) => { const a = int(r, 1, 6), b = int(r, 1, 6); return { prompt: 'Differentiate with respect to x.', latex: `${a}x^{-1}+${2 * b}\\sqrt{x}`, parameters: { a, b }, kind: 'expression', value: { latex: `-${a}x^{-2}+${b}x^{-\\frac{1}{2}}` }, opts: { lhsAny: true, vars: ['x'] }, answer: `-\\frac{${a}}{x^{2}}+\\frac{${b}}{\\sqrt{x}}` }; },
+    'negative-and-root-powers': (r) => { const a = int(r, 1, 6), b = int(r, 1, 6); return { prompt: 'Differentiate with respect to x (x > 0).', latex: `${a}x^{-1}+${2 * b}\\sqrt{x}`, parameters: { a, b }, kind: 'expression', value: { latex: `-${a}x^{-2}+${b}x^{-\\frac{1}{2}}` }, opts: { lhsAny: true, vars: ['x'], domain: { positive: ['x'] } }, answer: `-\\frac{${a}}{x^{2}}+\\frac{${b}}{\\sqrt{x}}` }; },
   } }),
   make({ id: 'gen.cal.deriv-rules', nodeId: 'CAL-DERIV-RULES', requiredFamilies: ['product', 'chain'], families: {
     'product': (r) => { const a = nonZeroInt(r, -5, 5), b = nonZeroInt(r, -5, 5); return { prompt: 'Differentiate with respect to x.', latex: `(x^{2}${sgn(a)})(x${sgn(b)})`, parameters: { a, b }, kind: 'expression', value: { latex: `2x(x${sgn(b)})+(x^{2}${sgn(a)})` }, opts: { lhsAny: true, vars: ['x'] }, answer: `3x^{2}${sgn(2 * b)}x${sgn(a)}` }; },
@@ -66,7 +66,7 @@ export const batchD = [
   } }),
   make({ id: 'gen.cal.antideriv', nodeId: 'CAL-ANTIDERIV', families: {
     'polynomial': (r) => { const a = int(r, 1, 4), b = nonZeroInt(r, -6, 6), c = int(r, -9, 9); return { prompt: 'Find an antiderivative (you may add + C).', latex: `\\int(${3 * a}x^{2}${sgn(2 * b)}x${c === 0 ? '' : sgn(c)})\\,dx`, parameters: { a, b, c }, kind: 'expression', value: { latex: poly([a, b, c, 0]) }, opts: { upToConstant: true, vars: ['x'], lhsAny: true }, answer: `${poly([a, b, c, 0])}+C` }; },
-    'negative-power': (r) => { const a = int(r, 1, 6); return { prompt: 'Find an antiderivative (you may add + C).', latex: `\\int\\frac{${a}}{x^{2}}\\,dx`, parameters: { a }, kind: 'expression', value: { latex: `-\\frac{${a}}{x}` }, opts: { upToConstant: true, vars: ['x'], lhsAny: true }, answer: `-\\frac{${a}}{x}+C` }; },
+    'negative-power': (r) => { const a = int(r, 1, 6); return { prompt: 'Find an antiderivative for x ≠ 0 (you may add + C).', latex: `\\int\\frac{${a}}{x^{2}}\\,dx`, parameters: { a }, kind: 'expression', value: { latex: `-\\frac{${a}}{x}` }, opts: { upToConstant: true, vars: ['x'], lhsAny: true, domain: { excluded: { x: [0] } } }, answer: `-\\frac{${a}}{x}+C` }; },
   } }),
   make({ id: 'gen.cal.def-int', nodeId: 'CAL-DEF-INT', families: {
     'linear': (r) => { const a = int(r, 1, 5), b = int(r, -4, 4), lo = int(r, -2, 1), hi = lo + int(r, 1, 3); const F = (x) => a * x * x + 2 * b * x; return { prompt: 'Evaluate.', latex: `\\int_{${lo}}^{${hi}}(${2 * a}x${b === 0 ? '' : sgn(2 * b)})\\,dx`, parameters: { a, b, lo, hi }, ...rat(F(hi) - F(lo), 1) }; },

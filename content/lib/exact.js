@@ -50,6 +50,22 @@ function nSqrt(a) {
   const [k, m] = squareFree(c.n * c.d);
   return num(guard(R(k, c.d)), 0, m);
 }
+
+// Exact n-th root of a rational (2 <= n <= 64); throws Unsupported when not an exact rational, too large,
+// or undefined in the reals (even root of a negative number).
+function iroot(x, n) { // floor(x^(1/n)) for x >= 0n, integer Newton iteration
+  if (x < 2n) return x;
+  const N = BigInt(n); let y = 1n << BigInt(Math.ceil(bits(x) / n));
+  for (;;) { const z = ((N - 1n) * y + x / y ** (N - 1n)) / N; if (z >= y) return y; y = z; }
+}
+function rootOf(c, n) {
+  if (n < 2 || n > 64 || bits(c.n) > 512 || bits(c.d) > 512) throw new Unsupported();
+  const neg = c.n < 0n; if (neg && n % 2 === 0) throw new Unsupported();
+  const N = BigInt(n), a = neg ? -c.n : c.n;
+  const rn = iroot(a, n), rd = iroot(c.d, n);
+  if (rn ** N !== a || rd ** N !== c.d) throw new Unsupported();
+  return R(neg ? -rn : rn, rd);
+}
 export function toNumber(t) {
   switch (t.t) {
     case 'num': { const s = t.raw !== undefined ? t.raw.replace(/\.$/, '') : String(t.v); if (/e/i.test(s)) throw new Unsupported(); const [w0, f = ''] = s.split('.'); const w = w0 || '0'; return num(R(BigInt(w + f), 10n ** BigInt(f.length))); }
@@ -61,19 +77,25 @@ export function toNumber(t) {
     case '*': return nMul(toNumber(t.a), toNumber(t.b));
     case '/': return nMul(toNumber(t.a), nInvMonomial(toNumber(t.b)));
     case 'root': {
-      if (t.idx) { const k = toNumber(t.idx); if (!(k.size === 1 && k.has('0|1') && k.get('0|1').isInteger())) throw new Unsupported(); const n = Number(k.get('0|1').n);
-        const a = toNumber(t.a); if (n === 2) return nSqrt(a); if (!(a.size === 1 && a.has('0|1'))) throw new Unsupported();
-        const c = a.get('0|1'); const rt = (x) => { const neg = x < 0n; let v = BigInt(Math.round(Math.abs(Number(x)) ** (1 / n))); for (const d of [-1n, 0n, 1n]) { const y = v + d; if (y >= 0n && y ** BigInt(n) === (neg ? -x : x)) return neg ? -y : y; } return null; };
-        const nn = rt(c.n), dd = rt(c.d); if (nn === null || dd === null) throw new Unsupported(); return num(R(nn, dd)); }
-      return nSqrt(toNumber(t.a));
+      if (!t.idx) return nSqrt(toNumber(t.a));
+      const k = toNumber(t.idx); if (!(k.size === 1 && k.has('0|1') && k.get('0|1').isInteger())) throw new Unsupported();
+      const n = k.get('0|1').n; if (n < 2n || n > 64n) throw new Unsupported();
+      const a = toNumber(t.a); if (n === 2n) return nSqrt(a);
+      if (a.size === 0) return a;
+      if (!(a.size === 1 && a.has('0|1'))) throw new Unsupported();
+      return num(rootOf(a.get('0|1'), Number(n)));
     }
     case '^': {
       const e = toNumber(t.b); if (!(e.size <= 1 && (e.size === 0 || e.has('0|1')))) throw new Unsupported();
       const ev = e.size ? e.get('0|1') : ZERO;
       const base = toNumber(t.a);
-      if (!ev.isInteger()) { // b^(p/q) for exact rational bases only
+      if (!ev.isInteger()) { // b^(p/q) for exact rational bases only, kept exact (no floating point)
+        if (base.size === 0) { if (ev.n > 0n) return base; throw new Unsupported(); }
         if (!(base.size === 1 && base.has('0|1'))) throw new Unsupported();
-        return toNumber({ t: '^', a: { t: 'root', idx: { t: 'num', v: Number(ev.d) }, a: { t: 'num', v: Number(base.get('0|1').n) / Number(base.get('0|1').d) } }, b: { t: 'num', v: Number(ev.n) } });
+        if (ev.d > 64n || ev.n > 64n || ev.n < -64n) throw new Unsupported();
+        let out = num(rootOf(base.get('0|1'), Number(ev.d))); const p = Number(ev.n), q = out;
+        out = num(ONE); for (let k = 0; k < Math.abs(p); k++) out = nMul(out, q);
+        return p < 0 ? nInvMonomial(out) : out;
       }
       const n = Number(ev.n); if (Math.abs(n) > 64) throw new Unsupported();
       let out = num(ONE); for (let k = 0; k < Math.abs(n); k++) out = nMul(out, base);
@@ -132,4 +154,28 @@ export function polyDegree(p, v = null) { let d = 0; for (const k of p.keys()) {
 export function polyContent(p) { // gcd of integer numerators when all coefficients are integers, else 1n
   let g = 0n; for (const c of p.values()) { if (!c.isInteger()) return 1n; let a = c.n < 0n ? -c.n : c.n, b = g; while (b) [a, b] = [b, a % b]; g = a; }
   return g || 1n;
+}
+
+// Is every zero of the denominator polynomial p excluded by the item's stated domain?
+// domain: { excluded: { v: [numbers] }, positive: [v] }. Only univariate denominators are decided;
+// a positive variable admits monomial denominators (zero only at 0).
+export function zerosExcluded(p, domain = {}) {
+  const vs = new Set(); for (const k of p.keys()) for (const v of Object.keys(parseMono(k))) vs.add(v);
+  if (vs.size === 0) return p.size > 0;
+  if (vs.size > 1) return false;
+  const [v] = [...vs], base = v.replace(/§$/, '');
+  const ex = [...((domain.excluded || {})[base] || [])]; if ((domain.positive || []).includes(base)) ex.push(0);
+  let deg = polyDegree(p, v); const co = []; for (let i = 0; i <= deg; i++) co.push(ZERO);
+  for (const [k, c] of p) co[parseMono(k)[v] || 0] = c;
+  for (const e of ex) {
+    const E = R(BigInt(Math.round(e * 1e6)), 1000000n);
+    for (;;) {
+      if (deg === 0) break;
+      let val = ZERO; for (let i = deg; i >= 0; i--) val = val.mul(E).add(co[i]);
+      if (val.n !== 0n) break;
+      const q = []; let carry = ZERO; for (let i = deg; i >= 1; i--) { carry = carry.mul(E).add(co[i]); q[i - 1] = carry; }
+      for (let i = 0; i < deg; i++) co[i] = q[i]; co.length = deg; deg--;
+    }
+  }
+  return deg === 0 && co[0].n !== 0n;
 }

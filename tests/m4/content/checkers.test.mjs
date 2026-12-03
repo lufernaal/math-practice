@@ -56,7 +56,8 @@ test('expression: equivalence, forms, left side, constants, variables', () => {
   is(res('expression', { latex: '3x(x+2)' }, '3x(x+2)', { form: 'factored', vars: ['x'] }), 'correct');
   is(res('expression', { latex: '3e^{2x}' }, '3e^{2x}+0.001', { vars: ['x'] }), 'incorrect');
   is(res('expression', { latex: '3e^{2x}' }, 'e^{2x}\\cdot3', { vars: ['x'] }), 'pending_review');
-  is(res('expression', { latex: '-5x^{-2}+4x^{-\\frac{1}{2}}' }, '-\\frac{5}{x^2}+\\frac{4}{\\sqrt{x}}', { vars: ['x'] }), 'correct', undefined);
+  is(res('expression', { latex: '-5x^{-2}+4x^{-\\frac{1}{2}}' }, '-\\frac{5}{x^2}+\\frac{4}{\\sqrt{x}}', { vars: ['x'], domain: { positive: ['x'] } }), 'correct', undefined);
+  is(res('expression', { latex: '-5x^{-2}+4x^{-\\frac{1}{2}}' }, '-\\frac{5}{x^2}+\\frac{4}{\\sqrt{x}}', { vars: ['x'] }), 'pending_review'); // no x > 0 stated
   is(res('expression', { latex: '3e^{2x}' }, 'y=3e^{2x}', { lhs: 'y', vars: ['x'] }), 'correct');
   is(res('expression', { latex: '-3\\left|x\\right|-1' }, '-3|x|-1', { lhsAny: true, vars: ['x'] }), 'correct');
 });
@@ -123,4 +124,48 @@ test('percent markup accepted where meaningful', async () => {
   const g = make({ id: 'gen.test.pct', nodeId: 'X', families: { f: () => ({ prompt: 'p', kind: 'rational', value: Q(25), opts: { percent: true }, answer: '25', parameters: {} }) } });
   const item = g.generate(() => 0.5, { family: 'f' });
   assert.equal(g.grade(item, A('25\\%')).result, 'correct');
+});
+
+test('regressions from review 3d8e667: domains, zero, infinite endpoints, notation, roots', () => {
+  const E = (want, got, opts) => res('expression', { latex: want }, got, { vars: ['x'], canonical: want, ...opts });
+  // removable holes: identity only on the common domain
+  is(E('x+1', '(x+1)\\frac{x-1}{x-1}'), 'pending_review', 'domain_not_verified');
+  is(E('x+1', '\\frac{(x+1)(x-1)}{x-1}'), 'pending_review', 'domain_not_verified');
+  is(E('x+1', '\\frac{(x+1)(x-1)}{x-1}', { domain: { excluded: { x: [1] } } }), 'correct');
+  is(E('x+1', '\\frac{(x+1)(x-1)}{x-1}', { domain: { excluded: { x: [2] } } }), 'pending_review', 'domain_not_verified');
+  is(E('x+1', '\\frac{(x+1)(x-1)}{x-1}', { form: 'simplified', domain: { excluded: { x: [1] } } }), 'incorrect', 'not_simplified');
+  is(E('x+1', '\\frac{(x+1)(x-1)(x-2)}{(x-1)(x-2)}', { domain: { excluded: { x: [1] } } }), 'pending_review');
+  is(E('x+1', 'x+2'), 'incorrect');                     // unequal rational functions differ almost everywhere
+  is(E('x+1', '(x+1)\\frac{x}{x}'), 'pending_review');
+  is(E('x^{3}', 'x^{3}+\\frac{x}{x}', { upToConstant: true }), 'pending_review'); // constant only away from 0
+  is(E('-\\frac{3}{x}', '-\\frac{3}{x}+C', { upToConstant: true, canonical: '-\\frac{3}{x}+C' }), 'correct'); // canonical structure
+  is(E('-\\frac{3}{x}', '-\\frac{3}{x}', { upToConstant: true, canonical: '-\\frac{3}{x}+C' }), 'correct');
+  is(E('-\\frac{3}{x}', '-3x^{-1}+C', { upToConstant: true }), 'pending_review');
+  is(E('-\\frac{3}{x}', '-3x^{-1}+C', { upToConstant: true, domain: { excluded: { x: [0] } } }), 'correct');
+  // half powers need a stated x > 0
+  is(E('2\\sqrt{x}', '2x^{\\frac{1}{2}}'), 'pending_review');
+  is(E('2\\sqrt{x}', '2x^{\\frac{1}{2}}', { domain: { positive: ['x'] } }), 'correct');
+  // grouping is part of the structure: braces are not stripped
+  is(E('x^{12}', 'x^12'), 'incorrect');
+  // zero
+  is(ex('0', '0'), 'correct'); is(ex('0', '-0'), 'incorrect', 'not_simplified'); is(ex('0', '\\sqrt{2}-\\sqrt{2}'), 'incorrect', 'not_simplified');
+  is(ex('0', '1'), 'incorrect');
+  // infinite endpoints are open
+  const I = (got, op = '≥') => CHECKERS.inequality({ variable: 'x', op, value: 2 }, A(got), {});
+  is(I('[2,\\infty]'), 'incorrect', 'closed_infinite_endpoint'); is(I('[2,\\infty)'), 'correct');
+  is(I('[-\\infty,2]', '≤'), 'incorrect', 'closed_infinite_endpoint'); is(I('(-\\infty,2]', '≤'), 'correct');
+  is(I('(-\\infty,2)\\cup(\\frac{4}{2},\\infty)', '≠'), 'correct'); is(I('(-\\infty,2)\\cup(3,\\infty)', '≠'), 'incorrect');
+  // notation-only answers compare tokens, not brace-stripped text
+  const L = (got, forms) => CHECKERS.literal({ forms }, A(got), {});
+  is(L('x^{12}', ['x^{12}']), 'correct'); is(L('x^12', ['x^{12}']), 'incorrect'); is(L('x^{2}', ['x^2']), 'correct');
+  is(L('\\left(3\\right)\\cdot4', ['3\\cdot4']), 'pending_review', 'alternative_notation'); is(L('', ['3']), 'invalid_input');
+  // n-th roots and fractional powers: bounded, exact, real only
+  const t0 = Date.now();
+  is(ex('2', '\\sqrt[1000000]{2}'), 'incorrect'); is(ex('2', '\\sqrt[65]{2}'), 'incorrect');
+  is(ex('-3', '\\sqrt[3]{-27}'), 'incorrect', 'not_simplified'); is(ex('2', '\\sqrt[4]{-16}'), 'incorrect', 'undefined_value');
+  is(ex('2', '8^{\\frac{1}{3}}'), 'incorrect', 'not_simplified');
+  is(CHECKERS.exact({ value: Math.sqrt(3) / 3 }, A('\\left(\\frac{1}{3}\\right)^{\\frac{1}{2}}'), { canonical: '\\frac{\\sqrt{3}}{3}' }), 'pending_review', 'not_exactly_decidable');
+  is(CHECKERS.exact({ value: Math.sqrt(3) / 3 }, A('\\left(\\frac{1}{3}\\right)^{\\frac{1}{3}}'), { canonical: '\\frac{\\sqrt{3}}{3}' }), 'incorrect');
+  is(ex('123456789', '\\sqrt[3]{1881676371789154860897069}'), 'incorrect', 'not_simplified');
+  assert.ok(Date.now() - t0 < 2000, 'root handling must stay bounded');
 });

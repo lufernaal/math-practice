@@ -1,7 +1,10 @@
 {
-  "contentVersion": "content-m4-2",
+  "contentVersion": "content-m4-3",
   "policy": "placement-3",
   "generatedBy": "tools/build_spec.mjs",
+  "limitations": [
+    "Prerequisite rationale is not yet written for any node. The placement-3 planner does not read prerequisites, so the broad placement is unaffected; the rationale must be completed and reviewed before targeted practice or prerequisite diagnosis (M5) uses the map."
+  ],
   "nodes": {
     "NOT-ARITH-SYM": {
       "name": "Meaning of + − × ÷ =",
@@ -11,12 +14,12 @@
       "responseKind": "math",
       "objective": "Translate between ÷ and a fraction bar, and between repeated addition and ×; notation only, no calculation",
       "prerequisites": [],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.not.arith-sym",
-          "version": "1.1.0",
-          "gradingRuleVersion": "not.arith-sym-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "not.arith-sym-rule-3",
           "families": [
             "division-as-fraction",
             "repeated-addition-as-product"
@@ -41,12 +44,12 @@
       "prerequisites": [
         "NOT-ARITH-SYM"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.not.ineq",
-          "version": "1.1.0",
-          "gradingRuleVersion": "not.ineq-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "not.ineq-rule-3",
           "families": [
             "fraction-vs-decimal",
             "negatives"
@@ -71,12 +74,12 @@
       "prerequisites": [
         "NOT-ARITH-SYM"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.not.frac-pow",
-          "version": "1.1.0",
-          "gradingRuleVersion": "not.frac-pow-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "not.frac-pow-rule-3",
           "families": [
             "product-as-power",
             "fraction-as-division"
@@ -101,12 +104,12 @@
       "prerequisites": [
         "NOT-FRAC-POW"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.not.variable",
-          "version": "1.1.0",
-          "gradingRuleVersion": "not.variable-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "not.variable-rule-3",
           "families": [
             "implicit-multiplication",
             "repeated-factor-as-power"
@@ -131,12 +134,12 @@
       "prerequisites": [
         "NOT-VARIABLE"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.not.func",
-          "version": "1.1.0",
-          "gradingRuleVersion": "not.func-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "not.func-rule-3",
           "families": [
             "input",
             "output"
@@ -161,12 +164,12 @@
       "prerequisites": [
         "NOT-INEQ"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.not.set",
-          "version": "1.1.0",
-          "gradingRuleVersion": "not.set-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "not.set-rule-3",
           "families": [
             "union-count",
             "intersection-list",
@@ -197,12 +200,12 @@
       "prerequisites": [
         "NOT-VARIABLE"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.not.sigma",
-          "version": "1.1.0",
-          "gradingRuleVersion": "not.sigma-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "not.sigma-rule-3",
           "families": [
             "number-of-terms",
             "first-term"
@@ -227,12 +230,12 @@
       "prerequisites": [
         "NOT-FUNC"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.not.calc",
-          "version": "1.1.0",
-          "gradingRuleVersion": "not.calc-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "not.calc-rule-3",
           "families": [
             "limit-reading",
             "derivative-reading",
@@ -261,12 +264,12 @@
       "responseKind": "math",
       "objective": "Give the value of a digit or compose a number from place values",
       "prerequisites": [],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.num.place",
-          "version": "1.1.0",
-          "gradingRuleVersion": "num.place-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "num.place-rule-3",
           "families": [
             "digit-value",
             "compose"
@@ -291,12 +294,12 @@
       "prerequisites": [
         "NUM-PLACE"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.num.compare",
-          "version": "1.1.0",
-          "gradingRuleVersion": "num.compare-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "num.compare-rule-3",
           "families": [
             "largest",
             "smallest-mixed-length"
@@ -321,12 +324,12 @@
       "prerequisites": [
         "NUM-PLACE"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.num.round",
-          "version": "1.1.0",
-          "gradingRuleVersion": "num.round-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "num.round-rule-3",
           "families": [
             "nearest-hundred",
             "nearest-tenth"
@@ -353,12 +356,12 @@
       "prerequisites": [
         "NUM-COMPARE"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.num.neg-order",
-          "version": "1.1.0",
-          "gradingRuleVersion": "num.neg-order-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "num.neg-order-rule-3",
           "families": [
             "smallest",
             "largest-negatives"
@@ -383,12 +386,12 @@
       "prerequisites": [
         "NUM-PLACE"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.num.dec-compare",
-          "version": "1.1.0",
-          "gradingRuleVersion": "num.dec-compare-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "num.dec-compare-rule-3",
           "families": [
             "larger",
             "smallest-of-three"
@@ -414,12 +417,12 @@
         "NUM-ROUND",
         "ARI-MUL-FACTS"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.num.estimate",
-          "version": "1.1.0",
-          "gradingRuleVersion": "num.estimate-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "num.estimate-rule-3",
           "families": [
             "round-multiply",
             "round-divide"
@@ -445,12 +448,12 @@
         "NUM-PLACE",
         "POW-INT-EXP"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.num.sci",
-          "version": "1.1.0",
-          "gradingRuleVersion": "num.sci-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "num.sci-rule-3",
           "families": [
             "to-scientific",
             "from-scientific"
@@ -476,11 +479,11 @@
       "responseKind": "math",
       "objective": "Recall sums of single-digit numbers",
       "prerequisites": [],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.ari.add-1d",
-          "version": "1.3.0",
+          "version": "1.4.0",
           "gradingRuleVersion": "exact-integer-2",
           "families": [
             "add-1d"
@@ -504,12 +507,12 @@
       "prerequisites": [
         "ARI-ADD-1D"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.ari.sub-1d",
-          "version": "1.1.0",
-          "gradingRuleVersion": "ari.sub-1d-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "ari.sub-1d-rule-3",
           "families": [
             "within-20"
           ],
@@ -532,12 +535,12 @@
       "prerequisites": [
         "ARI-ADD-1D"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.ari.mul-facts",
-          "version": "1.1.0",
-          "gradingRuleVersion": "ari.mul-facts-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "ari.mul-facts-rule-3",
           "families": [
             "times-table"
           ],
@@ -560,12 +563,12 @@
       "prerequisites": [
         "ARI-MUL-FACTS"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.ari.div-facts",
-          "version": "1.1.0",
-          "gradingRuleVersion": "ari.div-facts-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "ari.div-facts-rule-3",
           "families": [
             "exact-quotient"
           ],
@@ -589,12 +592,12 @@
         "ARI-ADD-1D",
         "NUM-PLACE"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.ari.add-multi",
-          "version": "1.1.0",
-          "gradingRuleVersion": "ari.add-multi-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "ari.add-multi-rule-3",
           "families": [
             "three-digit",
             "four-digit"
@@ -620,12 +623,12 @@
         "ARI-SUB-1D",
         "NUM-PLACE"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.ari.sub-multi",
-          "version": "1.1.0",
-          "gradingRuleVersion": "ari.sub-multi-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "ari.sub-multi-rule-3",
           "families": [
             "borrow",
             "across-zero"
@@ -651,12 +654,12 @@
         "ARI-MUL-FACTS",
         "ARI-ADD-MULTI"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.ari.mul-multi",
-          "version": "1.1.0",
-          "gradingRuleVersion": "ari.mul-multi-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "ari.mul-multi-rule-3",
           "families": [
             "three-by-one",
             "two-by-two"
@@ -682,12 +685,12 @@
         "ARI-DIV-FACTS",
         "ARI-SUB-MULTI"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.ari.div-long",
-          "version": "1.1.0",
-          "gradingRuleVersion": "ari.div-long-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "ari.div-long-rule-3",
           "families": [
             "by-one-digit",
             "by-two-digit"
@@ -713,12 +716,12 @@
         "ARI-MUL-FACTS",
         "NOT-ARITH-SYM"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.ari.order-ops",
-          "version": "1.1.0",
-          "gradingRuleVersion": "ari.order-ops-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "ari.order-ops-rule-3",
           "families": [
             "multiply-first",
             "brackets-and-division"
@@ -743,12 +746,12 @@
       "prerequisites": [
         "ARI-DIV-FACTS"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.ari.factors",
-          "version": "1.1.0",
-          "gradingRuleVersion": "ari.factors-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "ari.factors-rule-3",
           "families": [
             "gcd",
             "lcm"
@@ -777,12 +780,12 @@
         "NUM-NEG-ORDER",
         "ARI-ADD-1D"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.int.add-sub",
-          "version": "1.1.0",
-          "gradingRuleVersion": "int.add-sub-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "int.add-sub-rule-3",
           "families": [
             "add-negative",
             "subtract-negative"
@@ -808,12 +811,12 @@
         "INT-ADD-SUB",
         "ARI-MUL-FACTS"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.int.mul-div",
-          "version": "1.1.0",
-          "gradingRuleVersion": "int.mul-div-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "int.mul-div-rule-3",
           "families": [
             "multiply",
             "divide"
@@ -839,12 +842,12 @@
         "INT-MUL-DIV",
         "ARI-ORDER-OPS"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.int.order-ops",
-          "version": "1.1.0",
-          "gradingRuleVersion": "int.order-ops-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "int.order-ops-rule-3",
           "families": [
             "bracket-square",
             "negative-square"
@@ -872,12 +875,12 @@
       "prerequisites": [
         "INT-ADD-SUB"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.int.abs",
-          "version": "1.1.0",
-          "gradingRuleVersion": "int.abs-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "int.abs-rule-3",
           "families": [
             "abs-of-difference",
             "sum-of-abs"
@@ -903,12 +906,12 @@
         "NUM-PLACE",
         "ARI-DIV-FACTS"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.fra.meaning",
-          "version": "1.1.0",
-          "gradingRuleVersion": "fra.meaning-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "fra.meaning-rule-3",
           "families": [
             "fraction-of-quantity",
             "unit-fraction-of"
@@ -934,12 +937,12 @@
         "FRA-MEANING",
         "ARI-MUL-FACTS"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.fra.equiv",
-          "version": "1.1.0",
-          "gradingRuleVersion": "fra.equiv-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "fra.equiv-rule-3",
           "families": [
             "missing-numerator",
             "missing-denominator"
@@ -965,11 +968,11 @@
         "FRA-EQUIV",
         "ARI-DIV-FACTS"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.fra.simplify",
-          "version": "1.3.0",
+          "version": "1.4.0",
           "gradingRuleVersion": "form-lowest-terms-2",
           "families": [
             "simplify-proper"
@@ -993,12 +996,12 @@
       "prerequisites": [
         "FRA-EQUIV"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.fra.compare",
-          "version": "1.1.0",
-          "gradingRuleVersion": "fra.compare-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "fra.compare-rule-3",
           "families": [
             "unlike-denominators",
             "same-numerator"
@@ -1023,12 +1026,12 @@
       "prerequisites": [
         "FRA-MEANING"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.fra.add-like",
-          "version": "1.1.0",
-          "gradingRuleVersion": "fra.add-like-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "fra.add-like-rule-3",
           "families": [
             "add",
             "subtract"
@@ -1055,11 +1058,11 @@
         "FRA-ADD-LIKE",
         "ARI-MUL-FACTS"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.fra.add-unlike",
-          "version": "1.3.0",
+          "version": "1.4.0",
           "gradingRuleVersion": "value-equivalent-final-2",
           "families": [
             "add-unlike-proper"
@@ -1084,12 +1087,12 @@
         "FRA-MEANING",
         "ARI-MUL-FACTS"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.fra.mul",
-          "version": "1.1.0",
-          "gradingRuleVersion": "fra.mul-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "fra.mul-rule-3",
           "families": [
             "fraction-times-fraction",
             "whole-times-fraction"
@@ -1114,12 +1117,12 @@
       "prerequisites": [
         "FRA-MUL"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.fra.div",
-          "version": "1.1.0",
-          "gradingRuleVersion": "fra.div-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "fra.div-rule-3",
           "families": [
             "fraction-by-fraction",
             "fraction-by-whole"
@@ -1145,12 +1148,12 @@
         "FRA-ADD-LIKE",
         "ARI-DIV-FACTS"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.fra.mixed",
-          "version": "1.1.0",
-          "gradingRuleVersion": "fra.mixed-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "fra.mixed-rule-3",
           "families": [
             "mixed-to-improper",
             "add-mixed"
@@ -1179,12 +1182,12 @@
         "NUM-DEC-COMPARE",
         "ARI-ADD-MULTI"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.dec.add-sub",
-          "version": "1.1.0",
-          "gradingRuleVersion": "dec.add-sub-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "dec.add-sub-rule-3",
           "families": [
             "add-different-lengths",
             "subtract-from-whole"
@@ -1210,12 +1213,12 @@
         "DEC-ADD-SUB",
         "ARI-MUL-MULTI"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.dec.mul-div",
-          "version": "1.1.0",
-          "gradingRuleVersion": "dec.mul-div-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "dec.mul-div-rule-3",
           "families": [
             "multiply-decimals",
             "divide-by-power-of-ten"
@@ -1241,12 +1244,12 @@
         "FRA-SIMPLIFY",
         "DEC-MUL-DIV"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.dec.frac-convert",
-          "version": "1.1.0",
-          "gradingRuleVersion": "dec.frac-convert-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "dec.frac-convert-rule-3",
           "families": [
             "decimal-to-fraction",
             "fraction-to-decimal"
@@ -1274,12 +1277,12 @@
       "prerequisites": [
         "DEC-FRAC-CONVERT"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.pct.of",
-          "version": "1.1.0",
-          "gradingRuleVersion": "pct.of-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "pct.of-rule-3",
           "families": [
             "percent-of-whole",
             "percent-with-decimal-result"
@@ -1304,12 +1307,12 @@
       "prerequisites": [
         "PCT-OF"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.pct.change",
-          "version": "1.1.0",
-          "gradingRuleVersion": "pct.change-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "pct.change-rule-3",
           "families": [
             "value-after-change",
             "percent-change"
@@ -1337,12 +1340,12 @@
       "prerequisites": [
         "FRA-EQUIV"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.rat.ratio",
-          "version": "1.1.0",
-          "gradingRuleVersion": "rat.ratio-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "rat.ratio-rule-3",
           "families": [
             "larger-share",
             "smaller-share"
@@ -1368,12 +1371,12 @@
         "RAT-RATIO",
         "ALG-LIN-1STEP"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.rat.proportion",
-          "version": "1.1.0",
-          "gradingRuleVersion": "rat.proportion-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "rat.proportion-rule-3",
           "families": [
             "unknown-numerator",
             "unknown-denominator"
@@ -1399,12 +1402,12 @@
         "ARI-MUL-FACTS",
         "NOT-FRAC-POW"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.pow.int-exp",
-          "version": "1.1.0",
-          "gradingRuleVersion": "pow.int-exp-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "pow.int-exp-rule-3",
           "families": [
             "positive-base",
             "negative-base"
@@ -1429,12 +1432,12 @@
       "prerequisites": [
         "POW-INT-EXP"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.pow.rules",
-          "version": "1.1.0",
-          "gradingRuleVersion": "pow.rules-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "pow.rules-rule-3",
           "families": [
             "product",
             "quotient",
@@ -1466,12 +1469,12 @@
         "POW-RULES",
         "FRA-MEANING"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.pow.zero-neg",
-          "version": "1.1.0",
-          "gradingRuleVersion": "pow.zero-neg-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "pow.zero-neg-rule-3",
           "families": [
             "zero-exponent",
             "negative-exponent"
@@ -1499,12 +1502,12 @@
       "prerequisites": [
         "POW-INT-EXP"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.pow.sqrt",
-          "version": "1.1.0",
-          "gradingRuleVersion": "pow.sqrt-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "pow.sqrt-rule-3",
           "families": [
             "perfect-square",
             "square-fraction"
@@ -1530,12 +1533,12 @@
         "POW-SQRT",
         "ARI-FACTORS"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.pow.radical",
-          "version": "1.1.0",
-          "gradingRuleVersion": "pow.radical-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "pow.radical-rule-3",
           "families": [
             "simplify-root",
             "product-of-roots"
@@ -1561,12 +1564,12 @@
         "POW-ZERO-NEG",
         "POW-SQRT"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.pow.rational-exp",
-          "version": "1.1.0",
-          "gradingRuleVersion": "pow.rational-exp-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "pow.rational-exp-rule-3",
           "families": [
             "unit-fraction",
             "general-fraction"
@@ -1592,12 +1595,12 @@
         "NOT-VARIABLE",
         "INT-ORDER-OPS"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.alg.eval",
-          "version": "1.1.0",
-          "gradingRuleVersion": "alg.eval-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "alg.eval-rule-3",
           "families": [
             "linear",
             "quadratic"
@@ -1623,12 +1626,12 @@
         "NOT-VARIABLE",
         "INT-ADD-SUB"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.alg.like-terms",
-          "version": "1.1.0",
-          "gradingRuleVersion": "alg.like-terms-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "alg.like-terms-rule-3",
           "families": [
             "one-variable",
             "two-variables"
@@ -1654,12 +1657,12 @@
         "ALG-LIKE-TERMS",
         "INT-MUL-DIV"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.alg.distrib",
-          "version": "1.1.0",
-          "gradingRuleVersion": "alg.distrib-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "alg.distrib-rule-3",
           "families": [
             "expand-and-collect",
             "negative-factor"
@@ -1686,11 +1689,11 @@
         "INT-MUL-DIV",
         "NOT-VARIABLE"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.alg.lin-1step",
-          "version": "1.3.0",
+          "version": "1.4.0",
           "gradingRuleVersion": "value-equivalent-final-var-2",
           "families": [
             "lin-1step-add",
@@ -1718,12 +1721,12 @@
       "prerequisites": [
         "ALG-LIN-1STEP"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.alg.lin-2step",
-          "version": "1.1.0",
-          "gradingRuleVersion": "alg.lin-2step-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "alg.lin-2step-rule-3",
           "families": [
             "ax-plus-b",
             "divided-variable"
@@ -1749,12 +1752,12 @@
         "ALG-LIN-2STEP",
         "ALG-DISTRIB"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.alg.lin-both",
-          "version": "1.1.0",
-          "gradingRuleVersion": "alg.lin-both-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "alg.lin-both-rule-3",
           "families": [
             "both-sides",
             "with-brackets"
@@ -1780,12 +1783,12 @@
         "ALG-LIN-2STEP",
         "NOT-INEQ"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.alg.lin-ineq",
-          "version": "1.1.0",
-          "gradingRuleVersion": "alg.lin-ineq-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "alg.lin-ineq-rule-3",
           "families": [
             "positive-coefficient",
             "negative-coefficient"
@@ -1812,12 +1815,12 @@
       "prerequisites": [
         "ALG-LIN-2STEP"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.alg.literal",
-          "version": "1.1.0",
-          "gradingRuleVersion": "alg.literal-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "alg.literal-rule-3",
           "families": [
             "sum-with-product",
             "half-product",
@@ -1844,12 +1847,12 @@
       "prerequisites": [
         "ALG-LIN-BOTH"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.alg.system-2",
-          "version": "1.1.0",
-          "gradingRuleVersion": "alg.system-2-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "alg.system-2-rule-3",
           "families": [
             "elimination",
             "substitution"
@@ -1875,12 +1878,12 @@
         "ALG-DISTRIB",
         "POW-RULES"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.alg.poly-mul",
-          "version": "1.1.0",
-          "gradingRuleVersion": "alg.poly-mul-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "alg.poly-mul-rule-3",
           "families": [
             "two-binomials",
             "with-coefficients"
@@ -1906,12 +1909,12 @@
         "ALG-DISTRIB",
         "ARI-FACTORS"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.alg.factor-gcf",
-          "version": "1.1.0",
-          "gradingRuleVersion": "alg.factor-gcf-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "alg.factor-gcf-rule-3",
           "families": [
             "numeric-factor",
             "variable-factor"
@@ -1936,12 +1939,12 @@
       "prerequisites": [
         "ALG-POLY-MUL"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.alg.factor-tri",
-          "version": "1.1.0",
-          "gradingRuleVersion": "alg.factor-tri-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "alg.factor-tri-rule-3",
           "families": [
             "monic",
             "leading-coefficient"
@@ -1969,12 +1972,12 @@
       "prerequisites": [
         "ALG-FACTOR-TRI"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.alg.quad-solve",
-          "version": "1.1.0",
-          "gradingRuleVersion": "alg.quad-solve-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "alg.quad-solve-rule-3",
           "families": [
             "two-roots",
             "common-factor-zero-root"
@@ -2000,12 +2003,12 @@
         "ALG-QUAD-SOLVE",
         "POW-RADICAL"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.alg.quad-formula",
-          "version": "1.1.0",
-          "gradingRuleVersion": "alg.quad-formula-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "alg.quad-formula-rule-3",
           "families": [
             "irrational-roots",
             "rational-coefficient-roots"
@@ -2031,12 +2034,12 @@
         "ALG-FACTOR-TRI",
         "FRA-ADD-UNLIKE"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.alg.rational-expr",
-          "version": "1.1.0",
-          "gradingRuleVersion": "alg.rational-expr-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "alg.rational-expr-rule-3",
           "families": [
             "difference-of-squares",
             "trinomial-cancel"
@@ -2064,12 +2067,12 @@
         "ALG-LIN-2STEP",
         "INT-ABS"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.alg.abs-eq",
-          "version": "1.1.0",
-          "gradingRuleVersion": "alg.abs-eq-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "alg.abs-eq-rule-3",
           "families": [
             "plain",
             "with-coefficient"
@@ -2095,12 +2098,12 @@
         "NOT-FUNC",
         "ALG-EVAL"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.fun.eval",
-          "version": "1.1.0",
-          "gradingRuleVersion": "fun.eval-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "fun.eval-rule-3",
           "families": [
             "quadratic",
             "cubic"
@@ -2125,12 +2128,12 @@
       "prerequisites": [
         "ALG-EVAL"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.fun.table-rule",
-          "version": "1.1.0",
-          "gradingRuleVersion": "fun.table-rule-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "fun.table-rule-rule-3",
           "families": [
             "increasing",
             "decreasing"
@@ -2156,12 +2159,12 @@
         "FRA-SIMPLIFY",
         "INT-ADD-SUB"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.fun.slope",
-          "version": "1.1.0",
-          "gradingRuleVersion": "fun.slope-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "fun.slope-rule-3",
           "families": [
             "integer-slope",
             "fraction-slope"
@@ -2187,12 +2190,12 @@
         "FUN-SLOPE",
         "ALG-LIN-2STEP"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.fun.line-eq",
-          "version": "1.1.0",
-          "gradingRuleVersion": "fun.line-eq-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "fun.line-eq-rule-3",
           "families": [
             "two-points",
             "point-and-slope"
@@ -2217,12 +2220,12 @@
       "prerequisites": [
         "FUN-EVAL"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.fun.compose",
-          "version": "1.1.0",
-          "gradingRuleVersion": "fun.compose-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "fun.compose-rule-3",
           "families": [
             "value",
             "formula"
@@ -2251,12 +2254,12 @@
         "FUN-COMPOSE",
         "ALG-LITERAL"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.fun.inverse",
-          "version": "1.1.0",
-          "gradingRuleVersion": "fun.inverse-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "fun.inverse-rule-3",
           "families": [
             "linear",
             "fraction-coefficient"
@@ -2282,12 +2285,12 @@
         "FUN-EVAL",
         "ALG-LIN-INEQ"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.fun.domain",
-          "version": "1.1.0",
-          "gradingRuleVersion": "fun.domain-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "fun.domain-rule-3",
           "families": [
             "square-root",
             "reciprocal"
@@ -2314,12 +2317,12 @@
       "prerequisites": [
         "FUN-EVAL"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.fun.transform",
-          "version": "1.1.0",
-          "gradingRuleVersion": "fun.transform-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "fun.transform-rule-3",
           "families": [
             "shift",
             "stretch-reflect"
@@ -2345,12 +2348,12 @@
         "POW-ZERO-NEG",
         "FUN-EVAL"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.fun.exp",
-          "version": "1.1.0",
-          "gradingRuleVersion": "fun.exp-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "fun.exp-rule-3",
           "families": [
             "evaluate",
             "growth"
@@ -2376,12 +2379,12 @@
         "POW-ZERO-NEG",
         "NOT-FUNC"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.fun.log-eval",
-          "version": "1.1.0",
-          "gradingRuleVersion": "fun.log-eval-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "fun.log-eval-rule-3",
           "families": [
             "positive",
             "reciprocal"
@@ -2407,12 +2410,12 @@
         "FUN-LOG-EVAL",
         "POW-RULES"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.fun.log-rules",
-          "version": "1.1.0",
-          "gradingRuleVersion": "fun.log-rules-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "fun.log-rules-rule-3",
           "families": [
             "sum",
             "difference"
@@ -2441,12 +2444,12 @@
         "FUN-LOG-RULES",
         "ALG-LIN-2STEP"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.fun.exp-eq",
-          "version": "1.1.0",
-          "gradingRuleVersion": "fun.exp-eq-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "fun.exp-eq-rule-3",
           "families": [
             "same-base",
             "related-bases"
@@ -2471,12 +2474,12 @@
       "prerequisites": [
         "ARI-MUL-FACTS"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.geo.rect",
-          "version": "1.1.0",
-          "gradingRuleVersion": "geo.rect-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "geo.rect-rule-3",
           "families": [
             "area",
             "perimeter"
@@ -2504,12 +2507,12 @@
       "prerequisites": [
         "ARI-SUB-MULTI"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.geo.angles",
-          "version": "1.1.0",
-          "gradingRuleVersion": "geo.angles-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "geo.angles-rule-3",
           "families": [
             "straight-line",
             "triangle",
@@ -2537,12 +2540,12 @@
         "GEO-RECT",
         "FRA-MUL"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.geo.tri-area",
-          "version": "1.1.0",
-          "gradingRuleVersion": "geo.tri-area-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "geo.tri-area-rule-3",
           "families": [
             "base-height",
             "right-triangle-legs"
@@ -2568,12 +2571,12 @@
         "DEC-MUL-DIV",
         "POW-INT-EXP"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.geo.circle",
-          "version": "1.1.0",
-          "gradingRuleVersion": "geo.circle-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "geo.circle-rule-3",
           "families": [
             "circumference",
             "area"
@@ -2601,12 +2604,12 @@
       "prerequisites": [
         "POW-SQRT"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.geo.pythag",
-          "version": "1.1.0",
-          "gradingRuleVersion": "geo.pythag-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "geo.pythag-rule-3",
           "families": [
             "hypotenuse",
             "leg"
@@ -2632,12 +2635,12 @@
         "GEO-RECT",
         "GEO-CIRCLE"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.geo.volume",
-          "version": "1.1.0",
-          "gradingRuleVersion": "geo.volume-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "geo.volume-rule-3",
           "families": [
             "box",
             "cylinder"
@@ -2664,12 +2667,12 @@
       "prerequisites": [
         "RAT-PROPORTION"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.geo.similar",
-          "version": "1.1.0",
-          "gradingRuleVersion": "geo.similar-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "geo.similar-rule-3",
           "families": [
             "scale-up",
             "scale-down"
@@ -2695,12 +2698,12 @@
         "GEO-PYTHAG",
         "INT-ADD-SUB"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.geo.dist",
-          "version": "1.1.0",
-          "gradingRuleVersion": "geo.dist-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "geo.dist-rule-3",
           "families": [
             "whole-number",
             "exact-root"
@@ -2726,12 +2729,12 @@
         "FRA-MEANING",
         "INT-ADD-SUB"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.geo.midpoint",
-          "version": "1.1.0",
-          "gradingRuleVersion": "geo.midpoint-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "geo.midpoint-rule-3",
           "families": [
             "integer",
             "half-values"
@@ -2757,12 +2760,12 @@
         "GEO-DIST",
         "ALG-POLY-MUL"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.geo.circle-eq",
-          "version": "1.1.0",
-          "gradingRuleVersion": "geo.circle-eq-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "geo.circle-eq-rule-3",
           "families": [
             "centre",
             "radius"
@@ -2791,12 +2794,12 @@
         "GEO-PYTHAG",
         "FRA-SIMPLIFY"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.trg.ratios",
-          "version": "1.1.0",
-          "gradingRuleVersion": "trg.ratios-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "trg.ratios-rule-3",
           "families": [
             "sine",
             "tangent"
@@ -2822,12 +2825,12 @@
         "TRG-RATIOS",
         "POW-RADICAL"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.trg.special",
-          "version": "1.1.0",
-          "gradingRuleVersion": "trg.special-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "trg.special-rule-3",
           "families": [
             "sin-cos",
             "tangent"
@@ -2853,12 +2856,12 @@
         "GEO-CIRCLE",
         "FRA-MUL"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.trg.radian",
-          "version": "1.1.0",
-          "gradingRuleVersion": "trg.radian-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "trg.radian-rule-3",
           "families": [
             "to-radians",
             "to-degrees"
@@ -2887,12 +2890,12 @@
         "TRG-SPECIAL",
         "TRG-RADIAN"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.trg.unit-circle",
-          "version": "1.1.0",
-          "gradingRuleVersion": "trg.unit-circle-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "trg.unit-circle-rule-3",
           "families": [
             "cosine",
             "sine"
@@ -2917,12 +2920,12 @@
       "prerequisites": [
         "TRG-UNIT-CIRCLE"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.trg.identity",
-          "version": "1.1.0",
-          "gradingRuleVersion": "trg.identity-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "trg.identity-rule-3",
           "families": [
             "acute",
             "second-quadrant"
@@ -2948,12 +2951,12 @@
         "TRG-UNIT-CIRCLE",
         "ALG-LIN-2STEP"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.trg.solve",
-          "version": "1.1.0",
-          "gradingRuleVersion": "trg.solve-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "trg.solve-rule-3",
           "families": [
             "sine",
             "cosine"
@@ -2979,12 +2982,12 @@
         "TRG-RATIOS",
         "ALG-LITERAL"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.trg.laws",
-          "version": "1.1.0",
-          "gradingRuleVersion": "trg.laws-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "trg.laws-rule-3",
           "families": [
             "cosine-60",
             "cosine-120"
@@ -3013,12 +3016,12 @@
         "ARI-DIV-LONG",
         "NUM-COMPARE"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.sta.mean-median",
-          "version": "1.1.0",
-          "gradingRuleVersion": "sta.mean-median-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "sta.mean-median-rule-3",
           "families": [
             "mode",
             "mean",
@@ -3049,12 +3052,12 @@
       "prerequisites": [
         "STA-MEAN-MEDIAN"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.sta.range",
-          "version": "1.1.0",
-          "gradingRuleVersion": "sta.range-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "sta.range-rule-3",
           "families": [
             "range",
             "interquartile-range"
@@ -3082,12 +3085,12 @@
       "prerequisites": [
         "FRA-SIMPLIFY"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.sta.prob",
-          "version": "1.1.0",
-          "gradingRuleVersion": "sta.prob-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "sta.prob-rule-3",
           "families": [
             "bag",
             "die"
@@ -3113,12 +3116,12 @@
         "STA-PROB",
         "FRA-MUL"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.sta.prob-comp",
-          "version": "1.1.0",
-          "gradingRuleVersion": "sta.prob-comp-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "sta.prob-comp-rule-3",
           "families": [
             "independent-and",
             "exclusive-or"
@@ -3146,12 +3149,12 @@
       "prerequisites": [
         "ARI-MUL-MULTI"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.sta.count",
-          "version": "1.1.0",
-          "gradingRuleVersion": "sta.count-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "sta.count-rule-3",
           "families": [
             "outfits",
             "codes"
@@ -3177,12 +3180,12 @@
         "STA-COUNT",
         "ARI-DIV-LONG"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.sta.perm-comb",
-          "version": "1.1.0",
-          "gradingRuleVersion": "sta.perm-comb-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "sta.perm-comb-rule-3",
           "families": [
             "permutation",
             "combination"
@@ -3211,12 +3214,12 @@
         "STA-PROB-COMP",
         "DEC-MUL-DIV"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.sta.expect",
-          "version": "1.1.0",
-          "gradingRuleVersion": "sta.expect-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "sta.expect-rule-3",
           "families": [
             "game",
             "distribution"
@@ -3242,12 +3245,12 @@
         "STA-MEAN-MEDIAN",
         "POW-SQRT"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.sta.stddev",
-          "version": "1.1.0",
-          "gradingRuleVersion": "sta.stddev-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "sta.stddev-rule-3",
           "families": [
             "classic",
             "symmetric"
@@ -3274,12 +3277,12 @@
       "prerequisites": [
         "STA-PROB-COMP"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.sta.cond",
-          "version": "1.1.0",
-          "gradingRuleVersion": "sta.cond-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "sta.cond-rule-3",
           "families": [
             "two-way-table",
             "cards"
@@ -3304,12 +3307,12 @@
       "prerequisites": [
         "ALG-EVAL"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.seq.arith",
-          "version": "1.1.0",
-          "gradingRuleVersion": "seq.arith-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "seq.arith-rule-3",
           "families": [
             "nth-term-value",
             "nth-term-formula"
@@ -3335,12 +3338,12 @@
         "POW-INT-EXP",
         "ALG-EVAL"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.seq.geom",
-          "version": "1.1.0",
-          "gradingRuleVersion": "seq.geom-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "seq.geom-rule-3",
           "families": [
             "nth-term-value",
             "fractional-ratio"
@@ -3367,12 +3370,12 @@
         "SEQ-GEOM",
         "NOT-SIGMA"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.seq.sum",
-          "version": "1.1.0",
-          "gradingRuleVersion": "seq.sum-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "seq.sum-rule-3",
           "families": [
             "arithmetic",
             "geometric"
@@ -3400,12 +3403,12 @@
       "prerequisites": [
         "ALG-POLY-MUL"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.cpx.arith",
-          "version": "1.1.0",
-          "gradingRuleVersion": "cpx.arith-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "cpx.arith-rule-3",
           "families": [
             "real-part",
             "imaginary-part"
@@ -3433,12 +3436,12 @@
       "prerequisites": [
         "ALG-EVAL"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.rsn.pattern",
-          "version": "1.1.0",
-          "gradingRuleVersion": "rsn.pattern-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "rsn.pattern-rule-3",
           "families": [
             "linear-pattern",
             "square-pattern"
@@ -3463,12 +3466,12 @@
       "prerequisites": [
         "NOT-SET"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.rsn.logic",
-          "version": "1.1.0",
-          "gradingRuleVersion": "rsn.logic-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "rsn.logic-rule-3",
           "families": [
             "universal-claim",
             "existential-claim"
@@ -3493,12 +3496,12 @@
       "prerequisites": [
         "RSN-LOGIC"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.rsn.counterex",
-          "version": "1.1.0",
-          "gradingRuleVersion": "rsn.counterex-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "rsn.counterex-rule-3",
           "families": [
             "number-claim",
             "algebra-claim"
@@ -3523,12 +3526,12 @@
       "prerequisites": [
         "ALG-LIN-BOTH"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.rsn.proof-read",
-          "version": "1.1.0",
-          "gradingRuleVersion": "rsn.proof-read-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "rsn.proof-read-rule-3",
           "families": [
             "division-by-zero",
             "square-root-sign",
@@ -3556,12 +3559,12 @@
         "ALG-FACTOR-TRI",
         "NOT-CALC"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.cal.limit",
-          "version": "1.1.0",
-          "gradingRuleVersion": "cal.limit-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "cal.limit-rule-3",
           "families": [
             "difference-of-squares",
             "trinomial"
@@ -3587,12 +3590,12 @@
         "POW-RULES",
         "NOT-CALC"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.cal.deriv-power",
-          "version": "1.1.0",
-          "gradingRuleVersion": "cal.deriv-power-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "cal.deriv-power-rule-3",
           "families": [
             "polynomial",
             "negative-and-root-powers"
@@ -3618,12 +3621,12 @@
         "CAL-DERIV-POWER",
         "FUN-COMPOSE"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.cal.deriv-rules",
-          "version": "1.1.0",
-          "gradingRuleVersion": "cal.deriv-rules-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "cal.deriv-rules-rule-3",
           "families": [
             "product",
             "chain"
@@ -3652,12 +3655,12 @@
         "CAL-DERIV-POWER",
         "FUN-LINE-EQ"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.cal.tangent",
-          "version": "1.1.0",
-          "gradingRuleVersion": "cal.tangent-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "cal.tangent-rule-3",
           "families": [
             "slope",
             "tangent-line"
@@ -3682,12 +3685,12 @@
       "prerequisites": [
         "CAL-DERIV-POWER"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.cal.antideriv",
-          "version": "1.1.0",
-          "gradingRuleVersion": "cal.antideriv-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "cal.antideriv-rule-3",
           "families": [
             "polynomial",
             "negative-power"
@@ -3713,12 +3716,12 @@
         "CAL-ANTIDERIV",
         "FRA-ADD-UNLIKE"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.cal.def-int",
-          "version": "1.1.0",
-          "gradingRuleVersion": "cal.def-int-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "cal.def-int-rule-3",
           "families": [
             "linear",
             "quadratic"
@@ -3746,12 +3749,12 @@
         "SEQ-SUM",
         "CAL-LIMIT"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.cal.geom-series",
-          "version": "1.1.0",
-          "gradingRuleVersion": "cal.geom-series-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "cal.geom-series-rule-3",
           "families": [
             "positive-ratio",
             "negative-ratio"
@@ -3776,12 +3779,12 @@
       "prerequisites": [
         "CAL-DERIV-POWER"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.cal.partial",
-          "version": "1.1.0",
-          "gradingRuleVersion": "cal.partial-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "cal.partial-rule-3",
           "families": [
             "with-respect-to-x",
             "with-respect-to-y"
@@ -3806,12 +3809,12 @@
       "prerequisites": [
         "INT-MUL-DIV"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.lin.vector",
-          "version": "1.1.0",
-          "gradingRuleVersion": "lin.vector-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "lin.vector-rule-3",
           "families": [
             "combination",
             "three-d"
@@ -3836,12 +3839,12 @@
       "prerequisites": [
         "LIN-VECTOR"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.lin.dot",
-          "version": "1.1.0",
-          "gradingRuleVersion": "lin.dot-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "lin.dot-rule-3",
           "families": [
             "two-d",
             "three-d"
@@ -3866,12 +3869,12 @@
       "prerequisites": [
         "LIN-DOT"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.lin.mat-mul",
-          "version": "1.1.0",
-          "gradingRuleVersion": "lin.mat-mul-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "lin.mat-mul-rule-3",
           "families": [
             "two-by-two",
             "matrix-vector"
@@ -3896,12 +3899,12 @@
       "prerequisites": [
         "INT-MUL-DIV"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.lin.det",
-          "version": "1.1.0",
-          "gradingRuleVersion": "lin.det-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "lin.det-rule-3",
           "families": [
             "integer-entries",
             "notation-det"
@@ -3927,12 +3930,12 @@
         "LIN-DET",
         "FRA-MUL"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.lin.inverse",
-          "version": "1.1.0",
-          "gradingRuleVersion": "lin.inverse-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "lin.inverse-rule-3",
           "families": [
             "unimodular",
             "determinant-two"
@@ -3958,12 +3961,12 @@
         "LIN-DET",
         "ALG-QUAD-SOLVE"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.lin.eigen",
-          "version": "1.1.0",
-          "gradingRuleVersion": "lin.eigen-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "lin.eigen-rule-3",
           "families": [
             "triangular",
             "symmetric"
@@ -3991,12 +3994,12 @@
       "prerequisites": [
         "NOT-SET"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.dis.sets",
-          "version": "1.1.0",
-          "gradingRuleVersion": "dis.sets-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "dis.sets-rule-3",
           "families": [
             "inclusion-exclusion",
             "complement"
@@ -4021,12 +4024,12 @@
       "prerequisites": [
         "ARI-DIV-LONG"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.dis.mod",
-          "version": "1.1.0",
-          "gradingRuleVersion": "dis.mod-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "dis.mod-rule-3",
           "families": [
             "remainder",
             "congruence"
@@ -4055,12 +4058,12 @@
         "RSN-PROOF-READ",
         "SEQ-SUM"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.dis.induction",
-          "version": "1.1.0",
-          "gradingRuleVersion": "dis.induction-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "dis.induction-rule-3",
           "families": [
             "sum-formula",
             "divisibility"
@@ -4085,12 +4088,12 @@
       "prerequisites": [
         "ARI-ADD-MULTI"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.dis.graph",
-          "version": "1.1.0",
-          "gradingRuleVersion": "dis.graph-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "dis.graph-rule-3",
           "families": [
             "handshake",
             "complete-graph"
@@ -4118,12 +4121,12 @@
         "CAL-ANTIDERIV",
         "FUN-LOG-RULES"
       ],
-      "prerequisiteRationale": "pending — needed for M5 diagnosis; placement does not use prerequisites",
+      "prerequisiteRationale": null,
       "probes": [
         {
           "generatorId": "gen.ode.separable",
-          "version": "1.1.0",
-          "gradingRuleVersion": "ode.separable-rule-2",
+          "version": "1.2.0",
+          "gradingRuleVersion": "ode.separable-rule-3",
           "families": [
             "growth",
             "decay"

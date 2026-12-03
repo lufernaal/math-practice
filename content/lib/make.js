@@ -13,9 +13,9 @@ export function make(spec) {
   const families = Object.keys(spec.families);
   const kinds = new Set();
   const gen = {
-    id: spec.id, version: spec.version || '1.1.0', nodeId: spec.nodeId,
+    id: spec.id, version: spec.version || '1.2.0', nodeId: spec.nodeId,
     families, requiredFamilies: spec.requiredFamilies || [],
-    gradingRuleVersion: `${spec.id.replace(/^gen\./, '')}-rule-2`,
+    gradingRuleVersion: `${spec.id.replace(/^gen\./, '')}-rule-3`,
     generate(rng, opts = {}) {
       const r = mixRng(rng);
       const family = opts.family && families.includes(opts.family) ? opts.family : families[Math.floor(r() * families.length)];

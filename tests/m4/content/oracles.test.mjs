@@ -105,3 +105,15 @@ test('notation-only items: the answer uses the numbers shown, without calculatin
 test('every generator terminates with degenerate random sources', () => {
   for (const g of generators) for (const f of g.families) for (const c of [0, 0.5, 0.999999999, NaN]) assert.doesNotThrow(() => g.generate(() => c, { family: f }), `${g.id}/${f}/${c}`);
 });
+
+test('zero answers: every generated item whose canonical answer is 0 grades "0" as correct', () => {
+  let zeros = 0;
+  for (const g of generators) for (const f of g.families) { const r = seeded(11); for (let k = 0; k < 150; k++) { const it = g.generate(r, { family: f }); if (it.responseKind !== 'math' || !/^(\w=)?-?0$/.test(String(it.expected.answer))) continue; zeros++; assert.equal(grade(g.id, it, String(it.expected.answer)), 'correct', `${g.id}/${f}`); } }
+  assert.ok(zeros > 0, 'expected some generated zero answers');
+});
+
+test('stated domains: non-canonical equivalent forms are decided automatically only on the stated domain', () => {
+  for (const it of items('gen.cal.deriv-power', 'negative-and-root-powers', 40)) { const { a, b } = it.parameters; assert.equal(grade('gen.cal.deriv-power', it, `-\\frac{${a}}{x^{2}}+${b}x^{-\\frac{1}{2}}`), 'correct'); assert.equal(grade('gen.cal.deriv-power', it, `-\\frac{${a}}{x^{2}}+${b + 1}x^{-\\frac{1}{2}}`), 'incorrect'); }
+  for (const it of items('gen.cal.antideriv', 'negative-power', 40)) { const { a } = it.parameters; assert.equal(grade('gen.cal.antideriv', it, `-${a}x^{-1}+C`), 'correct'); assert.equal(grade('gen.cal.antideriv', it, `${a}x^{-1}+C`), 'incorrect'); }
+  for (const it of items('gen.alg.rational-expr', 'difference-of-squares', 40)) { const { a } = it.parameters; assert.equal(grade('gen.alg.rational-expr', it, `${a}+x`), 'correct'); assert.equal(grade('gen.alg.rational-expr', it, `\\frac{x^{2}-${a * a}}{x-${a}}`), 'incorrect'); }
+});
