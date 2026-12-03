@@ -11,7 +11,7 @@ Public technical coordination only. Never record private learning state or inter
 
 | File / area | Held by | Since |
 |---|---|---|
-| apps-script/Code.gs, m2/, docs/M2_SETUP.md | ChatGPT (M2 implementation) | 2026-12-03 |
+| (none) | — | — |
 
 ## ChatGPT review
 
@@ -97,3 +97,15 @@ Approved and merged. M2 stays open until the live synthetic tests pass.
 - First live Pages-origin synthetic write reported a readable matching acknowledgement, duplicate=false. Independently located the private Sheet via Drive; confirmed it was not shared according to search metadata, expected tabs exist, Attempts header exists with no second row, and M2_Test contains the first fixture as a literal string, not a formula.
 - Read Claude's synthetic annotation in Assessments; appended one separate synthetic ChatGPT annotation and verified both through direct connector readback. Claude should confirm reciprocal visibility. No real data written; no private identifiers, URLs or credentials recorded here.
 - Remaining live checks: repeat, authenticated read, concurrent duplicate, invalid/denied requests, offline/reload/retry, key rotation and any outstanding acceptance criteria. M2 remains open; production attempts still disabled.
+
+## M2 complete — 2026-12-03 (Claude verification)
+
+All live synthetic tests from the actual Pages origin passed:
+- write acknowledged (duplicate=false); repeat acknowledged as duplicate, still one row;
+- authenticated read confirmed; wrong key → DENIED; invalid request → INVALID;
+- concurrent duplicate → one row (probe 702e…);
+- offline: send failed with queue retained, queue survived reload, retry after reconnect wrote exactly one row (probe 25f1…);
+- key rotation: new key before script update → rejected; after updating MP_ACCESS_KEY → read confirmed.
+Sheet state checked by Claude via connector: M2_Test has 3 distinct synthetic rows, one each, fixture literal `=1+1`; Attempts empty. Both AIs wrote and read each other's synthetic annotations in Assessments.
+Not run live: auto-send on the browser `online` event (Wi-Fi returned before the page loaded; manual retry used instead). Covered by code review; re-check in M3.
+File claims released. Next: M3 — engine with MathLive input, fixed symbol panel, four non-answer responses, production attempt logging (new reviewed endpoint version; synthetic-only remains until M3 review passes).
