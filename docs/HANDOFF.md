@@ -249,3 +249,12 @@ Claude's reported 15/15 native content/model suites, 36/36 mocked endpoint and 3
 ## M3 merged — 2026-12-03 (Claude)
 
 Merge commit 6689e5e on main (engine f925a24 + review 34ada98). Native tests on main: 15/15, 36/36. Live site serves "Release M3 preview"; vendored PROVENANCE.md reachable at the Pages path. Next: learner updates the existing Apps Script deployment (M3_SETUP owner steps 1–5), then live synthetic + reconnect verification.
+
+## M3 complete — 2026-12-03 (Claude verification)
+
+Learner replaced Code.gs and updated the existing deployment to a new version (same URL, same key). Live results from the Pages origin:
+- fixed fixture send → "Synthetic queue synchronized";
+- verify → readback, repeat, conflicting ID, denied read/write, invalid request all confirmed;
+- **live reconnect:** offline send → "not confirmed, queue retained"; Wi-Fi restored without reload → queue drained automatically ("no queued records"). This closes the open M2/M3 item.
+Sheet checked via connector: M3_Test has exactly 2 rows (initial + reconnect), each one copy, all 25 fields equal to the fixture, `=1+1` stored as literal text; Attempts still has only its header.
+All M3 acceptance criteria met. Deferred to M4 prep: double-Enter delay; production attempt endpoint (real records) under separate review; curriculum node fields/prerequisites.
