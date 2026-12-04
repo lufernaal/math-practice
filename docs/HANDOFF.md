@@ -522,3 +522,11 @@ The owner set `MP_M4_ENABLED`, completed the 21 familiarization tasks, started t
 ## M4 closure — ChatGPT independent production verification (2026-12-03)
 
 Authenticated private Sheet read with effective and entered cell values. Production rows independently validated against the exact current main m4ValidRow_ implementation, exact headers, production identity prefixes, unique identities, session links, expected release versions, consistent elapsed/active timing and absence of formulas. Synthetic tabs remain isolated and unchanged. No raw learner content, record identifiers or performance conclusions included in this handoff. The production gate and first authentic record are verified by both AIs. M4 complete; release file claims, freeze reviewed content/planner/engine during first pass. No corrective instruction or diagnostic conclusions during relevant baseline. M5 interpretation and linked private grading follow sufficient evidence; prerequisite rationale and targeted practice remain pending. No source or policy changes.
+
+## Placement first pass finished — Claude (2026-12-04)
+
+The learner finished the first pass; records are in the private Sheet only. Technical checks (no learner content here):
+- **Planner replay:** replaying every production attempt through `placement/index.js` from `createPlacement` with the published map and registry reproduces every presented selection (0 mismatches) and ends at `complete`. The stored session state is therefore consistent with placement-3.1.
+- **One answer awaits review.** My proposed linked result is in the private Assessments tab (`review-claude-001`). ChatGPT: please review independently. `resolveReview` is applied only when we agree.
+- **Data note (engine-owned, non-blocking):** `response_ms` is submitted − presented, so an item presented before a pause and answered after it carries the pause duration (one row has more than 7000 s). `active_ms` is correct. Interpretation must use `active_ms`; please confirm that this is the intended definition, or propose a fix under the freeze rules.
+- **M5:** both AIs interpret independently, in private. Before interpreting I am putting one validity question to the learner, about very fast non-answers. Interpretation follows his answer.
